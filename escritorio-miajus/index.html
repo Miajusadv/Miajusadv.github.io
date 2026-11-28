@@ -1473,7 +1473,7 @@ const MIA_FOTO_URL = "data:image/webp;base64,UklGRnROAABXRUJQVlA4IGhOAABwIwGdASp
 <span class="plan-badge">Plano Escritório</span>
 <button class="btn-icon ghost bell rel" id="btnBell" aria-label="Notificações">🔔<span class="dot"></span></button>
 <div class="rel">
-<button class="user-menu" id="userBtn" aria-haspopup="true"><img class="avatar-mia md" src="" alt="Usuária"><span class="who"><strong>Dra. Marcela Melo Rodrigues</strong>OAB/SP ______</span></button>
+<button class="user-menu" id="userBtn" aria-haspopup="true"><img class="avatar-mia md" src="" alt="Usuária"><span class="who"><strong>Dra. Marcela Melo Rodrigues</strong>OAB/SP 455.495</span></button>
 <div class="menu-pop hidden" id="userMenu">
 <button data-go="config">Configurações</button>
 <button data-go="admin">Administração de planos</button>
@@ -2486,7 +2486,7 @@ ${miaImg("lg")}
 <div class="suggest">
 <button data-mia="prazos">Ver prazos críticos<small>3 vencem em até 72 horas</small></button>
 <button data-mia="pub">Triar publicações de hoje ${DEMO_TAG}<small>5 publicações com triagem sugerida</small></button>
-<button data-mia="pecas">Gerar uma peça com IA ${DEMO_TAG}<small>Modelos de 24 tipos de peça</small></button>
+<button data-mia="pecas">Gerar uma peça com IA ${DEMO_TAG}<small>Modelos de 33 peças em 12 áreas</small></button>
 </div>
 </div>
 </div>
@@ -2798,9 +2798,8 @@ V.config=()=>`
 <div class="field"><label>CNPJ</label><input class="input" value="38.741.902/0001-55"></div>
 <div class="field"><label>Endereço</label><input class="input" value="Av. Paulista, 1754, 11º andar – Bela Vista, São Paulo/SP"></div></div>
 <div class="card stack"><div class="card-title">Equipe e permissões</div><div class="card-sub">Defina quem pode ver financeiro e editar peças</div>
-<div class="list-item"><div class="grow"><strong>Dra. Marcela Melo Rodrigues</strong><span>Sócia fundadora · OAB/SP ______</span></div><span class="badge ok">Administradora</span></div>
-<div class="list-item"><div class="grow"><strong>Dr. Rafael Nogueira</strong><span>Sócio coordenador · OAB/SP 287.109</span></div><span class="badge">Advogado sênior</span></div>
-<div class="list-item"><div class="grow"><strong>Beatriz Alcantara</strong><span>Assistente jurídica · estagiária OAB</span></div><span class="badge">Estagiária</span></div></div>
+<div class="list-item"><div class="grow"><strong>Dra. Marcela Melo Rodrigues</strong><span>Advogada · OAB/SP 455.495</span></div><span class="badge ok">Administradora</span></div>
+
 </div>
 <div class="grid g2" style="margin-bottom:16px">
 <div class="card stack"><div class="card-title">Uso do plano</div><div class="card-sub">Consumo do ciclo atual de 30 dias</div>
@@ -2913,7 +2912,7 @@ V.editor=()=>`
 <h2>III – DOS PEDIDOS</h2>
 <p>Ante o exposto, requer a citação da Ré, a total procedência da ação para condenar à devolução da quantia com juros e correção monetária, bem como à condenação em danos morais e honorários sucumbenciais de 20%.</p>
 <p>São Paulo, 10 de novembro de 2026.</p>
-<p style="text-align:center;margin-top:30px">______________________________<br>Dra. Marcela Melo Rodrigues — OAB/SP ______<br>Dr. Rafael Nogueira — OAB/SP 287.109</p>
+<p style="text-align:center;margin-top:30px">______________________________<br>Dra. Marcela Melo Rodrigues — OAB/SP 455.495</p>
 </div></div>
 <aside class="card" id="iaPanel" style="position:sticky;top:90px">
 <div class="row between"><strong style="color:var(--title)">Sugestão da Mia</strong>${AI('',true)}</div>
@@ -3473,7 +3472,7 @@ exportCal:()=>{const txt="BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:R�
 exportIcal:()=>{dl(new Blob(["BEGIN:VCALENDAR\nEND:VCALENDAR"],{type:"text/calendar"}),"prazos.ics");toast("Arquivo iCal (.ics) baixado","ok")},
 novaPecaIA:()=>{go("editor");toast("Peça gerada com IA a partir de modelo de exemplo")},
 editarPeca:()=>{editorTitle=el.dataset.title;go("editor")},
-abrirContrato:()=>{openDrawer(`<div class="drawer-head"><div><span class="eyebrow">Modelo</span><h2 style="font-size:18px;margin-top:8px">${CONTRATOS[+el.dataset.idx]}</h2></div><button class="btn ghost btn-icon" data-close>${ICO.x}</button></div><div class="drawer-body stack"><div class="field"><label for="cOutorg">Outorgante</label><input class="input" id="cOutorg" value="Maria Aparecida Souza Lima"></div><div class="field"><label for="cOutorgado">Outorgado</label><input class="input" id="cOutorgado" value="Dra. Marcela Melo Rodrigues — OAB/SP ______"></div><div class="field"><label for="cPode">Poderes</label><textarea class="textarea" id="cPode">Foro em geral, com cláusula ad judicia et extra para propor e acompanhar ações no TJSP.</textarea></div><label class="row small"><input type="checkbox" checked> Incluir cláusula de honorários contratuais</label><label class="row small"><input type="checkbox"> Incluir cláusula de confidencialidade</label><div class="card" style="background:var(--bg)"><div class="helper">Prévia do instrumento</div><p class="small" style="margin-top:6px">Pelo presente instrumento, <mark style="background:rgba(248,187,208,.45);color:var(--on-accent)">Maria Aparecida Souza Lima</mark>, CPF 412.876.930-15, nomeia e constitui <mark style="background:rgba(248,187,208,.45);color:var(--on-accent)">Dra. Marcela Melo Rodrigues</mark>, OAB/SP ______, para representá-la com poderes de foro em geral.</p><div class="row" style="margin-top:8px">${aiWrap('<span class="badge">Análise de cláusulas de risco</span>',false)} ${aiWrap('<span class="badge">Extração de dados</span>',false)}</div></div></div><div class="drawer-foot"><button class="btn secondary" data-toast="Contrato baixado em DOCX">Baixar</button><button class="btn" data-close data-toast="Contrato salvo">Salvar</button></div>`)},
+abrirContrato:()=>{openDrawer(`<div class="drawer-head"><div><span class="eyebrow">Modelo</span><h2 style="font-size:18px;margin-top:8px">${CONTRATOS[+el.dataset.idx]}</h2></div><button class="btn ghost btn-icon" data-close>${ICO.x}</button></div><div class="drawer-body stack"><div class="field"><label for="cOutorg">Outorgante</label><input class="input" id="cOutorg" value="Maria Aparecida Souza Lima"></div><div class="field"><label for="cOutorgado">Outorgado</label><input class="input" id="cOutorgado" value="Dra. Marcela Melo Rodrigues — OAB/SP 455.495"></div><div class="field"><label for="cPode">Poderes</label><textarea class="textarea" id="cPode">Foro em geral, com cláusula ad judicia et extra para propor e acompanhar ações no TJSP.</textarea></div><label class="row small"><input type="checkbox" checked> Incluir cláusula de honorários contratuais</label><label class="row small"><input type="checkbox"> Incluir cláusula de confidencialidade</label><div class="card" style="background:var(--bg)"><div class="helper">Prévia do instrumento</div><p class="small" style="margin-top:6px">Pelo presente instrumento, <mark style="background:rgba(248,187,208,.45);color:var(--on-accent)">Maria Aparecida Souza Lima</mark>, CPF 412.876.930-15, nomeia e constitui <mark style="background:rgba(248,187,208,.45);color:var(--on-accent)">Dra. Marcela Melo Rodrigues</mark>, OAB/SP 455.495, para representá-la com poderes de foro em geral.</p><div class="row" style="margin-top:8px">${aiWrap('<span class="badge">Análise de cláusulas de risco</span>',false)} ${aiWrap('<span class="badge">Extração de dados</span>',false)}</div></div></div><div class="drawer-foot"><button class="btn secondary" data-toast="Contrato baixado em DOCX">Baixar</button><button class="btn" data-close data-toast="Contrato salvo">Salvar</button></div>`)},
 voltarPecas:()=>go("pecas"),
 iaEditor:()=>{runIA("Gerar",document.getElementById("docArea"))},
 expCSV:()=>{const rows=FIN_LINES.map(f=>[f.desc,f.cliente,f.tipo,f.valor,f.venc,f.status].join(";")).join("\n");dl(new Blob(["Descrição;Cliente;Tipo;Valor;Vencimento;Status\n"+rows],{type:"text/csv"}),"financeiro.csv");toast("Planilha CSV exportada","ok")},
