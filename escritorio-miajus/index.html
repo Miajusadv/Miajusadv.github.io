@@ -2561,18 +2561,21 @@ ${CALC.map((c,i)=>`<div class="card calc-card" data-calc="${i}" tabindex="0" rol
 </div>
 <div class="card" id="calcBox">
 <div class="row between"><div><div class="card-title">Custas e taxa judiciária <span class="badge ok">Cálculo em tempo real</span></div>
-<div class="card-sub">Informe o valor da causa e o tipo de processo; o cálculo usa a tabela de faixas do estado.</div></div><span class="helper">Calculadora oficial ativa</span></div>
+<div class="card-sub">Tabelas oficiais de 2026 do TJSP, TJMG (cível, família e sucessões) e TJRJ.</div></div><span class="helper">Calculadora oficial ativa</span></div>
 <div class="grid g2" style="margin-top:14px">
-<div class="field"><label for="vc">Valor da causa (R$)</label><input class="input" id="vc" type="number" value="85000" min="0"><span class="helper">Valor atribuído na petição inicial.</span></div>
-<div class="field"><label for="uf">Estado</label><select class="select" id="uf"><option value="SP">São Paulo</option><option value="MG">Minas Gerais</option><option value="RJ">Rio de Janeiro</option></select><span class="helper">A tabela de custas varia por estado.</span></div>
-<div class="field"><label for="tp">Tipo de processo</label><select class="select" id="tp"><option value="civel">Cível comum</option><option value="juizado">Juizado especial</option><option value="trab">Trabalhista</option></select></div>
+<div class="field"><label for="vc">Valor da causa (R$)</label><input class="input" id="vc" type="number" value="85000" min="0"><span class="helper">Valor atribuído na petição inicial, atualizado até o recolhimento.</span></div>
+<div class="field"><label for="uf">Estado / tribunal</label><select class="select" id="uf"><option value="SP">São Paulo (TJSP) — padrão</option><option value="MG">Minas Gerais (TJMG)</option><option value="RJ">Rio de Janeiro (TJRJ)</option><option value="OUTRO">Outro estado (informar alíquota)</option></select><span class="helper">A tabela de custas varia por estado.</span></div>
+<div class="field"><label for="tp">Ato processual</label><select class="select" id="tp"></select><span class="helper" id="tpHelp">Escolha o ato a recolher.</span></div>
 <div class="field"><label for="isento">Isenção</label><select class="select" id="isento"><option value="nao">Sem isenção</option><option value="ja">Justiça gratuita (100%)</option></select></div>
+<div class="field" id="wrapOutro" style="display:none"><label for="alOutro">Alíquota do seu estado (%)</label><input class="input" id="alOutro" type="number" value="1.5" step="0.1" min="0"><span class="helper">Percentual informado pelo próprio tribunal.</span></div>
+<div class="field" id="wrapCejusc" style="display:none"><label for="cejusc">Tentativa de acordo prévia</label><select class="select" id="cejusc"><option value="nao">Sem CEJUSC (3%)</option><option value="sim">Com CEJUSC comprovado (2%)</option></select><span class="helper">Art. 118, parágrafo único, do CTE/RJ.</span></div>
 </div>
 <div class="grid g2" style="margin-top:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-<div class="hero-calc"><div class="lbl">Custas devidas</div><div class="val" id="custasTotal">R$ 0,00</div><div class="small muted" id="custasCap">Cálculo por faixas para processo cível em SP</div></div>
-<div class="card"><div class="card-title">Memória de cálculo</div><div class="card-sub">Faixa a faixa, conforme a tabela estadual</div>
-<div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Faixa</th><th class="num">Alíquota</th><th class="num">Valor</th></tr></thead><tbody id="custasTab"></tbody></table></div></div>
+<div class="hero-calc"><div class="lbl">Custas devidas</div><div class="val" id="custasTotal">R$ 0,00</div><div class="small muted" id="custasCap">Cálculo para processo cível em SP</div></div>
+<div class="card"><div class="card-title">Memória de cálculo</div><div class="card-sub" id="custasBase">Conforme a tabela oficial do tribunal</div>
+<div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Item</th><th class="num">Valor</th></tr></thead><tbody id="custasTab"></tbody></table></div></div>
 </div>
+<div id="custasNota" class="small muted" style="margin-top:12px;line-height:1.55"></div>
 <div class="row" style="margin-top:16px;align-items:flex-start">
 <div class="field grow"><label for="obsCalc">Observação</label><textarea class="textarea" id="obsCalc" placeholder="Ex.: incluir custas de diligência e porte de remessa"></textarea><span class="helper">Use o ditado para anotar a observação em voz alta.</span></div>
 <button class="btn secondary btn-icon" data-dictate="calc" aria-label="Ditar observação">${ICO.mic}</button>
@@ -3108,22 +3111,204 @@ if(highlightIA)setTimeout(()=>{/*counter shown on demand*/},50);
 }
 
 /* ============ CALCULATORS ============ */
-let custasFx=[[0,5000,0.01],[5000,20000,0.0085],[20000,100000,0.0065],[100000,1000000,0.0045],[1000000,Infinity,0.0025]];
-function calcCustas(){
-const vc=parseFloat(document.getElementById("vc").value)||0;
-const isento=document.getElementById("isento").value==="ja";
-const tp=document.getElementById("tp").value;
-let rows=[];let total=0;
-if(isento){rows=[["Justiça gratuita","100%","R$ 0,00"]];total=0}
-else{
-custasFx.forEach(([min,max,al],i)=>{if(vc<=min)return;const base=Math.min(vc,max)-min;const v=base*al;total+=v;rows.push([`Faixa ${i+1}: R$ ${min.toLocaleString("pt-BR")} a ${max===Infinity?"acima":"R$ "+max.toLocaleString("pt-BR")}`,(al*100).toFixed(2).replace(".",",")+"%",window.skipShell.fmt.brl(v)])});
-if(tp==="juizado")total*=0.5;
-if(tp==="trab")total=Math.min(total,vc*0.01);
+/* ===== CUSTAS — tabelas oficiais 2026 ===== */
+const CF_TAB = {
+  SP: {
+    nome: 'São Paulo (TJSP)',
+    piso: 192.10, teto: 115260.00,   /* 5 e 3.000 UFESP a R$ 38,42 */
+    atos: [
+      ['inicial',    'Distribuição da inicial (1,5%)',                 {pct:1.5}],
+      ['execucao',   'Execução de título extrajudicial (2%)',          {pct:2}],
+      ['cumprimento','Cumprimento de sentença (2% do crédito)',        {pct:2}],
+      ['apelacao',   'Preparo da apelação / recurso adesivo (4%)',     {pct:4}],
+      ['agravo',     'Agravo de instrumento (15 UFESP)',               {fixo:15*38.42}],
+      ['carta',      'Carta de ordem ou precatória (10 UFESP)',        {fixo:10*38.42}],
+      ['juizado',    'Juizado especial — 1º grau (sem custas)',        {pct:0}]
+    ],
+    nota: 'Lei estadual 11.608/2003, art. 4º (redação da Lei 17.785/2023), Provimento Conjunto 374/2026. UFESP 2026 = R$ 38,42. Piso de R$ 192,10 e teto de R$ 115.260,00 por hipótese. Despesas de citação e diligências são recolhidas à parte.'
+  },
+  MG: {
+    nome: 'Minas Gerais (TJMG)',
+    grupos: [
+      ['civel',     'Cível / Fazenda / Falência / Registros (Grupo 1)'],
+      ['familia',   'Família e Juizados Especiais Cíveis (Grupo 2)'],
+      ['sucessoes', 'Sucessões (Grupo 3)']
+    ],
+    tab: {
+      civel: [
+        [0,46356.26,463.19,167.91],[46356.27,60724.47,602.15,167.91],
+        [60724.48,81122.29,602.15,497.93],[81122.30,139068.82,602.15,1053.76],
+        [139068.83,242909.46,926.38,1053.76],[242909.47,463562.84,926.38,2223.32],
+        [463562.85,566472.24,1389.58,2223.32],[566472.25,927125.69,1389.58,4701.40],
+        [927125.70,1213609.36,2084.36,4701.40],[1213609.37,2317814.22,2084.36,8383.78],
+        [2317814.23,2427676.12,3010.75,8383.78],[2427676.13,4045976.33,3010.75,13015.70],
+        [4045976.34,Infinity,3010.75,17630.25]
+      ],
+      familia: [
+        [0,46356.26,231.60,92.64],[46356.27,60724.47,324.23,92.64],
+        [60724.48,81122.29,324.23,295.28],[81122.30,139068.82,324.23,665.84],
+        [139068.83,242909.46,463.19,665.84],[242909.47,463562.84,463.19,1406.95],
+        [463562.85,566472.24,694.79,1406.95],[566472.25,927125.69,694.79,3039.70],
+        [927125.70,1213609.36,926.38,3039.70],[1213609.37,2317814.22,926.38,5373.03],
+        [2317814.23,2427676.12,1157.98,5373.03],[2427676.13,4045976.33,1157.98,8534.31],
+        [4045976.34,Infinity,1157.98,11128.19]
+      ],
+      sucessoes: [
+        [0,60724.47,0.00,92.64],[60724.48,81122.29,0.00,295.28],
+        [81122.30,144747.55,0.00,665.84],[144747.56,242909.46,324.23,665.84],
+        [242909.47,324493.96,324.23,1406.95],[324493.97,566472.24,463.19,1406.95],
+        [566472.25,602631.67,463.19,3039.70],[602631.68,927125.69,694.79,3039.70],
+        [927125.70,1213609.36,926.38,3039.70],[1213690.37,1854251.37,926.38,5373.03],
+        [1854251.38,2317814.22,1157.98,5373.03],[2317814.23,2427676.12,2315.96,5373.03],
+        [2427676.13,4045976.33,2315.96,8534.31],[4045976.34,Infinity,2315.96,11128.19]
+      ]
+    },
+    nota: 'Tabela de Custas e Taxa Judiciária — 1ª Instância, ano 2026 (Provimento Conjunto 75/2018). Em sucessões, a base das custas finais é o valor partilhável, excluída a meação. Verba indenizatória do oficial de justiça (Tabela D) é recolhida à parte.'
+  },
+  RJ: {
+    nome: 'Rio de Janeiro (TJRJ)',
+    piso: 446.43, teto: 84326.80,
+    atos: [
+      ['inicial', 'Distribuição da inicial (3% do pedido)', {}],
+      ['execucao','Execução de título extrajudicial (3%)',   {}],
+      ['apelacao','Preparo da apelação (3%)',                {}]
+    ],
+    nota: 'Código Tributário Estadual (Decreto-lei 05/1975), arts. 118 a 120 — Portaria CGJ 517/2026. Taxa judiciária de 3%, com mínimo de R$ 446,43 e máximo de R$ 84.326,80; 2% se houver tentativa de conciliação prévia comprovada. As custas judiciais da Tabela 01 e os acréscimos de fundos (FUNPERJ, FUNDAC, FUNPGT, FUNPGALERJ) entram na GRERJ e não estão somados aqui.'
+  },
+  OUTRO: {
+    nome: 'Outro estado',
+    atos: [['inicial','Distribuição da inicial',{}]],
+    nota: 'Confira a lei de custas do seu estado. O cálculo usa a alíquota informada, sem piso nem teto.'
+  }
+};
+
+function cfMoeda(v){
+  try{ return window.skipShell.fmt.brl(v); }catch(e){ return (v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
 }
-const tb=document.getElementById("custasTab");
-tb.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`).join("")||'<tr><td colspan="3">Sem custas para este valor</td></tr>';
-document.getElementById("custasTotal").textContent=window.skipShell.fmt.brl(total);
-document.getElementById("custasCap").textContent=`Cálculo para ${tp==="civel"?"processo cível comum":tp==="juizado"?"juizado especial (50%)":"trabalhista"} em ${document.getElementById("uf").selectedOptions[0].text}`;
+
+/* preenche o seletor de ato conforme o estado */
+function cfAtualizaAtos(){
+  const uf = document.getElementById('uf').value;
+  const tp = document.getElementById('tp');
+  const outro = document.getElementById('wrapOutro');
+  const cej = document.getElementById('wrapCejusc');
+  const help = document.getElementById('tpHelp');
+  let opts = [];
+  if(uf === 'MG'){
+    opts = CF_TAB.MG.grupos.map(g => [g[0], g[1]]);
+    help.textContent = 'Grupo de vara, conforme a Tabela A do TJMG.';
+  } else {
+    opts = CF_TAB[uf].atos.map(a => [a[0], a[1]]);
+    help.textContent = uf === 'SP' ? '1,5% na distribuição, 2% na execução, 4% na apelação.' : 'Ato a recolher.';
+  }
+  const antes = tp.value;
+  tp.innerHTML = opts.map(o => '<option value="'+o[0]+'">'+o[1]+'</option>').join('');
+  if(opts.some(o => o[0] === antes)) tp.value = antes;
+  outro.style.display = uf === 'OUTRO' ? '' : 'none';
+  cej.style.display = uf === 'RJ' ? '' : 'none';
+  calcCustas();
+}
+
+function calcCustas(){
+  const vc = parseFloat(document.getElementById('vc').value) || 0;
+  const uf = document.getElementById('uf').value;
+  const ato = document.getElementById('tp').value;
+  const isento = document.getElementById('isento').value === 'ja';
+  const tb = document.getElementById('custasTab');
+  const cap = document.getElementById('custasCap');
+  const base = document.getElementById('custasBase');
+  const nota = document.getElementById('custasNota');
+  const T = CF_TAB[uf];
+  let rows = [], total = 0, titulo = '';
+
+  if(isento){
+    rows = [['Justiça gratuita deferida', cfMoeda(0)]];
+    total = 0;
+    titulo = 'Isento — ' + T.nome;
+  }
+  else if(uf === 'MG'){
+    const lista = T.tab[ato] || T.tab.civel;
+    const grupo = (T.grupos.find(g => g[0] === ato) || T.grupos[0])[1];
+    let linha = lista[lista.length-1];
+    for(let k=0;k<lista.length;k++){
+      if(vc >= lista[k][0] && vc <= lista[k][1]){ linha = lista[k]; break; }
+    }
+    const custas = linha[2], taxa = linha[3];
+    total = custas + taxa;
+    const faixaTxt = linha[1] === Infinity
+      ? 'acima de ' + cfMoeda(linha[0]-0.01)
+      : (vc === 0 ? 'até ' + cfMoeda(linha[1]) : cfMoeda(linha[0]) + ' a ' + cfMoeda(linha[1]));
+    rows = [
+      ['Faixa do valor da causa', faixaTxt],
+      ['Custas (Tabela A)', cfMoeda(custas)],
+      ['Taxa judiciária', cfMoeda(taxa)]
+    ];
+    titulo = grupo;
+  }
+  else if(uf === 'RJ'){
+    const aliq = (document.getElementById('cejusc') && document.getElementById('cejusc').value === 'sim') ? 2 : 3;
+    const bruto = vc * aliq / 100;
+    let taxa = bruto, aplicado = '';
+    if(bruto < T.piso){ taxa = T.piso; aplicado = 'aplicado o mínimo'; }
+    else if(bruto > T.teto){ taxa = T.teto; aplicado = 'aplicado o máximo'; }
+    total = taxa;
+    rows = [
+      ['Valor do pedido', cfMoeda(vc)],
+      ['Taxa judiciária ' + aliq + '%', cfMoeda(bruto)]
+    ];
+    if(aplicado) rows.push(['Limite legal', aplicado + ' — ' + cfMoeda(taxa)]);
+    titulo = aliq === 2 ? 'Taxa judiciária — com CEJUSC (2%)' : 'Taxa judiciária (3%)';
+  }
+  else if(uf === 'SP'){
+    const def = T.atos.find(a => a[0] === ato) || T.atos[0];
+    if(def[2].fixo){
+      total = def[2].fixo;
+      rows = [['Valor fixo em UFESP', cfMoeda(def[2].fixo)]];
+      titulo = def[1];
+    } else if(def[2].pct === 0){
+      total = 0;
+      rows = [['Primeiro grau do juizado', 'sem recolhimento']];
+      titulo = def[1];
+    } else {
+      const bruto = vc * def[2].pct / 100;
+      let t2 = bruto, aplicado = '';
+      if(bruto > 0 && bruto < T.piso){ t2 = T.piso; aplicado = 'piso de 5 UFESP'; }
+      else if(bruto > T.teto){ t2 = T.teto; aplicado = 'teto de 3.000 UFESP'; }
+      total = t2;
+      rows = [
+        ['Valor da causa', cfMoeda(vc)],
+        ['Alíquota', def[2].pct.toLocaleString('pt-BR') + '%'],
+        ['Cálculo direto', cfMoeda(bruto)]
+      ];
+      if(aplicado) rows.push(['Limite legal', aplicado + ' — ' + cfMoeda(t2)]);
+      titulo = def[1];
+    }
+  }
+  else {
+    const al = parseFloat(document.getElementById('alOutro').value) || 0;
+    total = vc * al / 100;
+    rows = [['Valor da causa', cfMoeda(vc)], ['Alíquota informada', al.toLocaleString('pt-BR') + '%']];
+    titulo = 'Cálculo pela alíquota informada';
+  }
+
+  tb.innerHTML = rows.map(r => '<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td></tr>').join('')
+    + '<tr><td><strong>Total a recolher</strong></td><td class="num"><strong>'+cfMoeda(total)+'</strong></td></tr>';
+  document.getElementById('custasTotal').textContent = cfMoeda(total);
+  cap.textContent = titulo + ' — ' + T.nome;
+  base.textContent = T.nome.replace(/\s*\(.*\)/, '') + ' · tabela 2026';
+  nota.textContent = T.nota;
+}
+
+function initCalc(){
+  const uf = document.getElementById('uf');
+  if(!uf) return;
+  uf.addEventListener('change', cfAtualizaAtos);
+  ['vc','tp','isento','alOutro','cejusc'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('input', calcCustas);
+    if(el) el.addEventListener('change', calcCustas);
+  });
+  cfAtualizaAtos();
 }
 function initCalc(){
 ["vc","uf","tp","isento"].forEach(id=>document.getElementById(id).addEventListener("input",calcCustas));
