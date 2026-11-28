@@ -1215,7 +1215,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .banner-paleta{position:relative;overflow:hidden;border-radius:var(--radius);padding:24px 26px;background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 35%,var(--surface)) 0%,color-mix(in srgb,var(--accent) 22%,var(--surface)) 100%);border:1px solid var(--accent);display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 0 30px -10px var(--accent-soft)}
 .banner-paleta .ico{width:64px;height:64px;border-radius:18px;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .demo-tag{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;line-height:1;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:999px;padding:2px 8px;letter-spacing:0.3px;vertical-align:middle;user-select:none}
-.demo-banner{background:color-mix(in srgb,var(--primary) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.demo-banner{background:var(--surface-2);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .demo-banner p{font-size:12px;color:var(--title);display:flex;align-items:center;gap:8px}
 .demo-banner svg{width:18px;height:18px;color:var(--accent);flex-shrink:0}
 .banner-paleta .ico svg{width:34px;height:34px;color:var(--accent)}
@@ -3641,7 +3641,7 @@ function campo(id, label, valor, attrs, sub){
   return '<div style="margin-bottom:11px"><label style="display:block;font-size:11px;font-weight:800;' +
     'letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:4px">' + label + '</label>' +
     '<input id="' + id + '" value="' + (valor == null ? '' : valor) + '" ' + (attrs || '') +
-    ' oninput="__kmRecalc()" style="width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--divider-soft,rgba(128,128,128,.35));' +
+    ' oninput="__kmRecalc()" style="width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--divider-soft,rgba(196,170,120,.42));' +
     'background:var(--surface-2,var(--surface));color:inherit;font-size:14px;outline:none">' +
     (sub ? '<div style="font-size:11.5px;opacity:.65;margin-top:3px">' + sub + '</div>' : '') + '</div>';
 }
@@ -3649,7 +3649,7 @@ function campoSelect(id, label, opcoes, sel){
   return '<div style="margin-bottom:11px"><label style="display:block;font-size:11px;font-weight:800;' +
     'letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:4px">' + label + '</label>' +
     '<select id="' + id + '" onchange="__kmRecalc()" style="width:100%;padding:9px 11px;border-radius:9px;' +
-    'border:1px solid var(--divider-soft,rgba(128,128,128,.35));background:var(--surface-2,var(--surface));' +
+    'border:1px solid var(--divider-soft,rgba(196,170,120,.42));background:var(--surface-2,var(--surface));' +
     'color:inherit;font-size:14px;outline:none">' +
     opcoes.map(o => {
       const v = typeof o === 'string' ? o : o.v;
@@ -3660,7 +3660,7 @@ function campoSelect(id, label, opcoes, sel){
 function botao(label, fn, tipo){
   const estilo = tipo === 'prim'
     ? 'background:var(--primary);color:var(--on-primary,#fff);border:0'
-    : 'background:transparent;color:inherit;border:1px solid var(--divider-soft,rgba(128,128,128,.4))';
+    : 'background:transparent;color:inherit;border:1px solid var(--divider-soft,rgba(196,170,120,.46))';
   return '<button onclick="' + fn + '" style="' + estilo + ';padding:9px 15px;border-radius:9px;' +
     'font-size:13px;font-weight:700;cursor:pointer">' + label + '</button>';
 }
@@ -3668,16 +3668,16 @@ function linhaRv(k, v, cls){
   const forte = cls === 'total';
   const cor = cls === 'ded' ? 'color:#e8788e;' : '';
   return '<div style="display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:13px;' +
-    (forte ? 'border-top:1px solid var(--divider-soft,rgba(128,128,128,.3));margin-top:6px;padding-top:9px;font-weight:800;' : '') +
+    (forte ? 'border-top:1px solid var(--divider-soft,rgba(196,170,120,.36));margin-top:6px;padding-top:9px;font-weight:800;' : '') +
     cor + '"><span style="opacity:.75">' + k + '</span><b style="font-variant-numeric:tabular-nums">' + v + '</b></div>';
 }
 function caixa(html){
-  return '<div style="background:var(--surface-2,var(--surface));border:1px solid var(--divider-soft,rgba(128,128,128,.28));' +
+  return '<div style="background:var(--surface-2,var(--surface));border:1px solid var(--divider-soft,rgba(196,170,120,.34));' +
     'border-radius:12px;padding:14px">' + html + '</div>';
 }
 function aviso(txt, tipo){
-  const cor = tipo === 'warn' ? 'rgba(232,190,104,.16)' : tipo === 'err' ? 'rgba(232,120,142,.16)' : 'rgba(128,128,128,.10)';
-  const borda = tipo === 'warn' ? 'rgba(232,190,104,.45)' : tipo === 'err' ? 'rgba(232,120,142,.45)' : 'var(--divider-soft,rgba(128,128,128,.28))';
+  const cor = tipo === 'warn' ? 'rgba(232,190,104,.16)' : tipo === 'err' ? 'rgba(232,120,142,.16)' : 'rgba(226,205,160,.22)';
+  const borda = tipo === 'warn' ? 'rgba(232,190,104,.45)' : tipo === 'err' ? 'rgba(232,120,142,.45)' : 'var(--divider-soft,rgba(196,170,120,.34))';
   return '<div style="background:' + cor + ';border:1px solid ' + borda + ';border-radius:10px;padding:10px 12px;' +
     'font-size:12.5px;line-height:1.5;margin-top:10px">' + txt + '</div>';
 }
@@ -3722,9 +3722,9 @@ const KOOK_CSS = `
 .dk-sheet .dk-sig{margin-top:34px;text-align:center;font-size:12px;color:#141414}
 .dk-sheet .dk-sig i{display:block;width:250px;border-top:1px solid #333;margin:26px auto 6px}
 .dk-nota{font-size:12px;line-height:1.5;opacity:.75;margin-top:10px;padding:9px 12px;
-  border-radius:9px;background:rgba(128,128,128,.10)}
+  border-radius:9px;background:rgba(226,205,160,.22)}
 .dk-peca-card{text-align:left;background:var(--surface-2,var(--surface));
-  border:1px solid var(--divider-soft,rgba(128,128,128,.28));border-radius:12px;
+  border:1px solid var(--divider-soft,rgba(196,170,120,.34));border-radius:12px;
   padding:13px 14px;cursor:pointer;color:inherit;display:flex;flex-direction:column;gap:5px;
   transition:border-color .15s,transform .12s}
 .dk-peca-card:hover{border-color:var(--primary);transform:translateY(-2px)}
@@ -3777,7 +3777,7 @@ window.__kmFechar = function(){
 };
 function saida(html){ const o = q('kmOut'); if(o) o.innerHTML = html; }
 function resultado(rotulo, valor, sub){
-  return '<div style="background:var(--surface-2,var(--surface));border:1px solid var(--divider-soft,rgba(128,128,128,.28));' +
+  return '<div style="background:var(--surface-2,var(--surface));border:1px solid var(--divider-soft,rgba(196,170,120,.34));' +
     'border-radius:12px;padding:14px 15px">' +
     '<div style="font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;opacity:.62">' + rotulo + '</div>' +
     '<div style="font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:3px">' + valor + '</div>' +
@@ -4451,10 +4451,10 @@ function kAbrirPeca(id){
       'letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:4px">' + rot + '</label>' +
       (longo
         ? '<textarea id="' + id2 + '" oninput="__kmPeca(\'' + id + '\')" rows="3" style="width:100%;' +
-          'padding:9px 11px;border-radius:9px;border:1px solid var(--divider-soft,rgba(128,128,128,.35));' +
+          'padding:9px 11px;border-radius:9px;border:1px solid var(--divider-soft,rgba(196,170,120,.42));' +
           'background:var(--surface-2,var(--surface));color:inherit;font-size:13.5px;outline:none;resize:vertical"></textarea>'
         : '<input id="' + id2 + '" oninput="__kmPeca(\'' + id + '\')" style="width:100%;padding:9px 11px;' +
-          'border-radius:9px;border:1px solid var(--divider-soft,rgba(128,128,128,.35));' +
+          'border-radius:9px;border:1px solid var(--divider-soft,rgba(196,170,120,.42));' +
           'background:var(--surface-2,var(--surface));color:inherit;font-size:13.5px;outline:none">') +
       '</div>';
   }).join('');
@@ -5042,7 +5042,7 @@ function telaPecasCompleta(){
       '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">' +
       lista.map(p =>
         '<button onclick="kookPeca(\'' + p.id + '\')" style="text-align:left;background:var(--surface-2,var(--surface));' +
-        'border:1px solid var(--divider-soft,rgba(128,128,128,.28));border-radius:12px;padding:13px 14px;' +
+        'border:1px solid var(--divider-soft,rgba(196,170,120,.34));border-radius:12px;padding:13px 14px;' +
         'cursor:pointer;color:inherit;display:flex;flex-direction:column;gap:5px">' +
         '<b style="font-size:13.5px;letter-spacing:-.01em">' + p.nome + '</b>' +
         '<span style="font-size:11.5px;opacity:.7;line-height:1.4">' + p.desc + '</span></button>').join('') +
@@ -5157,7 +5157,7 @@ document.addEventListener("DOMContentLoaded",boot);
     border-radius:9px;font:700 12.5px system-ui;cursor:pointer">Atualizar agora</button>
 </div>
 <script>
-var DK_VERSAO = "d41c1860";
+var DK_VERSAO = "3cf6fa8c";
 function dkAtualizar(){
   try{ localStorage.setItem('miajus_versao', DK_VERSAO); }catch(e){}
   try{
