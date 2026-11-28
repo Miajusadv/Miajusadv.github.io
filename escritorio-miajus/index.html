@@ -1427,7 +1427,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 // Foto da Mia. Coloque o arquivo mia-miajus.png na MESMA PASTA deste index.html.
 // Enquanto o arquivo não existir, o avatar cai automaticamente para o vetor com a letra M.
 // Para usar uma imagem hospedada, troque o valor por uma URL completa (https://...).
-const MIA_FOTO_URL = "./mia-miajus.png";
+const MIA_FOTO_URL = "data:image/webp;base64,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";
 </script>
 
 <div class="app">
@@ -1469,11 +1469,11 @@ const MIA_FOTO_URL = "./mia-miajus.png";
   </svg>
   <span id="btnTemaTxt">Claro</span>
 </button>
-<button class="btn-paleta" id="btnPaletaTop" aria-label="Personalizar cores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.6-9-7.6Z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg>Personalizar cores</button>
+
 <span class="plan-badge">Plano Escritório</span>
 <button class="btn-icon ghost bell rel" id="btnBell" aria-label="Notificações">🔔<span class="dot"></span></button>
 <div class="rel">
-<button class="user-menu" id="userBtn" aria-haspopup="true"><img class="avatar-mia md" src="" alt="Usuária"><span class="who"><strong>Dra. Camila Ferraz</strong>OAB/SP 312.445</span></button>
+<button class="user-menu" id="userBtn" aria-haspopup="true"><img class="avatar-mia md" src="" alt="Usuária"><span class="who"><strong>Dra. Marcela Melo Rodrigues</strong>OAB/SP ______</span></button>
 <div class="menu-pop hidden" id="userMenu">
 <button data-go="config">Configurações</button>
 <button data-go="admin">Administração de planos</button>
@@ -1493,7 +1493,7 @@ const MIA_FOTO_URL = "./mia-miajus.png";
 <aside class="drawer" id="drawer" aria-label="Detalhes"></aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 <div class="toasts" id="toasts"></div>
-<button class="fab-paleta tip" id="fabPaleta" data-tip="Personalizar cores" aria-label="Personalizar cores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.6-9-7.6Z"/></svg></button>
+
 <button class="fab-wa" id="fabWa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></button>
 <div class="wa-panel" id="waPanel">
 <strong style="color:var(--title)">Fale com a equipe MiaJus</strong>
@@ -2305,17 +2305,17 @@ const PECAS = ["Petição inicial","Contestação","Réplica","Recurso de apela�
 const AREA_PECA = ["Cível","Cível","Cível","Cível","Cível","Cível","Tributário","Tributário","Cível","Cível","Cível","Cível","Cível","Trabalhista","Trabalhista","Trabalhista","Cível","Cível","Família","Família","Família","Penal","Penal","Cível"];
 const CALC = [
 ["Custas e taxa judiciária","Cálculo por faixas e estado","custas","Custas"],
-["Honorários sucumbenciais","Percentual sobre a condenação","gen","Sucumbência"],
-["Honorários contratuais","Êxito, mensal ou fixo","gen","Contratual"],
-["Correção monetária e juros","IPCA-E e juros legais","gen","Correção"],
-["Prazos processuais","Dias úteis e feriados","gen","Prazos"],
-["Rescisão trabalhista","Verbas e multa do FGTS","gen","Rescisão"],
-["Pensão alimentícia","Percentual sobre renda","gen","Pensão"],
-["Depósito recursal","Valor por instância","gen","Depósito"],
-["Emolumentos","Tabela cartorária","gen","Emolumentos"],
-["Simples Nacional","Alíquota efetiva","gen","Simples"],
-["ISS","Alíquota municipal","gen","ISS"],
-["IR","Tabela progressiva","gen","IR"],
+["Honorários sucumbenciais","Percentual sobre a condenação","km-honorarios","Sucumbência"],
+["Honorários contratuais","Êxito, mensal ou fixo","km-honorariosCont","Contratual"],
+["Correção monetária e juros","IPCA-E e juros legais","km-correcao","Correção"],
+["Prazos processuais","Dias úteis e feriados","km-prazos","Prazos"],
+["Rescisão trabalhista","Verbas e multa do FGTS","km-rescisao","Rescisão"],
+["Pensão alimentícia","Percentual sobre renda","km-pensao","Pensão"],
+["Depósito recursal","Valor por instância","km-deposito","Depósito"],
+["Emolumentos","Tabela cartorária","kookCalcEmolumentos","Emolumentos"],
+["Simples Nacional","Alíquota efetiva","km-simples","Simples"],
+["ISS","Alíquota municipal","km-iss","ISS"],
+["IR","Tabela progressiva","km-irAnual","IR"],
 ["IR mensal 2026","Com redutor da Lei 15.270","km-ir","IR"],
 ["ITCMD e ITBI","Herança, doação e compra","km-itcmd","ITCMD"],
 ["Partilha de bens","Cota de cada herdeiro","km-partilha","Partilha"],
@@ -2476,15 +2476,11 @@ const bannerDemoHtml = demoDismissed ? "" : `
 
 return`
 ${bannerDemoHtml}
-<div class="banner-paleta" style="margin-bottom:18px">
-<div class="ico">${ICO.palette}</div>
-<div class="grow"><h2>Deixe a MiaJus com a sua cara</h2><p>Escolha entre as paletas ou ajuste o tom do lilás e do rosa</p></div>
-<button class="btn lg" data-open-palette>${ICO.palette} Personalizar cores agora</button>
-</div>
+
 <div class="card welcome" style="margin-bottom:18px">
 ${miaImg("lg")}
 <div class="grow" style="min-width:240px">
-<span class="eyebrow">Bom dia, Dra. Camila Ferraz</span>
+<span class="eyebrow">Bom dia, Dra. Marcela Melo Rodrigues</span>
 <h2 style="font-size:20px;margin-top:8px">Você tem 6 prazos nos próximos 7 dias</h2>
 <p class="muted small" style="margin-top:4px">A Mia já revisou as publicações de hoje e separou o que merece atenção primeiro.</p>
 <div class="suggest">
@@ -2618,9 +2614,9 @@ return`<div class="msg user"><div class="bubble">${intro}</div></div>
 }
 
 V.calculadoras=()=>`
-<div class="view-head"><div><span class="eyebrow">12 cálculos</span><h1 style="margin-top:8px">Calculadoras</h1><p>Cálculos jurídicos e tributários com memória detalhada, pronta para anexar aos autos.</p></div></div>
+<div class="view-head"><div><span class="eyebrow">16 cálculos</span><h1 style="margin-top:8px">Calculadoras</h1><p>Cálculos jurídicos e tributários com memória detalhada, pronta para anexar aos autos.</p></div></div>
 <div class="calc-grid" style="margin-bottom:18px">
-${CALC.map((c,i)=>`<div class="card calc-card" data-calc="${i}" tabindex="0" role="button"><div class="row between"><div class="ico">${ICON_CALC}</div>${((c[2]||"").indexOf("km-")===0||i===0)?'<span class="badge ok">Funcional</span>':DEMO_TAG}</div><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join("")}
+${CALC.map((c,i)=>`<div class="card calc-card" data-calc="${i}" tabindex="0" role="button"><div class="row between"><div class="ico">${ICON_CALC}</div>${(c[2]||"").indexOf("gen")!==0||i===0?'<span class="badge ok">Funcional</span>':DEMO_TAG}</div><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join("")}
 </div>
 <div class="card" id="calcBox">
 <div class="row between"><div><div class="card-title">Custas e taxa judiciária <span class="badge ok">Cálculo em tempo real</span></div>
@@ -2720,7 +2716,7 @@ ${[...CLIENTS_PF,...CLIENTS_PJ].map((c,i)=>`<tr><td><strong style="color:var(--t
 <div class="card-title" style="font-size:13px">Histórico do cliente</div>
 <div class="list-item"><div class="grow"><strong>Contestação juntada aos autos</strong><span>Há 2 dias · Processo 1002345-67.2026.8.26.0100</span></div></div>
 <div class="list-item"><div class="grow"><strong>Procuração ad judicia assinada</strong><span>14/10/2026 · Cláusula ad judicia et extra</span></div></div>
-<div class="field"><label for="obsCli">Observações internas</label><textarea class="textarea" id="obsCli">Cliente prefere contato pelo WhatsApp (11) 98124-5501 no período da tarde. Atendimento conduzido pela Dra. Camila Ferraz.</textarea><span class="helper">Anotações visíveis apenas à equipe do escritório.</span></div>
+<div class="field"><label for="obsCli">Observações internas</label><textarea class="textarea" id="obsCli">Cliente prefere contato pelo WhatsApp (11) 98124-5501 no período da tarde. Atendimento conduzido pela Dra. Marcela Melo Rodrigues.</textarea><span class="helper">Anotações visíveis apenas à equipe do escritório.</span></div>
 <div class="row"><button class="btn secondary sm" data-dictate="cliente">${ICO.mic} Ditar observação</button><button class="btn sm" data-toast="Observações salvas">Salvar</button></div>
 </div></div>
 </div>`;
@@ -2794,15 +2790,15 @@ ${p.flag?`<span class="badge solid flag">${p.flag}</span>`:''}${p.highlight?`<sp
 <div class="helper" style="margin-top:14px">Preços em reais, sem fidelidade. Pagamento por Pix, boleto ou cartão.</div>`;
 
 V.config=()=>`
-<div class="view-head"><div><span class="eyebrow">Ferraz & Nogueira Advogados Associados</span><h1 style="margin-top:8px">Configurações</h1><p>Dados do escritório, equipe, integrações, faturamento e aparência.</p></div><button class="btn" data-toast="Configurações salvas">Salvar alterações</button></div>
+<div class="view-head"><div><span class="eyebrow">Marcela Melo Rodrigues — Advocacia</span><h1 style="margin-top:8px">Configurações</h1><p>Dados do escritório, equipe, integrações, faturamento e aparência.</p></div><button class="btn" data-toast="Configurações salvas">Salvar alterações</button></div>
 <div class="tabs"><button class="tab active">Escritório</button><button class="tab">Equipe e permissões</button><button class="tab">Integrações</button><button class="tab">Faturamento e uso</button><button class="tab">Aparência dos documentos</button></div>
 <div class="grid g2" style="margin-bottom:16px">
 <div class="card stack"><div class="card-title">Dados do escritório</div><div class="card-sub">Usados nos cabeçalhos das peças e nas propostas</div>
-<div class="field"><label>Razão social</label><input class="input" value="Ferraz & Nogueira Advogados Associados"></div>
+<div class="field"><label>Razão social</label><input class="input" value="Marcela Melo Rodrigues — Advocacia"></div>
 <div class="field"><label>CNPJ</label><input class="input" value="38.741.902/0001-55"></div>
 <div class="field"><label>Endereço</label><input class="input" value="Av. Paulista, 1754, 11º andar – Bela Vista, São Paulo/SP"></div></div>
 <div class="card stack"><div class="card-title">Equipe e permissões</div><div class="card-sub">Defina quem pode ver financeiro e editar peças</div>
-<div class="list-item"><div class="grow"><strong>Dra. Camila Ferraz</strong><span>Sócia fundadora · OAB/SP 312.445</span></div><span class="badge ok">Administradora</span></div>
+<div class="list-item"><div class="grow"><strong>Dra. Marcela Melo Rodrigues</strong><span>Sócia fundadora · OAB/SP ______</span></div><span class="badge ok">Administradora</span></div>
 <div class="list-item"><div class="grow"><strong>Dr. Rafael Nogueira</strong><span>Sócio coordenador · OAB/SP 287.109</span></div><span class="badge">Advogado sênior</span></div>
 <div class="list-item"><div class="grow"><strong>Beatriz Alcantara</strong><span>Assistente jurídica · estagiária OAB</span></div><span class="badge">Estagiária</span></div></div>
 </div>
@@ -2917,7 +2913,7 @@ V.editor=()=>`
 <h2>III – DOS PEDIDOS</h2>
 <p>Ante o exposto, requer a citação da Ré, a total procedência da ação para condenar à devolução da quantia com juros e correção monetária, bem como à condenação em danos morais e honorários sucumbenciais de 20%.</p>
 <p>São Paulo, 10 de novembro de 2026.</p>
-<p style="text-align:center;margin-top:30px">______________________________<br>Dra. Camila Ferraz — OAB/SP 312.445<br>Dr. Rafael Nogueira — OAB/SP 287.109</p>
+<p style="text-align:center;margin-top:30px">______________________________<br>Dra. Marcela Melo Rodrigues — OAB/SP ______<br>Dr. Rafael Nogueira — OAB/SP 287.109</p>
 </div></div>
 <aside class="card" id="iaPanel" style="position:sticky;top:90px">
 <div class="row between"><strong style="color:var(--title)">Sugestão da Mia</strong>${AI('',true)}</div>
@@ -3411,7 +3407,7 @@ if(e.target.closest("#webToggleTop")){webOn=!webOn;document.querySelectorAll("[d
 const ai=e.target.closest("[data-action]");
 if(ai){handleAction(ai.dataset.action,ai);return}
 const cv=e.target.closest("[data-conv]");if(cv){document.querySelectorAll(".conv").forEach(x=>x.classList.remove("active"));cv.classList.add("active");document.getElementById("chatBox").innerHTML=chatHtml(cv.dataset.conv);return}
-const cl=e.target.closest("[data-calc]");if(cl){var cd=CALC[cl.dataset.calc]||[];var mapax={"km-ir":"kookCalcIrMensal","km-itcmd":"kookCalcItcmd","km-partilha":"kookCalcPartilha","km-inss":"kookCalcInss"};if(mapax[cd[2]]&&typeof window[mapax[cd[2]]]==="function"){window[mapax[cd[2]]]();return}go("calculadoras");toast("Calculadora aberta: "+cd[0]);return}
+const cl=e.target.closest("[data-calc]");if(cl){var cd=CALC[cl.dataset.calc]||[];var mapax={"km-ir":"kookCalcIrMensal","km-itcmd":"kookCalcItcmd","km-partilha":"kookCalcPartilha","km-inss":"kookCalcInss","km-honorarios":"kookHonorarios","km-honorariosCont":"kookHonorariosCont","km-correcao":"kookCorrecao","km-prazos":"kookPrazos","km-rescisao":"kookRescisao","km-pensao":"kookPensao","km-deposito":"kookDeposito","kookCalcEmolumentos":"kookCalcEmolumentos","km-simples":"kookSimples","km-iss":"kookISS","km-irAnual":"kookIRAnual"};if(mapax[cd[2]]&&typeof window[mapax[cd[2]]]==="function"){window[mapax[cd[2]]]();return}go("calculadoras");toast("Calculadora aberta: "+cd[0]);return}
 const pl=e.target.closest("[data-period]");if(pl){document.querySelectorAll("[data-period]").forEach(x=>x.classList.toggle("active",x===pl));const mult=pl.dataset.period==="anual"?10/12:1;document.querySelectorAll("[data-price]").forEach(p=>{const base=+p.dataset.price;p.textContent="R$ "+Math.round(base*mult)});toast(pl.dataset.period==="anual"?"Plano anual: dois meses grátis":"Plano mensal selecionado");return}
 const fin=e.target.closest("[data-fin]");if(fin){document.querySelectorAll("[data-fin]").forEach(x=>x.classList.toggle("active",x===fin));toast("Aba: "+fin.dataset.fin);return}
 const cli=e.target.closest("[data-cli]");if(cli){const all=[...CLIENTS_PF,...CLIENTS_PJ];const c=all[+cli.dataset.cli];document.getElementById("cliName").textContent=c.nome;document.getElementById("cliName").nextElementSibling.textContent=(c.tipo==="PF"?"Pessoa física · CPF ":"Pessoa jurídica · CNPJ ")+c.doc;return}
@@ -3455,11 +3451,11 @@ openDrawer(`<div class="drawer-head"><div><span class="eyebrow">${p.tribunal} ·
 }
 function procTab(t,p){
 if(t==="Capa")return`<div class="grid g2"><div class="card"><div class="helper">Classe Processual</div><strong style="color:var(--title)">${p.classe||"Procedimento Comum Cível"}</strong></div><div class="card"><div class="helper">Tribunal / Vara</div><strong style="color:var(--title)">${p.tribunal} · Foro de Origem</strong></div><div class="card"><div class="helper">Último andamento</div><strong style="color:var(--title)">${p.andamento}</strong></div><div class="card"><div class="helper">Próximo prazo</div><span class="badge ${p.status}">${p.prazo}</span></div></div>`;
-if(t==="Partes")return`<div class="list-item"><div class="grow"><strong>${p.cliente}</strong><span>Cliente patrocinado · Dra. Camila Ferraz e Dr. Rafael Nogueira</span></div></div><div class="list-item"><div class="grow"><strong>${p.parte}</strong><span>Parte contrária nos autos</span></div></div>`;
+if(t==="Partes")return`<div class="list-item"><div class="grow"><strong>${p.cliente}</strong><span>Cliente patrocinado · Dra. Marcela Melo Rodrigues</span></div></div><div class="list-item"><div class="grow"><strong>${p.parte}</strong><span>Parte contrária nos autos</span></div></div>`;
 if(t==="Andamentos")return`<div class="tl"><div class="tl-item"><strong>${p.andamento}</strong><span>${p.prazo}</span></div><div class="tl-item"><strong>Certidão de publicação no DJE</strong><span>04/11/2026</span></div><div class="tl-item"><strong>Distribuição do feito</strong><span>15/02/2026</span></div></div>`;
 if(t==="Documentos")return`<div class="list-item"><div class="grow"><strong>Petição_Inicial_Protocolada.pdf</strong><span>v1 · 15/02/2026</span></div><button class="btn secondary sm" data-toast="Arquivo baixado">Baixar</button></div><div class="list-item"><div class="grow"><strong>Procuracao_e_Documentos.pdf</strong><span>v1 · 15/02/2026</span></div><button class="btn secondary sm" data-toast="Arquivo baixado">Baixar</button></div>`;
 if(t==="Anotações")return`<div class="field"><label for="pNota">Anotação do processo</label><textarea class="textarea" id="pNota" placeholder="Ex.: aguardar manifestação da perícia e conferir prazo"></textarea><span class="helper">Visível apenas à equipe do escritório.</span></div><div class="row" style="margin-top:10px"><button class="btn secondary sm" data-dictate="cliente">${ICO.mic} Ditar</button><button class="btn sm" data-toast="Anotação salva">Salvar</button></div>`;
-if(t==="IA")return`<div class="card" style="margin-bottom:12px"><div class="row between"><strong style="color:var(--title)">Converse com o processo com a Mia ${DEMO_TAG}</strong>${AI('',true)}</div><p class="small" style="margin-top:8px">Resumo inteligente dos autos ${p.cnj}. Patrocinado: ${p.cliente} × ${p.parte}. O próximo prazo limite é ${p.prazo}. Faça perguntas diretamente sobre o histórico processual.</p></div><div class="chat" style="margin-bottom:10px"><div class="msg">${miaImg("md")}<div class="bubble">Olá, Dra. Camila! Analisei este processo. Qual tese ou prazo você quer detalhar agora?</div></div></div><div class="chat-input"><input class="input grow" placeholder="Pergunte sobre o processo (ex: teses cabíveis)"><button class="btn sm" data-toast="Pergunta enviada à Mia">Enviar ${DEMO_TAG}</button><button class="btn secondary btn-icon" data-dictate="chat" aria-label="Ditar">${ICO.mic}</button></div>`;
+if(t==="IA")return`<div class="card" style="margin-bottom:12px"><div class="row between"><strong style="color:var(--title)">Converse com o processo com a Mia ${DEMO_TAG}</strong>${AI('',true)}</div><p class="small" style="margin-top:8px">Resumo inteligente dos autos ${p.cnj}. Patrocinado: ${p.cliente} × ${p.parte}. O próximo prazo limite é ${p.prazo}. Faça perguntas diretamente sobre o histórico processual.</p></div><div class="chat" style="margin-bottom:10px"><div class="msg">${miaImg("md")}<div class="bubble">Olá, Dra. Marcela! Analisei este processo. Qual tese ou prazo você quer detalhar agora?</div></div></div><div class="chat-input"><input class="input grow" placeholder="Pergunte sobre o processo (ex: teses cabíveis)"><button class="btn sm" data-toast="Pergunta enviada à Mia">Enviar ${DEMO_TAG}</button><button class="btn secondary btn-icon" data-dictate="chat" aria-label="Ditar">${ICO.mic}</button></div>`;
 return""}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-ptab]");if(!t)return;document.querySelectorAll("[data-ptab]").forEach(x=>x.classList.toggle("active",x===t));const idx=PROC.findIndex(()=>true);document.getElementById("pBody").innerHTML=procTab(t.dataset.ptab,PROC[currentProcIdx()]);});
 function currentProcIdx(){const h=document.querySelector("#drawer .cnj");if(!h)return 0;return PROC.findIndex(p=>p.cnj===h.textContent)}
@@ -3477,7 +3473,7 @@ exportCal:()=>{const txt="BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:R�
 exportIcal:()=>{dl(new Blob(["BEGIN:VCALENDAR\nEND:VCALENDAR"],{type:"text/calendar"}),"prazos.ics");toast("Arquivo iCal (.ics) baixado","ok")},
 novaPecaIA:()=>{go("editor");toast("Peça gerada com IA a partir de modelo de exemplo")},
 editarPeca:()=>{editorTitle=el.dataset.title;go("editor")},
-abrirContrato:()=>{openDrawer(`<div class="drawer-head"><div><span class="eyebrow">Modelo</span><h2 style="font-size:18px;margin-top:8px">${CONTRATOS[+el.dataset.idx]}</h2></div><button class="btn ghost btn-icon" data-close>${ICO.x}</button></div><div class="drawer-body stack"><div class="field"><label for="cOutorg">Outorgante</label><input class="input" id="cOutorg" value="Maria Aparecida Souza Lima"></div><div class="field"><label for="cOutorgado">Outorgado</label><input class="input" id="cOutorgado" value="Dra. Camila Ferraz — OAB/SP 312.445"></div><div class="field"><label for="cPode">Poderes</label><textarea class="textarea" id="cPode">Foro em geral, com cláusula ad judicia et extra para propor e acompanhar ações no TJSP.</textarea></div><label class="row small"><input type="checkbox" checked> Incluir cláusula de honorários contratuais</label><label class="row small"><input type="checkbox"> Incluir cláusula de confidencialidade</label><div class="card" style="background:var(--bg)"><div class="helper">Prévia do instrumento</div><p class="small" style="margin-top:6px">Pelo presente instrumento, <mark style="background:rgba(248,187,208,.45);color:var(--on-accent)">Maria Aparecida Souza Lima</mark>, CPF 412.876.930-15, nomeia e constitui <mark style="background:rgba(248,187,208,.45);color:var(--on-accent)">Dra. Camila Ferraz</mark>, OAB/SP 312.445, para representá-la com poderes de foro em geral.</p><div class="row" style="margin-top:8px">${aiWrap('<span class="badge">Análise de cláusulas de risco</span>',false)} ${aiWrap('<span class="badge">Extração de dados</span>',false)}</div></div></div><div class="drawer-foot"><button class="btn secondary" data-toast="Contrato baixado em DOCX">Baixar</button><button class="btn" data-close data-toast="Contrato salvo">Salvar</button></div>`)},
+abrirContrato:()=>{openDrawer(`<div class="drawer-head"><div><span class="eyebrow">Modelo</span><h2 style="font-size:18px;margin-top:8px">${CONTRATOS[+el.dataset.idx]}</h2></div><button class="btn ghost btn-icon" data-close>${ICO.x}</button></div><div class="drawer-body stack"><div class="field"><label for="cOutorg">Outorgante</label><input class="input" id="cOutorg" value="Maria Aparecida Souza Lima"></div><div class="field"><label for="cOutorgado">Outorgado</label><input class="input" id="cOutorgado" value="Dra. Marcela Melo Rodrigues — OAB/SP ______"></div><div class="field"><label for="cPode">Poderes</label><textarea class="textarea" id="cPode">Foro em geral, com cláusula ad judicia et extra para propor e acompanhar ações no TJSP.</textarea></div><label class="row small"><input type="checkbox" checked> Incluir cláusula de honorários contratuais</label><label class="row small"><input type="checkbox"> Incluir cláusula de confidencialidade</label><div class="card" style="background:var(--bg)"><div class="helper">Prévia do instrumento</div><p class="small" style="margin-top:6px">Pelo presente instrumento, <mark style="background:rgba(248,187,208,.45);color:var(--on-accent)">Maria Aparecida Souza Lima</mark>, CPF 412.876.930-15, nomeia e constitui <mark style="background:rgba(248,187,208,.45);color:var(--on-accent)">Dra. Marcela Melo Rodrigues</mark>, OAB/SP ______, para representá-la com poderes de foro em geral.</p><div class="row" style="margin-top:8px">${aiWrap('<span class="badge">Análise de cláusulas de risco</span>',false)} ${aiWrap('<span class="badge">Extração de dados</span>',false)}</div></div></div><div class="drawer-foot"><button class="btn secondary" data-toast="Contrato baixado em DOCX">Baixar</button><button class="btn" data-close data-toast="Contrato salvo">Salvar</button></div>`)},
 voltarPecas:()=>go("pecas"),
 iaEditor:()=>{runIA("Gerar",document.getElementById("docArea"))},
 expCSV:()=>{const rows=FIN_LINES.map(f=>[f.desc,f.cliente,f.tipo,f.valor,f.venc,f.status].join(";")).join("\n");dl(new Blob(["Descrição;Cliente;Tipo;Valor;Vencimento;Status\n"+rows],{type:"text/csv"}),"financeiro.csv");toast("Planilha CSV exportada","ok")},
@@ -4542,6 +4538,360 @@ function kCalcIrMensal(){
         linhaRv('IR a pagar', K_MOEDA(ir), 'total')));
   }
   abrirJanela('IR mensal','Retenção na fonte ou carnê-leão', corpo, calc);
+}
+
+/* ===== CALCULADORAS REAIS — substituem as 11 que eram demonstração ===== */
+
+/* --- Honorários sucumbenciais / contratuais --- */
+function kCalcHonorarios(modo){
+  const suc = modo === 'suc';
+  const corpo =
+    campo('khoBase', suc ? 'Proveito econômico / valor da condenação (R$)' : 'Valor do contrato / causa (R$)', '', 'inputmode="decimal" placeholder="100.000,00"') +
+    campo('khoPerc','Percentual (%)', suc ? '15' : '20', 'inputmode="decimal"',
+      suc ? 'O art. 85 do CPC admite de 10% a 20%.' : 'Conforme a tabela da sua seccional da OAB.') +
+    campo('khoEntrada','Entrada (R$)','0','inputmode="decimal"','Abatida antes do parcelamento.') +
+    campo('khoParcelas','Parcelas','1','inputmode="numeric"') +
+    (suc ? aviso('Percentual fora da faixa de <b>10% a 20%</b> foge do art. 85 do CPC e costuma ser ajustado pelo juízo.','warn')
+         : aviso('Honorário contratual segue a tabela da OAB da sua seccional e o que foi ajustado com o cliente.'));
+
+  function calc(){
+    const base = K_num(q('khoBase').value), perc = K_num(q('khoPerc').value)/100;
+    const entrada = K_num(q('khoEntrada').value);
+    const n = Math.max(1, Math.round(K_num(q('khoParcelas').value)) || 1);
+    const total = base * perc;
+    const saldo = Math.max(0, total - entrada);
+    const parcela = saldo / n;
+    let extra = '';
+    if(suc && (perc < 0.10 || perc > 0.20)) extra = aviso('Percentual fora da faixa do art. 85 do CPC.','warn');
+    saida(resultado(suc ? 'Honorário de sucumbência' : 'Honorário contratual', K_MOEDA(total),
+        K_N2(perc*100) + '% sobre ' + K_MOEDA(base)) +
+      caixa(linhaRv('Base', K_MOEDA(base)) +
+        (entrada ? linhaRv('Entrada', '− ' + K_MOEDA(entrada), 'ded') : '') +
+        linhaRv('Saldo a parcelar', K_MOEDA(saldo)) +
+        linhaRv(n + '× de', K_MOEDA(parcela), 'total')) + extra);
+  }
+  abrirJanela(suc ? 'Honorários sucumbenciais' : 'Honorários contratuais',
+    suc ? 'Art. 85 do CPC — de 10% a 20% sobre o proveito econômico' : 'Percentual sobre o valor, com parcelamento',
+    corpo, calc);
+}
+window.kookHonorarios = function(){ kCalcHonorarios('suc'); };
+window.kookHonorariosCont = function(){ kCalcHonorarios('cont'); };
+window.kookCorrecao = kCalcCorrecao;
+window.kookPrazos = kCalcPrazos;
+window.kookRescisao = kCalcRescisao;
+window.kookPensao = kCalcPensao;
+window.kookDeposito = kCalcDeposito;
+window.kookSimples = kCalcSimples;
+window.kookISS = kCalcISS;
+window.kookIRAnual = kCalcIRAnual;
+
+/* --- Correção monetária e juros --- */
+function kCalcCorrecao(){
+  const corpo =
+    campo('kcoValor','Valor original (R$)','','inputmode="decimal" placeholder="10.000,00"') +
+    campo('kcoDias','Dias entre as datas','','inputmode="numeric"','Conte do vencimento até hoje.') +
+    campoSelect('kcoIdx','Correção',[{v:'nenhum',t:'Sem correção'},{v:'mensal',t:'Percentual mensal composto'},{v:'anual',t:'Percentual anual composto'}],'mensal') +
+    campo('kcoTx','Taxa de correção (%)','0','inputmode="decimal"','Ao mês ou ao ano, conforme acima.') +
+    campoSelect('kcoJt','Juros',[{v:'simples',t:'Simples'},{v:'compostos',t:'Compostos'},{v:'nenhum',t:'Sem juros'}],'simples') +
+    campo('kcoTj','Juros (% ao mês)','1','inputmode="decimal"','Mora legal comum: 1% ao mês.') +
+    campo('kcoMulta','Multa (%)','0','inputmode="decimal"','Art. 523, §1º do CPC: 10%.') +
+    aviso('O índice é o que você informar (Selic, IPCA-E, IGP-M, INPC ou taxa contratual) — o app aplica a matemática, não busca o índice oficial.');
+
+  function calc(){
+    const v = K_num(q('kcoValor').value);
+    const dias = Math.max(0, K_num(q('kcoDias').value));
+    const meses = dias/30, anos = dias/365;
+    const idx = q('kcoIdx').value, tx = K_num(q('kcoTx').value)/100;
+    let corr = v;
+    if(idx === 'mensal') corr = v * Math.pow(1+tx, meses);
+    else if(idx === 'anual') corr = v * Math.pow(1+tx, anos);
+    const valorCorr = corr - v;
+    const jt = q('kcoJt').value, tj = K_num(q('kcoTj').value)/100;
+    let juros = 0;
+    if(jt === 'simples') juros = corr * tj * meses;
+    else if(jt === 'compostos') juros = corr * (Math.pow(1+tj, meses) - 1);
+    const multa = corr * (K_num(q('kcoMulta').value)/100);
+    const total = corr + juros + multa;
+    saida(resultado('Total atualizado', K_MOEDA(total), dias + ' dias · ' + K_N2(meses) + ' meses') +
+      caixa(linhaRv('Valor original', K_MOEDA(v)) +
+        (valorCorr ? linhaRv('Correção', K_MOEDA(valorCorr)) : '') +
+        linhaRv('Corrigido', K_MOEDA(corr)) +
+        (juros ? linhaRv('Juros (' + jt + ')', K_MOEDA(juros)) : '') +
+        (multa ? linhaRv('Multa', K_MOEDA(multa)) : '') +
+        linhaRv('Total', K_MOEDA(total), 'total')));
+  }
+  abrirJanela('Correção monetária e juros','Atualização de débito com juros e multa', corpo, calc);
+}
+
+/* --- Prazos processuais em dias úteis --- */
+function kCalcPrazos(){
+  const corpo =
+    campo('kpzIni','Data da intimação / publicação','','type="date"') +
+    campo('kpzDias','Prazo em dias úteis','15','inputmode="numeric"') +
+    campo('kpzFeriados','Feriados no período (dd/mm, separados por vírgula)','','','Ex.: 25/12, 01/01. Fins de semana já são pulados.') +
+    aviso('Contagem em <b>dias úteis</b> (art. 219 do CPC), excluído o dia do começo e incluído o do vencimento. Confira feriados locais e o recesso do seu tribunal.','warn');
+
+  function calc(){
+    const ini = q('kpzIni').value;
+    if(!ini){ saida(aviso('Informe a data de início.','warn')); return; }
+    const dias = Math.max(0, Math.round(K_num(q('kpzDias').value)));
+    const feriados = (q('kpzFeriados').value || '').split(',').map(x=>x.trim()).filter(Boolean);
+    const d = new Date(ini + 'T12:00:00');
+    let contados = 0, pulados = 0, guard = 0;
+    while(contados < dias && guard < 4000){
+      d.setDate(d.getDate()+1); guard++;
+      const dow = d.getDay();
+      const ddmm = String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0');
+      const util = dow !== 0 && dow !== 6 && feriados.indexOf(ddmm) < 0;
+      if(util) contados++; else pulados++;
+    }
+    const fim = q('kpzIni').value ? d : null;
+    const fimTxt = d.toLocaleDateString('pt-BR');
+    saida(resultado('Vencimento', fimTxt, d.toLocaleDateString('pt-BR',{weekday:'long'})) +
+      caixa(linhaRv('Início', new Date(ini+'T12:00:00').toLocaleDateString('pt-BR')) +
+        linhaRv('Dias úteis', String(dias)) +
+        linhaRv('Dias não úteis pulados', String(pulados)) +
+        linhaRv('Vencimento', fimTxt, 'total')));
+  }
+  abrirJanela('Prazos processuais','Contagem em dias úteis, com feriados', corpo, calc);
+}
+
+/* --- Rescisão trabalhista --- */
+function kCalcRescisao(){
+  const corpo =
+    campo('krsSal','Salário bruto mensal (R$)','','inputmode="decimal" placeholder="3.000,00"') +
+    campo('krsAdm','Data de admissão','','type="date"') +
+    campo('krsDem','Data de saída','','type="date"') +
+    campoSelect('krsTipo','Motivo',[
+      {v:'sem',t:'Dispensa sem justa causa'},
+      {v:'com',t:'Dispensa por justa causa'},
+      {v:'pedido',t:'Pedido de demissão'},
+      {v:'acordo',t:'Acordo entre as partes (art. 484-A)'}
+    ],'sem') +
+    campo('krsFgts','Saldo do FGTS (R$)','0','inputmode="decimal"','Consulta no extrato.') +
+    campo('krsFerias','Férias vencidas (períodos)','0','inputmode="numeric"') +
+    aviso('Cálculo estimativo das verbas principais. Não inclui horas extras, adicionais, comissões nem descontos de INSS/IRRF sobre o total.');
+
+  function calc(){
+    const sal = K_num(q('krsSal').value);
+    const adm = q('krsAdm').value, dem = q('krsDem').value;
+    const tipo = q('krsTipo').value;
+    const fgts = K_num(q('krsFgts').value);
+    const feriasVenc = Math.max(0, Math.round(K_num(q('krsFerias').value)));
+    let anos = 0, mesesTrab = 0;
+    if(adm && dem){
+      const a = new Date(adm+'T12:00:00'), b = new Date(dem+'T12:00:00');
+      const mesesTotal = (b.getFullYear()-a.getFullYear())*12 + (b.getMonth()-a.getMonth()) + 1;
+      anos = Math.floor(mesesTotal/12);
+      mesesTrab = mesesTotal;
+    }
+    const avisoPrevio = tipo === 'sem' ? Math.min(90, 30 + anos*3) : 0;
+    const saldoSalario = sal/30 * 15; /* estimativa de 15 dias */
+    const feriasProp = sal/12 * (mesesTrab % 12) * (4/3);
+    const decimoProp = sal/12 * (mesesTrab % 12);
+    const feriasVencV = sal * feriasVenc * (4/3);
+    const multaFgts = tipo === 'sem' ? fgts*0.40 : tipo === 'acordo' ? fgts*0.20 : 0;
+    const avisoV = sal/30 * avisoPrevio;
+    const total = saldoSalario + feriasProp + feriasVencV + decimoProp + multaFgts + avisoV;
+    saida(resultado('Total estimado', K_MOEDA(total), tiposTxt(tipo)) +
+      caixa(linhaRv('Saldo de salário (15 dias)', K_MOEDA(saldoSalario)) +
+        (avisoV ? linhaRv('Aviso prévio (' + avisoPrevio + ' dias)', K_MOEDA(avisoV)) : '') +
+        linhaRv('Férias proporcionais + 1/3', K_MOEDA(feriasProp)) +
+        (feriasVencV ? linhaRv('Férias vencidas + 1/3', K_MOEDA(feriasVencV)) : '') +
+        linhaRv('13º proporcional', K_MOEDA(decimoProp)) +
+        (multaFgts ? linhaRv('Multa do FGTS', K_MOEDA(multaFgts)) : '') +
+        linhaRv('Total', K_MOEDA(total), 'total')));
+  }
+  function tiposTxt(t){
+    return t==='sem'?'Dispensa sem justa causa':t==='com'?'Dispensa por justa causa':t==='pedido'?'Pedido de demissão':'Acordo art. 484-A';
+  }
+  abrirJanela('Rescisão trabalhista','Verbas principais por motivo de saída', corpo, calc);
+}
+
+/* --- Pensão alimentícia em atraso --- */
+function kCalcPensao(){
+  const corpo =
+    campo('kpeValor','Valor mensal da pensão (R$)','','inputmode="decimal" placeholder="1.500,00"') +
+    campo('kpeQtd','Parcelas em atraso','3','inputmode="numeric"') +
+    campo('kpeMeses','Meses médios de atraso','3','inputmode="decimal"','Média entre a primeira e a última parcela.') +
+    campo('kpeJuros','Juros ao mês (%)','1','inputmode="decimal"') +
+    campo('kpeMulta','Multa (%)','10','inputmode="decimal"','Art. 523, §1º do CPC.') +
+    campo('kpeCorr','Correção sobre o total (%)','0','inputmode="decimal"') +
+    aviso('A pensão tem execução própria: o art. 528 do CPC permite a prisão nas três últimas parcelas, e o art. 523 a cobrança das anteriores.');
+
+  function calc(){
+    const v = K_num(q('kpeValor').value);
+    const qtd = Math.max(0, Math.round(K_num(q('kpeQtd').value)));
+    const meses = K_num(q('kpeMeses').value);
+    const tj = K_num(q('kpeJuros').value)/100;
+    const mp = K_num(q('kpeMulta').value)/100;
+    const corrP = K_num(q('kpeCorr').value)/100;
+    const principal = v*qtd;
+    const juros = principal*tj*meses;
+    const multa = principal*mp;
+    const corr = (principal+juros+multa)*corrP;
+    const total = principal+juros+multa+corr;
+    saida(resultado('Total cobrável', K_MOEDA(total),
+        qtd + ' parcelas · média de ' + K_N2(meses) + ' meses de atraso') +
+      caixa(linhaRv('Principal (' + qtd + '× ' + K_MOEDA(v) + ')', K_MOEDA(principal)) +
+        linhaRv('Juros de mora', K_MOEDA(juros)) +
+        linhaRv('Multa (' + K_N2(mp*100) + '%)', K_MOEDA(multa)) +
+        (corr ? linhaRv('Correção', K_MOEDA(corr)) : '') +
+        linhaRv('Total', K_MOEDA(total), 'total')));
+  }
+  abrirJanela('Pensão alimentícia em atraso','Parcelas vencidas, juros e multa', corpo, calc);
+}
+
+/* --- Depósito recursal (TST) --- */
+function kCalcDeposito(){
+  const corpo =
+    campoSelect('kdrRecurso','Recurso',[
+      {v:'ro',t:'Recurso ordinário'},
+      {v:'rr',t:'Recurso de revista / embargos / ação rescisória'}
+    ],'ro') +
+    campo('kdrCond','Condenação (R$)','','inputmode="decimal"','O depósito é limitado ao valor da condenação.') +
+    campoSelect('kdrJa','Já houve depósito neste processo?',[{v:'nao',t:'Não — primeiro depósito'},{v:'sim',t:'Sim — complementar'}],'nao') +
+    campo('kdrJaValor','Valor já depositado (R$)','0','inputmode="decimal"') +
+    aviso('Valores do <b>Ato SEGJUD.GP nº 381/2026</b> do TST, vigentes desde 01/08/2026 (INPC de jul/2025 a jun/2026).');
+
+  function calc(){
+    const RO = 14411.57, RR = 28823.14;
+    const teto = q('kdrRecurso').value === 'rr' ? RR : RO;
+    const cond = K_num(q('kdrCond').value);
+    const ja = K_num(q('kdrJaValor').value);
+    const base = cond > 0 ? Math.min(teto, cond) : teto;
+    const devido = Math.max(0, base - (q('kdrJa').value === 'sim' ? ja : 0));
+    saida(resultado('Depósito a recolher', K_MOEDA(devido),
+        q('kdrRecurso').value === 'rr' ? 'Limite de R$ 28.823,14' : 'Limite de R$ 14.411,57') +
+      caixa(linhaRv('Limite do TST', K_MOEDA(teto)) +
+        (cond > 0 ? linhaRv('Condenação', K_MOEDA(cond)) : '') +
+        linhaRv('Base aplicável', K_MOEDA(base)) +
+        (ja ? linhaRv('Já depositado', '− ' + K_MOEDA(ja), 'ded') : '') +
+        linhaRv('A recolher', K_MOEDA(devido), 'total')));
+  }
+  abrirJanela('Depósito recursal','Limites do TST vigentes em 2026', corpo, calc);
+}
+
+/* --- Simples Nacional --- */
+function kCalcSimples(){
+  const corpo =
+    campo('ksnFat','Receita do mês (R$)','','inputmode="decimal" placeholder="50.000,00"') +
+    campo('ksnRbt','Receita dos últimos 12 meses (R$)','','inputmode="decimal"') +
+    campoSelect('ksnAnexo','Anexo',[
+      {v:'1',t:'Anexo I — Comércio'},
+      {v:'2',t:'Anexo II — Indústria'},
+      {v:'3',t:'Anexo III — Serviços (locação, escolas, agência)'},
+      {v:'4',t:'Anexo IV — Serviços (construção, limpeza, vigilância)'},
+      {v:'5',t:'Anexo V — Serviços (auditoria, jornalismo, tecnologia)'}
+    ],'3') +
+    aviso('Faixas e alíquotas da <b>LC 123/2006</b>, Anexo da Resolução CGSN nº 140/2018. A alíquota efetiva é calculada pela fórmula da lei: (RBT12 × alíquota − parcela a deduzir) ÷ RBT12. Serviços do Anexo III e V podem ter o Fator R acima de 28%.','warn');
+
+  function calc(){
+    const fat = K_num(q('ksnFat').value);
+    const rbt = K_num(q('ksnRbt').value) || fat*12;
+    const anexo = q('ksnAnexo').value;
+    /* [limite, aliquota nominal, parcela a deduzir] */
+    const TAB = {
+      '1':[[180000,.04,0],[360000,.073,5940],[720000,.095,13860],[1800000,.107,22500],[3600000,.143,87300],[4800000,.19,378000]],
+      '2':[[180000,.045,0],[360000,.078,5940],[720000,.1,13860],[1800000,.112,22500],[3600000,.147,85500],[4800000,.3,720000]],
+      '3':[[180000,.06,0],[360000,.112,9360],[720000,.135,17640],[1800000,.16,35640],[3600000,.21,125640],[4800000,.33,648000]],
+      '4':[[180000,.045,0],[360000,.09,8100],[720000,.102,12420],[1800000,.14,39780],[3600000,.22,183780],[4800000,.33,828000]],
+      '5':[[180000,.155,0],[360000,.18,4500],[720000,.195,9900],[1800000,.205,17100],[3600000,.23,62100],[4800000,.305,540000]]
+    };
+    const tab = TAB[anexo];
+    let faixa = tab[tab.length-1], i = 0;
+    for(; i<tab.length; i++){ if(rbt <= tab[i][0]){ faixa = tab[i]; break; } }
+    const efetiva = rbt > 0 ? (rbt * faixa[1] - faixa[2]) / rbt : 0;
+    const das = fat * Math.max(0, efetiva);
+    const excede = rbt > 4800000;
+    saida(resultado('DAS do mês', K_MOEDA(das),
+        'Alíquota efetiva ' + K_N2(Math.max(0,efetiva)*100) + '% · Anexo ' + anexo) +
+      caixa(linhaRv('Receita do mês', K_MOEDA(fat)) +
+        linhaRv('RBT12', K_MOEDA(rbt)) +
+        linhaRv('Faixa', 'até ' + K_MOEDA(faixa[0])) +
+        linhaRv('Alíquota nominal', K_N2(faixa[1]*100) + '%') +
+        linhaRv('Parcela a deduzir', K_MOEDA(faixa[2])) +
+        linhaRv('Alíquota efetiva', K_N2(Math.max(0,efetiva)*100) + '%') +
+        linhaRv('DAS', K_MOEDA(das), 'total')) +
+      (excede ? aviso('Receita acima de R$ 4,8 milhões: fora do Simples Nacional.','err') : ''));
+  }
+  abrirJanela('Simples Nacional','Alíquota efetiva do DAS por anexo', corpo, calc);
+}
+
+/* --- ISS --- */
+function kCalcISS(){
+  const corpo =
+    campo('kissBase','Base de cálculo (R$)','','inputmode="decimal" placeholder="10.000,00"') +
+    campo('kissAl','Alíquota do município (%)','5','inputmode="decimal"','O teto constitucional é 5% (art. 156, §3º, I, da CF).') +
+    campoSelect('kissRet','Retenção pelo tomador?',[{v:'nao',t:'Não — o prestador recolhe'},{v:'sim',t:'Sim — retido na fonte'}],'nao') +
+    aviso('A alíquota mínima é 2% e a máxima 5%, conforme a LC 116/2003 e a EC 37/2002. Confira a alíquota do seu município na lista de serviços.');
+
+  function calc(){
+    const base = K_num(q('kissBase').value);
+    const al = K_num(q('kissAl').value)/100;
+    const iss = base*al;
+    let extra = '';
+    if(al > 0.05) extra = aviso('Alíquota acima de 5% — acima do teto constitucional.','err');
+    else if(al > 0 && al < 0.02) extra = aviso('Alíquota abaixo do mínimo de 2%.','warn');
+    saida(resultado('ISS', K_MOEDA(iss), K_N2(al*100) + '% sobre ' + K_MOEDA(base)) +
+      caixa(linhaRv('Base de cálculo', K_MOEDA(base)) +
+        linhaRv('Alíquota', K_N2(al*100) + '%') +
+        linhaRv('ISS', K_MOEDA(iss), 'total') +
+        (q('kissRet').value === 'sim' ? linhaRv('Retido pelo tomador', K_MOEDA(iss)) : '') +
+        linhaRv('Líquido ao prestador', K_MOEDA(base - (q('kissRet').value === 'sim' ? iss : 0)))) + extra);
+  }
+  abrirJanela('ISS','Imposto sobre serviços', corpo, calc);
+}
+
+/* --- IR: ajuste anual / ganho de capital --- */
+function kCalcIRAnual(){
+  const corpo =
+    campoSelect('kiaTipo','Cálculo',[
+      {v:'ajuste',t:'Ajuste anual — imposto devido'},
+      {v:'ganho',t:'Ganho de capital — alienação de bem'}
+    ],'ajuste') +
+    campo('kiaRend','Rendimentos tributáveis do ano (R$)','','inputmode="decimal" placeholder="120.000,00"') +
+    campo('kiaDed','Deduções legais do ano (R$)','0','inputmode="decimal"','Previdência, dependentes, saúde, educação, pensão.') +
+    campo('kiaPago','IR já pago no ano (R$)','0','inputmode="decimal"','Retenção na fonte e carnê-leão.') +
+    campo('kiaCompra','Ganho de capital — valor de compra (R$)','0','inputmode="decimal"') +
+    campo('kiaVenda','Ganho de capital — valor de venda (R$)','0','inputmode="decimal"') +
+    aviso('Tabela anual progressiva de 2026: isento até R$ 30.639,90 de base; alíquotas de 7,5% a 27,5%. No ganho de capital, 15% sobre o lucro, com isenção de até R$ 440 mil na venda do único imóvel até R$ 440 mil.');
+
+  function calc(){
+    const tipo = q('kiaTipo').value;
+    if(tipo === 'ganho'){
+      const compra = K_num(q('kiaCompra').value), venda = K_num(q('kiaVenda').value);
+      const lucro = venda - compra;
+      const imposto = lucro > 0 ? lucro*0.15 : 0;
+      saida(resultado('IR sobre ganho de capital', K_MOEDA(imposto), '15% sobre o lucro') +
+        caixa(linhaRv('Valor de compra', K_MOEDA(compra)) +
+          linhaRv('Valor de venda', K_MOEDA(venda)) +
+          linhaRv('Lucro', K_MOEDA(lucro)) +
+          linhaRv('Alíquota', '15%') +
+          linhaRv('Imposto', K_MOEDA(imposto), 'total')));
+      return;
+    }
+    const rend = K_num(q('kiaRend').value);
+    const ded = K_num(q('kiaDed').value);
+    const pago = K_num(q('kiaPago').value);
+    const base = Math.max(0, rend - ded);
+    const tab = [{ate:30639.90,a:0,d:0},{ate:37551.90,a:.075,d:2298.00},{ate:46617.60,a:.15,d:5116.23},
+                 {ate:56227.95,a:.225,d:8612.72},{ate:Infinity,a:.275,d:11427.87}];
+    const f = tab.find(x => base <= x.ate) || tab[4];
+    const devido = Math.max(0, base*f.a - f.d);
+    const saldo = devido - pago;
+    saida(resultado(saldo >= 0 ? 'IR a pagar' : 'IR a restituir', K_MOEDA(Math.abs(saldo)),
+        saldo >= 0 ? 'Saldo do ajuste anual' : 'Valor a restituir') +
+      caixa(linhaRv('Rendimentos', K_MOEDA(rend)) +
+        linhaRv('Deduções', '− ' + K_MOEDA(ded), 'ded') +
+        linhaRv('Base de cálculo', K_MOEDA(base)) +
+        linhaRv('Alíquota da faixa', K_N2(f.a*100) + '%') +
+        linhaRv('Parcela a deduzir', K_MOEDA(f.d)) +
+        linhaRv('Imposto devido', K_MOEDA(devido)) +
+        linhaRv('Já pago', '− ' + K_MOEDA(pago), 'ded') +
+        linhaRv(saldo >= 0 ? 'A pagar' : 'A restituir', K_MOEDA(Math.abs(saldo)), 'total')));
+  }
+  abrirJanela('Imposto de Renda','Ajuste anual e ganho de capital', corpo, calc);
 }
 
 /* expõe no escopo global para os botões */
