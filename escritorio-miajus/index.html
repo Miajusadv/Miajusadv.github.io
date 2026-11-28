@@ -1477,7 +1477,7 @@ const MIA_FOTO_URL = "data:image/webp;base64,UklGRnROAABXRUJQVlA4IGhOAABwIwGdASp
   padding:2px 6px;border-radius:5px;border:1px solid var(--divider);
   color:color-mix(in srgb,var(--title) 60%,transparent);background:var(--surface-2,var(--surface))}
 
-.tb-acoes{margin-left:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tb-acoes{margin-left:auto;display:flex;align-items:center;gap:9px;flex-wrap:nowrap;height:40px}
 
 .btn-tema{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
   background:var(--primary);border:0;color:var(--on-btn,#fff);font-size:12.5px;font-weight:700;
@@ -1492,7 +1492,7 @@ const MIA_FOTO_URL = "data:image/webp;base64,UklGRnROAABXRUJQVlA4IGhOAABwIwGdASp
 
 .user-menu{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;border-radius:999px;
   background:var(--surface);border:1px solid var(--divider);color:var(--title);cursor:pointer;
-  transition:.15s;max-width:280px}
+  transition:.15s;max-width:280px;height:40px;box-sizing:border-box}
 .user-menu:hover{border-color:var(--primary)}
 .user-menu img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 25%;
   border:1.5px solid var(--primary);flex-shrink:0}
@@ -1507,6 +1507,7 @@ const MIA_FOTO_URL = "data:image/webp;base64,UklGRnROAABXRUJQVlA4IGhOAABwIwGdASp
   .topbar{padding:9px 14px;gap:8px}
   .search{order:3;flex-basis:100%;max-width:none}
   .plan-badge{display:none}
+  .tb-acoes{flex-wrap:wrap;height:auto}
 }
 </style>
 <header class="topbar">
@@ -5157,7 +5158,7 @@ document.addEventListener("DOMContentLoaded",boot);
     border-radius:9px;font:700 12.5px system-ui;cursor:pointer">Atualizar agora</button>
 </div>
 <script>
-var DK_VERSAO = "3cf6fa8c";
+var DK_VERSAO = "4dd2a445";
 function dkAtualizar(){
   try{ localStorage.setItem('miajus_versao', DK_VERSAO); }catch(e){}
   try{
