@@ -2415,7 +2415,7 @@ const PALETTES = {
 
 /* par CLARO de cada paleta — usado pelo botão de tema */
 const PAL_CLARO = {
-"Lilás, Rosa e Azul":{bg:"#FBF7FD",surface:"#FFFFFF",primary:"#8B5FB0",accent:"#C2547E",text:"#4A3B58",title:"#241A30",divider:"#E3D5EE",azul:"#2A6FA8"},
+"Lilás, Rosa e Azul":{bg:"#FCF7EA",surface:"#FFFDF6",primary:"#8B5FB0",accent:"#C2547E",text:"#4A3B58",title:"#241A30",divider:"#EADFC6",azul:"#2A6FA8"},
 "Lilás e Rosa":{bg:"#FBF7FD",surface:"#FFFFFF",primary:"#8B5FB0",accent:"#C2547E",text:"#4A3B58",title:"#241A30",divider:"#E3D5EE",azul:"#2A6FA8"},
 "Amarelo":{bg:"#FDFAF0",surface:"#FFFFFF",primary:"#8A6A1E",accent:"#9A7B2A",text:"#4A4028",title:"#241F10",divider:"#EAE0C2",azul:"#8A6A1E"},
 "Azul":{bg:"#F3F7FC",surface:"#FFFFFF",primary:"#1F5F94",accent:"#2A6FA8",text:"#33465C",title:"#0F1E2E",divider:"#D5E2EF",azul:"#2A6FA8"},
@@ -2509,6 +2509,23 @@ root.setProperty("--secondary-foreground",pal.title);
 root.setProperty("--text-muted",pal.text);
 root.setProperty("--border",alpha(pal.divider,.55));
 root.setProperty("--color-accent-foreground",pal.title);
+/* superficies de apoio: creme no tema claro, em vez de cinza */
+const ehEscuro = lum(pal.bg) < .35;
+if(ehEscuro){
+  root.setProperty("--surface-2",pal.surface);
+  root.setProperty("--muted",alpha("#FFFFFF",.05));
+  root.setProperty("--secondary",alpha("#FFFFFF",.07));
+  root.setProperty("--card",pal.surface);
+  root.setProperty("--popover",pal.surface);
+  root.setProperty("--input",alpha("#FFFFFF",.06));
+}else{
+  root.setProperty("--surface-2","#FAF2E0");
+  root.setProperty("--muted","#F8EFDA");
+  root.setProperty("--secondary","#F7EDD5");
+  root.setProperty("--card",pal.surface);
+  root.setProperty("--popover",pal.surface);
+  root.setProperty("--input","#FFFDF6");
+}
 root.setProperty("--divider",pal.divider);root.setProperty("--divider-soft",alpha(pal.divider,.45));
 root.setProperty("--on-primary",lum(primary)>.36?"#1A1325":"#FFFFFF");
 root.setProperty("--on-accent",contrastText(accent));
@@ -5130,3 +5147,38 @@ document.getElementById("fabWa");
 document.addEventListener("DOMContentLoaded",boot);
 </script>
 </div>
+
+<div id="dk-versao" style="position:fixed;bottom:16px;right:16px;z-index:99999;display:none;
+  background:#241A30;color:#fff;padding:13px 16px;border-radius:12px;
+  font:600 13px/1.45 system-ui,-apple-system,sans-serif;
+  box-shadow:0 12px 34px rgba(0,0,0,.4);max-width:330px">
+  <div id="dk-versao-txt" style="margin-bottom:9px"></div>
+  <button onclick="dkAtualizar()" style="background:#B886DB;color:#fff;border:0;padding:8px 15px;
+    border-radius:9px;font:700 12.5px system-ui;cursor:pointer">Atualizar agora</button>
+</div>
+<script>
+var DK_VERSAO = "d41c1860";
+function dkAtualizar(){
+  try{ localStorage.setItem('miajus_versao', DK_VERSAO); }catch(e){}
+  try{
+    if(window.caches && caches.keys){
+      caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); });
+    }
+  }catch(e){}
+  location.replace(location.pathname + '?v=' + Date.now());
+}
+(function(){
+  try{
+    var grav = localStorage.getItem('miajus_versao');
+    var el = document.getElementById('dk-versao');
+    if(grav && grav !== DK_VERSAO && el){
+      document.getElementById('dk-versao-txt').textContent =
+        'Versão nova disponível (' + DK_VERSAO + '). A sua tela ainda é a anterior.';
+      el.style.display = 'block';
+    }
+    localStorage.setItem('miajus_versao', DK_VERSAO);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
