@@ -1050,10 +1050,9 @@ table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: ce
 </script>
 <style>
 :root{
---bg:#1A1325;--surface:#2B1F3F;--primary:#B886DB;--accent:#F8BBD0;--text-light:#D8BFEA;--title:#F7F3FB;--divider:#7D235C;
---primary-dark:#8E5FB8;--primary-soft:rgba(184,134,219,.16);--accent-soft:rgba(248,187,208,.18);
---on-primary:#1A1325;--on-accent:#1A1325;
---btn-grad:linear-gradient(135deg,#3F959C 0%,#7B4E9E 48%,#A81B75 100%);--shadow:0 10px 30px -12px rgba(0,0,0,.55);
+--bg:#121214;--surface:#1C1C1F;--primary:#5CCFD6;--accent:#D62A96;--text-light:#BFBFC6;--title:#F4F4F4;--divider:#3A3A40; --primary-dark:#4899A0;--primary-soft:rgba(92,207,214,.16);--accent-soft:rgba(214,42,150,.18);
+--on-primary:#0E2225;--on-accent:#FFFFFF;
+--btn-grad:linear-gradient(135deg,#0B7F89 0%,#A81B75 100%);--shadow:0 10px 30px -12px rgba(0,0,0,.55);
 --ok:#6FD9A6;--warn:#E8BE68;--danger:#E8788E;
 --radius:14px;
 --sidebar-w:268px;
@@ -2221,10 +2220,10 @@ const DEMO_TAG = '<span class="demo-tag" title="Função simulada para fins de d
 /* ============ DATA ============ */
 const NAV = [
 {g:"Operação",items:[["painel","Painel","M3 12l9-8 9 8v9h-6v-6H9v6H3z"],["processos","Processos","M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"],["publicacoes","Publicações e Prazos","M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7"],["pecas","Peças Processuais","M6 3h9l4 4v14H6zM14 3v5h5"],["contratos","Contratos e Procurações","M5 4h14v16H5zM9 9h6M9 13h6M9 17h4"]]},
-{g:"Inteligência",items:[["pesquisa","Jurisprudência","M4 6h16M4 12h10M4 18h7"],["calculadoras","Calculadoras","M5 3h14v18H5zM9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"]]},
+{g:"Inteligência",items:[["pesquisa","Pesquisa com IA","M4 6h16M4 12h10M4 18h7"],["calculadoras","Calculadoras","M5 3h14v18H5zM9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"]]},
 {g:"Gestão e conta",items:[["financeiro","Financeiro","M3 17l6-6 4 4 8-8M14 7h7v7"],["crm","Gestão e CRM","M4 5h5v14H4zM10 5h5v9h-5zM16 5h4v14h-4z"],["clientes","Clientes","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"],["documentos","Documentos","M4 6h6l2 2h8v10H4z"],["planos","Planos","M3 7h18v12H3zM3 11h18"],["config","Configurações","M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2M18 12h2M12 4v2M12 18v2"],["admin","Administração de Planos","M4 4h16v4H4zM4 12h16v8H4z"],["ajuda","Ajuda e Suporte","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9a3 3 0 1 1 3 3v2"]]}
 ];
-const VIEW_TITLES={painel:"Painel",processos:"Processos",publicacoes:"Publicações e Prazos",pecas:"Peças Processuais",contratos:"Contratos e Procurações",pesquisa:"Jurisprudência",calculadoras:"Calculadoras",financeiro:"Financeiro",crm:"Gestão e CRM",clientes:"Clientes",documentos:"Documentos",planos:"Planos",config:"Configurações",admin:"Administração de Planos",ajuda:"Ajuda e Suporte",editor:"Editor de peça"};
+const VIEW_TITLES={painel:"Painel",processos:"Processos",publicacoes:"Publicações e Prazos",pecas:"Peças Processuais",contratos:"Contratos e Procurações",pesquisa:"Pesquisa com IA",calculadoras:"Calculadoras",financeiro:"Financeiro",crm:"Gestão e CRM",clientes:"Clientes",documentos:"Documentos",planos:"Planos",config:"Configurações",admin:"Administração de Planos",ajuda:"Ajuda e Suporte",editor:"Editor de peça"};
 const ICON_SPARK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/><path d="M19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8z"/><path d="M5 16l.6 1.6L7 18l-1.4.4L5 20l-.6-1.6L3 18l1.4-.4z"/></svg>';
 const AI = (tip,lg,hl)=>`<span class="ai-badge ${lg?'ai-badge--lg':''} ${hl?'ai-badge--highlight':''}" role="img" aria-label="Usa Inteligência Artificial" data-tip="Usa Inteligência Artificial">${ICON_SPARK}</span>`;
 const aiWrap = (inner,ai=true,lg=false)=>`<span class="has-ai" style="display:inline-block">${inner}${ai?AI('',lg):''}</span>`;
@@ -2340,9 +2339,26 @@ const PALETTES = {
 "Cinza":{bg:"#1A1A1C",surface:"#272729",primary:"#A8A8B0",accent:"#D8D8DE",text:"#C4C4CA",title:"#F5F5F7",divider:"#55555C",azul:"#6FA8DC"},
 "Grafite Neon":{bg:"#121214",surface:"#1C1C1F",primary:"#5CCFD6",accent:"#D62A96",text:"#BFBFC6",title:"#F4F4F4",divider:"#3A3A40",azul:"#4C9BC4"}
 };
-const DEFAULT_THEME = {palette:"Rosa, Azul",lilac:null,pink:null,intensity:100};
+const DEFAULT_THEME = {palette:"Grafite Neon",lilac:null,pink:null,intensity:100};
 const STORE_KEY = "miajus_tema";
 const theme = window.skipStore(STORE_KEY, {...DEFAULT_THEME});
+
+/* 30/11: o escritorio passa a usar a paleta Grafite Neon (teal + rosa),
+   inclusive para quem ja tinha outra salva. O modo claro/escuro fica. */
+(function(){
+  var MARCA = 'miajus_paleta_grafite';
+  try{
+    if(localStorage.getItem(MARCA)) return;
+    var atual = {};
+    try{ atual = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }catch(e){}
+    atual.palette = 'Grafite Neon';
+    atual.lilac = null;
+    atual.pink = null;
+    atual.intensity = 100;
+    localStorage.setItem(STORE_KEY, JSON.stringify(atual));
+    localStorage.setItem(MARCA, '1');
+  }catch(e){}
+})();
 
 function hexToHsl(hex){let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;const max=Math.max(r,g,b),min=Math.min(r,g,b);let h=0,s=0,l=(max+min)/2;if(max!==min){const d=max-min;s=l>.5?d/(2-max-min):d/(max+min);switch(max){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4}h*=60}return[h,s,l]}
 function hslToHex(h,s,l){h=((h%360)+360)%360;s=Math.max(0,Math.min(1,s));l=Math.max(0,Math.min(1,l));const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;let r,g,b;if(h<60)[r,g,b]=[c,x,0];else if(h<120)[r,g,b]=[x,c,0];else if(h<180)[r,g,b]=[0,c,x];else if(h<240)[r,g,b]=[0,x,c];else if(h<300)[r,g,b]=[x,0,c];else[r,g,b]=[c,0,x];const to=v=>Math.round((v+m)*255).toString(16).padStart(2,"0");return"#"+to(r)+to(g)+to(b)}
@@ -2375,8 +2391,8 @@ root.setProperty("--accent",accent);root.setProperty("--accent-soft",alpha(accen
 root.setProperty("--azul",azul);root.setProperty("--azul-soft",alpha(azul,.22));
 root.setProperty("--azul-2",darken(azul,.24));
 /* degrade dos botoes: azul -> violeta-azulado -> rosa (print 30/11) */
-const violetaAzul = mixHex(primary, azul, .45);
-root.setProperty("--btn-grad","linear-gradient(135deg,"+darken(azul,.34)+" 0%,"+darken(violetaAzul,.30)+" 48%,"+darken(accent,.30)+" 100%)");
+/* teal -> rosa direto: o tom intermediario entre os dois dava roxo */
+root.setProperty("--btn-grad","linear-gradient(135deg,"+darken(azul,.34)+" 0%,"+darken(accent,.30)+" 100%)");
 root.setProperty("--btn-grad-soft","linear-gradient(135deg,"+alpha(azul,.32)+" 0%,"+alpha(primary,.26)+" 50%,"+alpha(accent,.30)+" 100%)");
 root.setProperty("--text-light",pal.text);root.setProperty("--title",pal.title);
 root.setProperty("--text-main",pal.title);
@@ -2417,7 +2433,7 @@ function aplicarModo(modo, gravar){
 }
 
 function applyTheme(){aplicarTema()}
-function miaSvg(){return"data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2B1F3F"/><circle cx="50" cy="50" r="40" fill="#2B1F3F" stroke="#B886DB" stroke-width="4"/><text x="50" y="66" font-family="Inter,sans-serif" font-size="46" font-weight="700" text-anchor="middle" fill="#B886DB">M</text></svg>')}
+function miaSvg(){return"data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1C1C1F"/><circle cx="50" cy="50" r="40" fill="#1C1C1F" stroke="#5CCFD6" stroke-width="4"/><text x="50" y="66" font-family="Inter,sans-serif" font-size="46" font-weight="700" text-anchor="middle" fill="#5CCFD6">M</text></svg>')}
 function aplicarFallbackMia(img){if(!img||img.dataset.fb)return;img.dataset.fb="1";img.onerror=null;img.src=miaSvg();}
 function miaImg(cls){return`<img class="avatar-mia ${cls||""}" src="${MIA_FOTO_URL}" alt="Mia, assistente de IA" onerror="aplicarFallbackMia(this)">`}
 document.addEventListener("error",e=>{if(e.target.tagName==="IMG"&&e.target.classList.contains("avatar-mia"))aplicarFallbackMia(e.target)},true);
@@ -4822,7 +4838,7 @@ window.__KC = { tela, calc, setAtual: function(v){ KATUAL = v; }, getAtual: func
 /* Aviso de versão: funciona mesmo com a página em cache (max-age=600 do GitHub Pages).
    Busca ver.txt com cache-buster e compara com a versão gravada neste arquivo. */
 (function(){
-  var VERSAO_LOCAL = "8914c9c6b9";
+  var VERSAO_LOCAL = "64d8be7197";
   function depois(ms, fn){ setTimeout(fn, ms); }
   depois(1200, function(){
     fetch("ver.txt?t=" + Date.now(), {cache: "no-store"})
@@ -5153,6 +5169,621 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jurisQuery'){e.preventDefault();buscar()}});
 window.__jurisBuscar=buscar;
 instalar();
+})();
+
+</script>
+<script id="papel-pecas">
+/* Cor do papel das peças — rosa ou lilás quase branco, ou branco puro.
+   Mantém a tinta escura e o contraste; vale para todas as peças montadas
+   pelo escritório, inclusive as que abrem na janela de edição. */
+(function(){
+'use strict';
+
+const q = id => document.getElementById(id);
+const CHAVE = 'miajus-papel';
+
+const PAPEIS = {
+  rosa:  {nome:'Rosa',  papel:'#FDF6FA', tinta:'#1B1220', fio:'#EFD9E8', suave:'#F8E9F2', apoio:'#6A4A5E'},
+  lilas: {nome:'Lilás', papel:'#F8F5FD', tinta:'#1C1526', fio:'#E6DCF3', suave:'#F1EAF9', apoio:'#5D4B74'},
+  branco:{nome:'Branco',papel:'#FFFFFF', tinta:'#141414', fio:'#E6E6E6', suave:'#FAFAFA', apoio:'#5A5A5A'}
+};
+
+let atual = 'rosa';
+try{
+  const salvo = localStorage.getItem(CHAVE);
+  if(salvo && PAPEIS[salvo]) atual = salvo;
+}catch(e){}
+
+function aplicar(id, gravar){
+  const p = PAPEIS[id] || PAPEIS.rosa;
+  atual = id in PAPEIS ? id : 'rosa';
+  const raiz = document.documentElement;
+  raiz.setAttribute('data-papel', atual);
+  raiz.style.setProperty('--dk-paper', p.papel);
+  raiz.style.setProperty('--dk-ink', p.tinta);
+  raiz.style.setProperty('--dk-line', p.fio);
+  raiz.style.setProperty('--dk-soft', p.suave);
+  raiz.style.setProperty('--dk-mute', p.apoio);
+  if(gravar !== false){ try{ localStorage.setItem(CHAVE, atual); }catch(e){} }
+  const b = q('dkPapelBtns');
+  if(b){
+    b.querySelectorAll('[data-papel]').forEach(x => {
+      const on = x.dataset.papel === atual;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+}
+
+/* ---------- CSS ---------- */
+const CSS = `
+html{--dk-paper:#FDF6FA;--dk-ink:#1B1220;--dk-line:#EFD9E8;--dk-soft:#F8E9F2;--dk-mute:#6A4A5E}
+/* folha das peças */
+.dk-sheet{background:var(--dk-paper)!important;color:var(--dk-ink)!important;
+  border:1px solid var(--dk-line);box-shadow:0 10px 30px rgba(74,15,43,.10)!important}
+.dk-sheet .dk-title{color:var(--dk-ink)!important}
+.dk-sheet .dk-sub,.dk-sheet .dk-step span{color:var(--dk-mute)!important}
+.dk-sheet .dk-sech{color:var(--dk-ink)!important;border-bottom-color:var(--dk-ink)!important}
+.dk-sheet .dk-kpi{background:var(--dk-soft)!important;border-color:var(--dk-line)!important}
+.dk-sheet .dk-kpi span{color:var(--dk-mute)!important}
+.dk-sheet .dk-kpi b{color:var(--dk-ink)!important}
+.dk-sheet .dk-box{background:var(--dk-soft)!important;border-color:var(--dk-line)!important;color:var(--dk-ink)!important}
+.dk-sheet .dk-tl{border-left-color:#C9739F!important}
+.dk-sheet .dk-step:before{background:#C9739F!important;border-color:var(--dk-paper)!important}
+.dk-sheet table{color:var(--dk-ink)!important}
+.dk-sheet th,.dk-sheet td{border-bottom-color:var(--dk-line)!important}
+.dk-sheet th{color:var(--dk-mute)!important;border-bottom-color:var(--dk-line)!important}
+.dk-sheet .dk-sig{color:var(--dk-ink)!important}
+.dk-sheet .dk-sig i{border-top-color:var(--dk-ink)!important}
+.dk-sheet .dk-sig span{color:var(--dk-mute)!important}
+.dk-sheet .dk-foot{border-top-color:var(--dk-line)!important;color:var(--dk-mute)!important}
+.dk-sheet .dk-head img{mix-blend-mode:multiply}
+/* campo de texto da peça que abre na janela: mesmo papel, com a marca suave */
+.doc{background:var(--dk-paper)!important;color:var(--dk-ink)!important}
+.doc h1,.doc h2,.doc h3,.doc h4{color:var(--dk-ink)!important}
+.doc blockquote{border-left-color:#C9739F!important;color:var(--dk-mute)!important}
+/* folha do contrato, quando ninguém escolheu outra cor */
+.cs-sheet{box-shadow:0 18px 50px rgba(74,15,43,.18)!important}
+/* controle */
+.dk-papel{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.dk-papel .dk-papel-t{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text-light,#A9A9B2)}
+.dk-papel button{border:1px solid var(--divider,#7D235C);background:var(--surface,#1C1C1F);
+  color:var(--text,#F4F4F7);font:inherit;font-size:11.5px;font-weight:650;padding:5px 10px;
+  border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dk-papel button i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:block}
+.dk-papel button.on{border-color:var(--accent,#EE6FB8);box-shadow:0 0 0 2px rgba(214,42,150,.22)}
+@media print{
+  .dk-sheet,.doc{background:var(--dk-paper)!important;-webkit-print-color-adjust:exact;
+    print-color-adjust:exact;border:0;box-shadow:none!important}
+}
+`;
+
+function injetaCSS(){
+  if(q('dk-papel-css')) return;
+  const st = document.createElement('style');
+  st.id = 'dk-papel-css';
+  st.textContent = CSS;
+  document.head.appendChild(st);
+}
+
+function controleHTML(){
+  return '<div class="dk-papel" id="dkPapelBtns" role="group" aria-label="Cor do papel da peça">' +
+    '<span class="dk-papel-t">Papel</span>' +
+    Object.keys(PAPEIS).map(k =>
+      '<button type="button" data-papel="' + k + '" onclick="__dkPapel(\'' + k + '\')">' +
+      '<i style="background:' + PAPEIS[k].papel + '"></i>' + PAPEIS[k].nome + '</button>').join('') +
+  '</div>';
+}
+
+/* coloca o controle no topo da tela de peças e de contratos */
+function posicionaControle(){
+  ['pecas','contratos','editor'].forEach(v => {});
+  if(q('dkPapelBtns')) return;
+  const cabec = document.querySelector('#content .view-head');
+  if(!cabec) return;
+  const titulo = (cabec.textContent || '');
+  if(!/Pe[çc]as|Contratos|Editor de pe/i.test(titulo)) return;
+  const alvo = cabec.querySelector('.row') || cabec;
+  alvo.insertAdjacentHTML('beforeend', controleHTML());
+  const b = q('dkPapelBtns');
+  if(b){
+    b.querySelectorAll('[data-papel]').forEach(x => {
+      const on = x.dataset.papel === atual;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+}
+
+window.__dkPapel = function(id){
+  aplicar(id, true);
+  try{ if(typeof toast === 'function') toast('Papel ' + PAPEIS[id].nome.toLowerCase() + ' aplicado nas peças', 'ok'); }catch(e){}
+};
+
+function iniciar(){
+  injetaCSS();
+  aplicar(atual, false);
+  posicionaControle();
+}
+iniciar();
+setInterval(injetaCSS, 1500);
+
+if(typeof window.go === 'function' && !window.__dkPapelGo){
+  window.__dkPapelGo = true;
+  const antigo = window.go;
+  window.go = function(v){
+    const r = antigo.apply(this, arguments);
+    if(v === 'pecas' || v === 'contratos' || v === 'editor') setTimeout(posicionaControle, 60);
+    return r;
+  };
+}
+document.addEventListener('DOMContentLoaded', iniciar);
+window.__DKPAPEL = {PAPEIS, aplicar};
+})();
+
+</script>
+<script id="pesquisa-ia">
+/* Pesquisa com IA no modelo da referência: barra central, atalhos e construção por tópicos.
+   Substitui apenas a tela "pesquisa"; todas as outras telas continuam iguais.
+   O acervo e as fontes oficiais de jurisprudência ficam na segunda aba. */
+(function(){
+'use strict';
+
+const q = id => document.getElementById(id);
+const E = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function aviso(msg, tipo){
+  try{ if(typeof toastK === 'function') return toastK(msg, tipo); }catch(e){}
+  try{ if(typeof toast === 'function') return toast(msg, tipo); }catch(e){}
+}
+
+/* ---------- estado ---------- */
+const CHAVE = 'miajus-assistente';
+let A = null;
+try{ A = JSON.parse(localStorage.getItem(CHAVE) || 'null'); }catch(e){ A = null; }
+if(!A || typeof A !== 'object') A = {aba:'assistente', modelo:null, campos:{}, anexo:'', anexoNome:'', documento:'', pedido:''};
+if(!A.campos) A.campos = {};
+if(A.aba !== 'acervo') A.aba = 'assistente';
+function salva(){ try{ localStorage.setItem(CHAVE, JSON.stringify(A)); }catch(e){} }
+
+/* ---------- modelos ---------- */
+const MODELOS = {
+  contestacao: {
+    nome:'Contestação',
+    dica:'Informe o processo e o que a parte contrária pede.',
+    topicos:['Endereçamento','Qualificação das partes','Síntese da inicial','Mérito','Pedidos e fecho'],
+    campos:[
+      ['vara','Vara',''],['comarca','Comarca','São Paulo'],['processo','Nº do processo',''],
+      ['reu','Réu',''],['autor','Autor',''],['pedidoAutor','O que o autor pede','',1],
+      ['tese','Tese de defesa','',1]
+    ],
+    montar(c){
+      return [
+        'EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA ' + (c.vara || '___').toUpperCase() +
+          ' VARA CÍVEL DA COMARCA DE ' + (c.comarca || '___').toUpperCase(),
+        'Processo nº ' + (c.processo || '___'),
+        (c.reu || '___').toUpperCase() + ', já qualificado nos autos, por seu advogado que ao final subscreve, vem, respeitosamente, à presença de Vossa Excelência, com fundamento no art. 335 do Código de Processo Civil, apresentar CONTESTAÇÃO em face da pretensão deduzida por ' + (c.autor || '___') + '.',
+        'I — SÍNTESE DA INICIAL',
+        'Em síntese, a parte autora sustenta o seguinte pedido: ' + (c.pedidoAutor || '___') + '.',
+        'II — MÉRITO',
+        (c.tese || '___'),
+        'III — PEDIDOS',
+        'Diante do exposto, requer-se o integral acolhimento da presente contestação, com a improcedência dos pedidos da inicial e a condenação da parte autora ao pagamento das custas e honorários.',
+        'Termos em que pede deferimento.',
+        (c.comarca || 'São Paulo') + ', ___ de ______________ de ______.',
+        'Marcela Melo Rodrigues\nOAB/SP 455.495'
+      ].join('\n\n');
+    }
+  },
+  contrato: {
+    nome:'Contrato de prestação de serviços',
+    dica:'Descreva o serviço, o valor e a forma de pagamento.',
+    topicos:['Qualificação das partes','Objeto','Preço e pagamento','Prazo','Foro e assinaturas'],
+    campos:[
+      ['contratante','Contratante',''],['contratado','Contratado',''],
+      ['objeto','Serviço contratado','',1],['valor','Valor',''],
+      ['pagamento','Forma de pagamento',''],['prazo','Prazo',''],['foro','Foro','São Paulo/SP']
+    ],
+    montar(c){
+      return [
+        'CONTRATO DE PRESTAÇÃO DE SERVIÇOS',
+        'CONTRATANTE: ' + (c.contratante || '___') + '.',
+        'CONTRATADO: ' + (c.contratado || '___') + '.',
+        'CLÁUSULA 1ª — DO OBJETO',
+        'O presente contrato tem por objeto ' + (c.objeto || '___') + '.',
+        'CLÁUSULA 2ª — DO PREÇO E DA FORMA DE PAGAMENTO',
+        'Pela prestação dos serviços, o CONTRATANTE pagará ao CONTRATADO o valor de ' + (c.valor || '___') + ', na forma seguinte: ' + (c.pagamento || '___') + '.',
+        'CLÁUSULA 3ª — DO PRAZO',
+        'Os serviços serão executados no prazo de ' + (c.prazo || '___') + ', contado da assinatura deste instrumento.',
+        'CLÁUSULA 4ª — DAS OBRIGAÇÕES DAS PARTES',
+        'O CONTRATADO obriga-se a executar os serviços com diligência e sigilo. O CONTRATANTE obriga-se a fornecer as informações e os documentos necessários e a efetuar os pagamentos na forma ajustada.',
+        'CLÁUSULA 5ª — DA RESCISÃO',
+        'O contrato poderá ser rescindido por qualquer das partes mediante comunicação escrita com antecedência de trinta dias, respondendo a parte inadimplente pelas perdas e danos.',
+        'CLÁUSULA 6ª — DO FORO',
+        'Fica eleito o foro da Comarca de ' + (c.foro || 'São Paulo/SP') + ' para dirimir eventuais controvérsias.',
+        (c.foro || 'São Paulo') + ', ___ de ______________ de ______.',
+        '_______________________________\nCONTRATANTE\n\n_______________________________\nCONTRATADO'
+      ].join('\n\n');
+    }
+  },
+  notificacao: {
+    nome:'Notificação extrajudicial',
+    dica:'Diga o que precisa ser cobrado ou comunicado.',
+    topicos:['Identificação','Fatos','Exigência e prazo','Consequência','Fecho'],
+    campos:[
+      ['notificante','Quem notifica',''],['notificado','Quem é notificado',''],
+      ['fatos','O que aconteceu','',1],['exigencia','O que se exige','',1],
+      ['prazo','Prazo para resposta',''],['consequencia','Se não cumprir','']
+    ],
+    montar(c){
+      return [
+        'NOTIFICAÇÃO EXTRAJUDICIAL',
+        'NOTIFICANTE: ' + (c.notificante || '___') + '.',
+        'NOTIFICADO: ' + (c.notificado || '___') + '.',
+        'I — DOS FATOS',
+        (c.fatos || '___'),
+        'II — DA EXIGÊNCIA',
+        'Fica o NOTIFICADO notificado a ' + (c.exigencia || '___') + ', no prazo de ' + (c.prazo || '___') + ', contado do recebimento desta.',
+        'III — DAS CONSEQUÊNCIAS',
+        (c.consequencia || 'Decorrido o prazo sem manifestação, serão adotadas as medidas judiciais cabíveis, com reflexos nas custas e nos honorários.'),
+        'São Paulo, ___ de ______________ de ______.',
+        'Marcela Melo Rodrigues\nOAB/SP 455.495'
+      ].join('\n\n');
+    }
+  },
+  estrategia: {
+    nome:'Análise de estratégia',
+    dica:'Anexe o processo ou descreva o caso.',
+    topicos:['Resumo do caso','Pontos fortes','Pontos de atenção','Recomendação'],
+    campos:[
+      ['resumo','Resumo do caso','',1],['fortes','Pontos fortes','',1],
+      ['riscos','Pontos de atenção','',1],['recomendacao','Recomendação','',1]
+    ],
+    montar(c){
+      return [
+        'ANÁLISE DE ESTRATÉGIA',
+        'I — RESUMO DO CASO',
+        (c.resumo || '___'),
+        'II — PONTOS FORTES',
+        (c.fortes || '___'),
+        'III — PONTOS DE ATENÇÃO',
+        (c.riscos || '___'),
+        'IV — RECOMENDAÇÃO',
+        (c.recomendacao || '___'),
+        'Documento de trabalho, para revisão da advogada antes de qualquer uso.'
+      ].join('\n\n');
+    }
+  }
+};
+
+const ATALHOS = [
+  {rotulo:'Elaborar uma contestação', modelo:'contestacao'},
+  {rotulo:'Redigir um contrato de prestação de serviços', modelo:'contrato'},
+  {rotulo:'Criar uma notificação extrajudicial', modelo:'notificacao'},
+  {rotulo:'Analisar o processo anexado e sugerir a estratégia', modelo:'estrategia'}
+];
+
+/* ---------- ícones ---------- */
+const ICO = {
+  clipe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 01-7.8-7.8l9-9a3.7 3.7 0 015.2 5.2l-8.9 8.9a1.9 1.9 0 01-2.6-2.6l8.1-8.1"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3.5"/></svg>',
+  balanca:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16M6.5 7l-3 6h6zM17.5 7l-3 6h6z"/></svg>',
+  enviar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>',
+  globo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18 15 15 0 010-18"/></svg>'
+};
+
+/* ---------- telas ---------- */
+function anexoInfo(){
+  if(!A.anexo) return '';
+  return '<div class="ia-anexo"><span>📄 ' + E(A.anexoNome || 'arquivo') + '</span>' +
+    '<span class="ia-helper">' + A.anexo.length.toLocaleString('pt-BR') + ' caracteres lidos</span>' +
+    '<button class="ia-lk" onclick="__iaLimparAnexo()">remover</button></div>';
+}
+
+function barra(){
+  return '<div class="ia-barra">' +
+    '<button class="ia-ib" onclick="__iaAnexo()" title="Anexar arquivo" aria-label="Anexar arquivo">' + ICO.clipe + '</button>' +
+    '<input id="iaFile" type="file" accept=".txt,.md,.csv,.docx,.pdf" hidden>' +
+    '<button class="ia-ib" onclick="__iaDitar()" title="Ditado" aria-label="Ditado">' + ICO.mic + '</button>' +
+    '<button class="ia-ib" onclick="__iaTrocarAba(\'acervo\')" title="Acervo e fontes oficiais" aria-label="Acervo e fontes oficiais">' + ICO.balanca + '</button>' +
+    '<input id="iaPedido" class="ia-input" placeholder="Descreva o documento ou faça uma pergunta…" value="' + E(A.pedido) + '"' +
+    ' onkeydown="if(event.key===\'Enter\'){event.preventDefault();__iaEnviar()}">' +
+    '<button class="ia-enviar" onclick="__iaEnviar()" aria-label="Enviar" title="Enviar">' + ICO.enviar + '</button>' +
+  '</div>';
+}
+
+function inicio(){
+  return '<div class="ia-centro">' +
+    '<div class="ia-orb">' + ICO.balanca + '</div>' +
+    '<div class="ia-marca">Mia<em>IA</em></div>' +
+    '<p class="ia-sub">Anexe arquivos para enriquecer o contexto. Descreva o documento que você precisa. ' +
+      'Peça para ela listar os tópicos e construir um por vez.</p>' +
+    barra() +
+    '<div class="ia-mini">A Mia pode cometer erros. Revise os documentos gerados.</div>' +
+    '<div class="ia-atalhos">' + ATALHOS.map(a =>
+      '<button class="ia-atalho" onclick="__iaAtalho(\'' + a.modelo + '\')">' + E(a.rotulo) + '</button>').join('') +
+    '</div>' + anexoInfo() +
+  '</div>';
+}
+
+function campoHTML(c){
+  const [k, rot, padrao, longo] = c;
+  const v = A.campos[k] != null ? A.campos[k] : (padrao || '');
+  if(longo){
+    return '<div class="ia-campo"><label for="iac_' + k + '">' + E(rot) + '</label>' +
+      '<textarea id="iac_' + k + '" class="ia-tal" rows="3" oninput="__iaCampo(\'' + k + '\',this.value)">' + E(v) + '</textarea></div>';
+  }
+  return '<div class="ia-campo"><label for="iac_' + k + '">' + E(rot) + '</label>' +
+    '<input id="iac_' + k + '" class="ia-in" value="' + E(v) + '" oninput="__iaCampo(\'' + k + '\',this.value)"></div>';
+}
+
+function trabalho(){
+  const m = MODELOS[A.modelo];
+  if(!m) return inicio();
+  return '<div class="ia-centro ia-largo">' +
+    '<div class="ia-topo"><button class="ia-voltar" onclick="__iaVoltar()">← Voltar</button>' +
+      '<span class="ia-helper">' + E(m.nome) + '</span></div>' +
+    '<div class="ia-sobe"><div class="ia-tag">' + ICO.globo + ' vou montar em ' + m.topicos.length + ' tópicos</div>' +
+      '<p class="ia-fala">Perfeito. Vou montar <b>' + E(m.nome.toLowerCase()) + '</b> por tópicos: ' +
+      m.topicos.map((t,i)=>'<b>' + (i+1) + '.</b> ' + E(t)).join(' · ') +
+      (A.anexo ? '<br><span class="ia-helper">Usei o arquivo ' + E(A.anexoNome) + ' como contexto.</span>' : '') + '</p></div>' +
+    '<div class="ia-campos">' + m.campos.map(campoHTML).join('') + '</div>' +
+    '<div class="ia-acoes">' +
+      '<button class="btn" onclick="__iaConstruir()">Construir documento</button>' +
+      '<button class="btn secondary" onclick="__iaCopiar()">Copiar</button>' +
+      '<button class="btn secondary" onclick="__iaBaixar()">Baixar .doc</button>' +
+    '</div>' +
+    '<div class="ia-mini">A Mia pode cometer erros. Revise os documentos gerados.</div>' +
+    (A.documento ? '<pre class="ia-doc" id="iaDoc">' + E(A.documento) + '</pre>' : '') +
+  '</div>';
+}
+
+function tela(){
+  const abas = '<div class="ia-abas">' +
+    '<button class="ia-aba' + (A.aba==='assistente'?' on':'') + '" onclick="__iaTrocarAba(\'assistente\')">Assistente</button>' +
+    '<button class="ia-aba' + (A.aba==='acervo'?' on':'') + '" onclick="__iaTrocarAba(\'acervo\')">Acervo e fontes oficiais</button>' +
+  '</div>';
+  let corpo;
+  if(A.aba === 'acervo'){
+    const antiga = window.__iaAcervo || '';
+    corpo = '<div class="ia-acervo">' + antiga + '</div>';
+  }else{
+    corpo = A.modelo ? trabalho() : inicio();
+  }
+  return '<div class="view-head"><div><span class="eyebrow">Pesquisa com IA</span>' +
+    '<h1 style="margin-top:8px">Pesquisa com IA</h1>' +
+    '<p>Descreva o documento, anexe o processo e revise o que a Mia montar.</p></div></div>' +
+    '<div class="ia-view" id="iaView">' + abas + corpo + '</div>';
+}
+
+function redesenha(){
+  const alvo = q('iaView');
+  if(!alvo) return;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = tela();
+  const novo = tmp.querySelector('#iaView');
+  alvo.replaceWith(novo);
+  ligarAnexo();
+}
+
+/* ---------- ações ---------- */
+window.__iaTrocarAba = function(aba){ A.aba = aba; salva(); redesenha(); if(aba==='acervo') setTimeout(()=>{ try{ window.__jurisBuscar && window.__jurisBuscar(); }catch(e){} }, 60); };
+window.__iaVoltar = function(){ A.modelo = null; A.documento = ''; salva(); redesenha(); };
+window.__iaAtalho = function(id){ A.modelo = id; A.aba = 'assistente'; A.documento = ''; salva(); redesenha(); };
+window.__iaCampo = function(k, v){ A.campos[k] = v; salva(); };
+window.__iaAnexo = function(){ const f = q('iaFile'); if(f) f.click(); };
+window.__iaLimparAnexo = function(){ A.anexo = ''; A.anexoNome = ''; salva(); redesenha(); };
+
+window.__iaEnviar = function(){
+  const inp = q('iaPedido');
+  const txt = (inp ? inp.value : '').trim();
+  A.pedido = txt;
+  if(!txt && !A.anexo){ aviso('Descreva o documento ou escolha um atalho abaixo', 'err'); return; }
+  const t = txt.toLowerCase();
+  let modelo = null;
+  if(/contest/.test(t)) modelo = 'contestacao';
+  else if(/contrato|presta[çc][ãa]o de servi/.test(t)) modelo = 'contrato';
+  else if(/notifica/.test(t)) modelo = 'notificacao';
+  else if(/estrat[ée]gia|analis|processo anex/.test(t)) modelo = 'estrategia';
+  if(!modelo){
+    modelo = A.anexo ? 'estrategia' : 'contestacao';
+    aviso('Vou montar por tópicos; ajuste o tipo se precisar.', 'ok');
+  }
+  A.modelo = modelo;
+  A.aba = 'assistente';
+  A.documento = '';
+  if(A.anexo && !(A.campos.resumo || '').trim()){
+    A.campos.resumo = A.anexo.slice(0, 1800);
+  }
+  salva();
+  redesenha();
+};
+
+window.__iaConstruir = function(){
+  if(!A.modelo){ aviso('Escolha o tipo de documento', 'err'); return; }
+  const m = MODELOS[A.modelo];
+  const c = {};
+  m.campos.forEach(([k, , padrao]) => { c[k] = (A.campos[k] != null && String(A.campos[k]).trim()) || padrao || ''; });
+  A.documento = m.montar(c);
+  salva();
+  redesenha();
+  aviso('Documento montado: revise antes de usar', 'ok');
+};
+
+window.__iaCopiar = function(){
+  if(!A.documento){ aviso('Construa o documento primeiro', 'err'); return; }
+  if(navigator.clipboard) navigator.clipboard.writeText(A.documento).then(()=>aviso('Documento copiado','ok'));
+  else aviso('Selecione o texto e copie', 'err');
+};
+
+window.__iaBaixar = function(){
+  if(!A.documento){ aviso('Construa o documento primeiro', 'err'); return; }
+  const nome = (MODELOS[A.modelo] ? MODELOS[A.modelo].nome : 'documento').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'-');
+  const html = '<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8">' +
+    '<title>' + E(nome) + '</title><style>body{font-family:"Times New Roman",serif;font-size:12pt;' +
+    'line-height:1.6;margin:3cm 2.5cm}p{margin:0 0 12pt}.t{font-weight:700;margin-top:16pt}</style></head><body>' +
+    A.documento.split(/\n{2,}/).map(b=>{
+      const s = b.trim(); if(!s) return '';
+      const maius = /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9\s\.\-–:]{4,}$/.test(s.split('\n')[0]) && s.length < 90;
+      return (maius ? '<p class="t">' : '<p>') + E(s).replace(/\n/g,'<br>') + '</p>';
+    }).join('') + '</body></html>';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff', html], {type:'application/msword'}));
+  a.download = nome + '.doc';
+  a.click();
+};
+
+window.__iaDitar = function(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ aviso('Este aparelho não tem ditado. Use o teclado.', 'err'); return; }
+  try{
+    const r = new SR(); r.lang = 'pt-BR'; r.interimResults = false;
+    r.onresult = e => {
+      const alvo = q('iaPedido');
+      if(alvo) alvo.value = (alvo.value ? alvo.value + ' ' : '') + e.results[0][0].transcript;
+    };
+    r.onerror = () => aviso('Não consegui ouvir. Tente de novo.', 'err');
+    r.start();
+  }catch(e){ aviso('Ditado indisponível neste aparelho', 'err'); }
+};
+
+function ligarAnexo(){
+  const f = q('iaFile');
+  if(!f || f.dataset.pronto) return;
+  f.dataset.pronto = '1';
+  f.addEventListener('change', async () => {
+    const arq = f.files && f.files[0];
+    if(!arq) return;
+    try{
+      let txt;
+      if(typeof window.__officeExtractFileText === 'function') txt = await window.__officeExtractFileText(arq);
+      else txt = await arq.text();
+      A.anexo = String(txt || '').slice(0, 60000);
+      A.anexoNome = arq.name;
+      salva(); redesenha();
+      aviso('Arquivo lido: ' + arq.name, 'ok');
+    }catch(e){
+      aviso(e && e.message ? e.message : 'Não consegui ler este arquivo', 'err');
+    }
+  });
+}
+
+/* ---------- instalação sobre a tela de pesquisa ---------- */
+function instalar(){
+  if(typeof V === 'undefined') return false;
+  if(!window.__iaAcervo && typeof V.pesquisa === 'function'){
+    window.__iaAcervo = V.pesquisa();
+  }
+  V.pesquisa = () => tela();
+  setTimeout(ligarAnexo, 30);
+  return true;
+}
+
+if(!instalar()){
+  document.addEventListener('DOMContentLoaded', instalar);
+  let n = 0; const t = setInterval(() => { if(instalar() || ++n > 40) clearInterval(t); }, 150);
+}
+
+if(typeof window.go === 'function' && !window.__iaGoWrap){
+  window.__iaGoWrap = true;
+  const antigo = window.go;
+  window.go = function(v){
+    const r = antigo.apply(this, arguments);
+    if(v === 'pesquisa') setTimeout(ligarAnexo, 40);
+    return r;
+  };
+}
+
+/* ---------- CSS ---------- */
+const CSS = `
+.ia-view{max-width:960px;margin:0 auto}
+.ia-abas{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--divider,#7D235C);padding-bottom:2px}
+.ia-aba{border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:650;color:var(--text-light,#A9A9B2);
+  padding:8px 12px;border-radius:9px 9px 0 0;cursor:pointer}
+.ia-aba:hover{color:var(--text,#F4F4F7);background:var(--surface-2,#242427)}
+.ia-aba.on{color:#fff;background:var(--btn-grad,linear-gradient(140deg,#8160A8,#C24A7D))}
+.ia-centro{padding:34px 20px 30px;text-align:center;max-width:720px;margin:0 auto}
+.ia-centro.ia-largo{max-width:900px;text-align:left;padding-top:18px}
+.ia-orb{width:56px;height:56px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+  color:#fff;background:var(--btn-grad,linear-gradient(140deg,#8160A8,#C24A7D));box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.ia-orb svg{width:26px;height:26px}
+.ia-marca{font-size:27px;font-weight:800;letter-spacing:-.6px;color:var(--title,#F4F4F7)}
+.ia-marca em{font-style:normal;background:var(--btn-grad,linear-gradient(140deg,#8160A8,#C24A7D));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ia-sub{font-size:13.5px;line-height:1.6;color:var(--text-light,#A9A9B2);margin:10px auto 20px;max-width:520px}
+.ia-barra{display:flex;align-items:center;gap:4px;padding:7px 8px;border-radius:15px;
+  background:var(--surface,#1C1C1F);border:1px solid var(--divider,#7D235C);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ia-input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--text,#F4F4F7);
+  font:inherit;font-size:13.5px;padding:9px 4px}
+.ia-input::placeholder{color:var(--text-light,#A9A9B2)}
+.ia-ib{width:34px;height:34px;border-radius:9px;border:0;background:transparent;color:var(--text-light,#A9A9B2);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ia-ib:hover{background:var(--surface-2,#242427);color:var(--text,#F4F4F7)}
+.ia-ib svg{width:17px;height:17px}
+.ia-enviar{width:36px;height:36px;border-radius:11px;border:0;cursor:pointer;flex-shrink:0;
+  background:var(--btn-grad,linear-gradient(140deg,#8160A8,#C24A7D));color:#fff;display:flex;align-items:center;justify-content:center}
+.ia-enviar svg{width:18px;height:18px}
+.ia-mini{font-size:11.5px;color:var(--text-light,#A9A9B2);margin-top:12px;opacity:.9}
+.ia-atalhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:22px;text-align:left}
+.ia-atalho{padding:13px 14px;border-radius:12px;border:1px solid var(--divider,#7D235C);
+  background:var(--surface,#1C1C1F);color:var(--text,#F4F4F7);font:inherit;font-size:12.5px;
+  text-align:center;cursor:pointer;line-height:1.4;min-height:56px}
+.ia-atalho:hover{border-color:var(--accent,#EE6FB8)}
+.ia-anexo{margin-top:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+  font-size:12px;color:var(--text,#F4F4F7)}
+.ia-helper{font-size:12px;color:var(--text-light,#A9A9B2)}
+.ia-lk{background:none;border:0;color:var(--accent,#EE6FB8);cursor:pointer;font-size:12px;text-decoration:underline}
+.ia-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ia-voltar{background:none;border:0;color:var(--accent,#EE6FB8);font:inherit;font-size:12.5px;cursor:pointer}
+.ia-sobe{margin-bottom:14px}
+.ia-tag{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:650;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--text-light,#A9A9B2);margin-bottom:8px}
+.ia-tag svg{width:14px;height:14px}
+.ia-fala{background:var(--surface,#1C1C1F);border:1px solid var(--divider,#7D235C);border-radius:12px;
+  padding:13px 15px;font-size:13px;line-height:1.6;color:var(--text,#F4F4F7);margin:0}
+.ia-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
+.ia-campo{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ia-campo label{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-light,#A9A9B2)}
+.ia-in,.ia-tal{padding:9px 11px;border-radius:9px;border:1px solid var(--divider,#7D235C);
+  background:var(--campo,#FFF3F6);color:#1F1B26;font:inherit;font-size:13px;width:100%;box-sizing:border-box}
+.ia-tal{resize:vertical;line-height:1.5}
+.ia-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ia-doc{margin:14px 0 0;padding:20px 22px;border-radius:11px;background:var(--dk-paper,#FDF6FA);color:#221026;
+  font-family:'Times New Roman',serif;font-size:13px;line-height:1.7;white-space:pre-wrap;max-height:420px;overflow:auto;
+  border:1px solid var(--dk-line,#EAD9EC)}
+.ia-acervo{color:var(--text,#F4F4F7)}
+@media(max-width:640px){
+  .ia-centro{padding:22px 10px 24px}
+  .ia-atalhos{grid-template-columns:1fr}
+  .ia-marca{font-size:23px}
+}
+`;
+function injetaCSS(){
+  if(q('ia-css')) return;
+  const st = document.createElement('style');
+  st.id = 'ia-css'; st.textContent = CSS;
+  document.head.appendChild(st);
+}
+injetaCSS();
+setInterval(injetaCSS, 1500);
+
+/* atalho por endereço: ...?ir=pesquisa abre a tela direto (útil para fixar links) */
+(function(){
+  function abre(){
+    try{
+      const alvo = new URLSearchParams(location.search).get('ir');
+      if(!alvo) return;
+      if(typeof window.go === 'function' && /^[a-z]+$/.test(alvo)){ window.go(alvo); }
+    }catch(e){}
+  }
+  setTimeout(abre, 400);
+  setTimeout(abre, 1200);
+})();
+
+console.log('[kook] pesquisa com IA instalada');
 })();
 
 </script>
