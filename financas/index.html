@@ -897,6 +897,12 @@ function toast(msg){
 function aplicarTema(modo){
   var escuro = (modo === 'escuro');
   document.documentElement.className = escuro ? 'escuro' : 'claro';
+  try{ document.documentElement.style.setProperty('--text', escuro ? '#F4F4F7' : '#1E0F19');
+       document.documentElement.style.setProperty('--bg', escuro ? '#0B0B0D' : '#FBF1F6');
+       document.documentElement.style.setProperty('--surface', escuro ? '#1C1C1F' : '#FFFAFC');
+       document.documentElement.style.setProperty('--soft', escuro ? '#A9A9B2' : '#5C4A58');
+       document.body.style.color = escuro ? '#F4F4F7' : '#1E0F19';
+       document.body.style.background = escuro ? '#0B0B0D' : '#FBF1F6'; }catch(e){}
   document.getElementById('btnTema').textContent = escuro ? '☀' : '☾';
   document.getElementById('btnTema').setAttribute('aria-label', escuro ? 'Usar tema claro' : 'Usar tema escuro');
   var meta = document.querySelector('meta[name=theme-color]');
