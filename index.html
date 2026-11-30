@@ -1,1 +1,134 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Agenda — Marcela Melo Rodrigues</title><meta http-equiv="refresh" content="0;url=agenda/"><link rel="canonical" href="agenda/"></head><body><p><a href="agenda/">Abrir a agenda</a></p></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marcela Melo Rodrigues — Advocacia</title>
+<meta name="description" content="Ferramentas de trabalho da Dra. Marcela Melo Rodrigues, OAB/SP 455.495.">
+<meta name="theme-color" content="#0F0F11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231C1C1F'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='46' font-weight='700' text-anchor='middle' fill='%2353BBC1'%3EMM%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0F11; --surface:#1C1C1F; --surface2:#242427;
+  --text:#F4F4F7; --soft:#A9A9B2; --line:#2E2E33;
+  --teal:#53BBC1; --rosa:#D62A96; --teal-d:#0B7F89; --rosa-d:#A81B75;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#F4F4F4; --surface:#FFFFFF; --surface2:#F7F8F9;
+    --text:#1B1B1E; --soft:#5A5A63; --line:#DEDFE2;
+    --teal:#0B7F89; --rosa:#A81B75; --teal-d:#0B7F89; --rosa-d:#A81B75;
+  }
+}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; padding:28px 20px 40px;
+  line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.wrap{width:100%;max-width:760px}
+header{text-align:center;margin-bottom:38px}
+.selo{
+  width:76px;height:76px;margin:0 auto 18px;border-radius:50%;
+  border:2px solid var(--teal);display:grid;place-items:center;
+  font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:700;
+  color:var(--teal);letter-spacing:-.02em;
+  box-shadow:0 0 0 5px color-mix(in srgb, var(--teal) 12%, transparent);
+}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,5vw,31px);font-weight:700;
+  letter-spacing:-.02em;margin-bottom:5px}
+.sub{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--teal)}
+.desc{margin-top:16px;font-size:14.5px;color:var(--soft);max-width:440px;margin-inline:auto}
+
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+
+a.card{
+  display:block;text-decoration:none;color:inherit;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:20px 20px 18px;
+  transition:transform .16s,border-color .16s,box-shadow .16s;
+  position:relative;overflow:hidden;
+}
+a.card::before{
+  content:'';position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--rosa));
+  opacity:0;transition:opacity .16s;
+}
+a.card:hover,a.card:focus-visible{
+  transform:translateY(-2px);border-color:var(--teal);
+  box-shadow:0 10px 26px -14px color-mix(in srgb, var(--teal) 65%, transparent);
+  outline:none;
+}
+a.card:hover::before,a.card:focus-visible::before{opacity:1}
+.ico{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:var(--surface2);margin-bottom:13px;
+  border:1px solid var(--line);
+}
+.ico svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.card h2{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:5px}
+.card p{font-size:13px;color:var(--soft);line-height:1.5}
+.tag{
+  display:inline-block;margin-top:11px;font-size:10.5px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.08em;
+  color:var(--rosa);background:color-mix(in srgb, var(--rosa) 13%, transparent);
+  padding:3px 9px;border-radius:999px;
+}
+.destaque{border-color:color-mix(in srgb, var(--teal) 45%, var(--line))}
+.destaque .ico{background:color-mix(in srgb, var(--teal) 15%, var(--surface2))}
+
+footer{margin-top:34px;text-align:center;font-size:11.5px;color:var(--soft);line-height:1.9}
+footer b{color:var(--text);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="selo">MM</div>
+    <h1>Marcela Melo Rodrigues</h1>
+    <div class="sub">Advocacia · OAB/SP 455.495</div>
+    <p class="desc">Ferramentas de trabalho. Abra no celular e fixe na tela inicial para usar como aplicativo.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card destaque" href="agenda/">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M8 17h6"/></svg></div>
+      <h2>Agenda e Caderno</h2>
+      <p>Compromissos, prazos, anotações por cliente e controle de estudos com cronômetro.</p>
+      <span class="tag">Uso diário</span>
+    </a>
+
+    <a class="card" href="escritorio-miajus/">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V7l8-4 8 4v13"/><path d="M9 20v-6h6v6"/><path d="M2 20h20"/></svg></div>
+      <h2>Escritório Digital</h2>
+      <p>33 peças em 12 áreas, 16 calculadoras, Visual Law e área de Imposto de Renda.</p>
+      <span class="tag">Peças e cálculos</span>
+    </a>
+
+    <a class="card" href="miajus/">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M5 8l-2 6h4z"/><path d="M19 8l-2 6h4z"/></svg></div>
+      <h2>MiaJus · Visual Law</h2>
+      <p>16 ferramentas para transformar texto em visual: linha do tempo, fluxo, gráfico, proposta.</p>
+      <span class="tag">Visual Law</span>
+    </a>
+
+    <a class="card" href="financas/">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg></div>
+      <h2>Finanças</h2>
+      <p>Receitas, despesas, vencimentos e fechamento de fatura do mês.</p>
+      <span class="tag">Controle mensal</span>
+    </a>
+  </div>
+
+  <footer>
+    <b>Marcela Melo Rodrigues</b> — Advocacia<br>
+    OAB/SP 455.495 · (11) 96749-5705
+  </footer>
+</div>
+</body>
+</html>
