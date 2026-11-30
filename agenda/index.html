@@ -18,35 +18,38 @@
 
 <style>/* ============================================================
    Agenda & Caderno — estilos (mobile-first, iPad friendly)
+   Paleta: Preto · Teal · Rosa  (padrão escuro)
+   O tema claro é o par da mesma paleta.
    ============================================================ */
 :root{
-  --bg:#0B0B0D;
-  --surface:#1C1C1F;
-  --surface-2:#242427;
-  --paper:#1C1C1F;
-  --campo:#242427;
-  --text:#F4F4F7;
-  --text-soft:#A9A9B2;
-  --border:#2C2C2C;
-  --border-pink:#7D235C;
-  --accent:#D62A96;
-  --accent-lt:#EE6FB8;
-  --lilac:#B886DB;
-  --amber:#E8BE68;
-  --green:#24D165;
-  --blue:#4FB3BA;
-  --grad:linear-gradient(140deg,#4FB3BA,#B886DB,#D62A96);
-  --btn-grad:linear-gradient(140deg,#35787D,#636F93,#8D1C63);
-  --accent-ink:#EE6FB8;
-  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --bg:#FBF8FC;
+  --surface:#FFFFFF;
+  --surface-2:#F4EFF6;
+  --paper:#FFFFFF;
+  --campo:#FBF1F5;
+  --text:#1A141C;
+  --text-soft:#6B5F78;
+  --border:#E8DFEC;
+  --border-pink:#EBC2D8;
+  --accent:#C0247F;
+  --accent-lt:#D62A96;
+  --accent-ink:#A31D6B;
+  --teal:#2A8A90;
+  --lilac:#7E5DA8;
+  --amber:#B4860F;
+  --green:#2E7D4F;
+  --blue:#2A8A90;
+  --grad:linear-gradient(140deg,#2A8A90,#7E5DA8,#C0247F);
+  --btn-grad:linear-gradient(140deg,#20707A,#5C4A85,#A31D6B);
+  --shadow:0 10px 30px rgba(40,25,50,.10);
   --r:16px;
 }
 html.dark{
-  --bg:#0B0B0D;
+  --bg:#020202;
   --surface:#1C1C1F;
   --surface-2:#242427;
   --paper:#1C1C1F;
-  --campo:#242427;
+  --campo:#232326;
   --text:#F4F4F7;
   --text-soft:#A9A9B2;
   --border:#2C2C2C;
@@ -54,7 +57,13 @@ html.dark{
   --accent:#D62A96;
   --accent-lt:#EE6FB8;
   --accent-ink:#EE6FB8;
+  --teal:#53BBC1;
   --lilac:#B886DB;
+  --amber:#E8BE68;
+  --green:#24D165;
+  --blue:#53BBC1;
+  --grad:linear-gradient(140deg,#53BBC1,#B886DB,#D62A96);
+  --btn-grad:linear-gradient(140deg,#2E7176,#5F6E92,#8D1C63);
   --shadow:0 10px 30px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -501,6 +510,61 @@ html.dark .row.late{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#D56090 45%,t
   .es-chart{height:100px}
   .es-meta-head b{font-size:20px}
 }
+
+/* ============ Personalizar cores ============ */
+.cor-prontas{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:14px}
+.cor-pt{
+  display:flex;align-items:center;gap:8px;text-align:left;
+  padding:9px 10px;border-radius:11px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);font-size:12.5px;font-weight:600;
+}
+.cor-pt.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
+.cor-bolas{display:flex;flex:none}
+.cor-bolas i{width:15px;height:15px;border-radius:50%;display:block;margin-left:-4px;border:1.5px solid var(--surface-2)}
+.cor-bolas i:first-child{margin-left:0}
+
+.cor-grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cor-campo{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;
+  border:1px solid var(--border);background:var(--surface-2);cursor:pointer;
+}
+.cor-campo span{font-size:11.5px;color:var(--text-soft);font-weight:700;flex:1;min-width:0}
+.cor-campo b{font-size:10.5px;color:var(--text-soft);font-variant-numeric:tabular-nums;font-weight:600}
+.cor-campo input[type=color]{
+  width:30px;height:30px;flex:none;padding:0;border:1px solid var(--border);
+  border-radius:8px;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;
+}
+.cor-campo input[type=color]::-webkit-color-swatch-wrapper{padding:2px}
+.cor-campo input[type=color]::-webkit-color-swatch{border:0;border-radius:6px}
+.cor-campo input[type=color]::-moz-color-swatch{border:0;border-radius:6px}
+
+.cor-previa{
+  background:var(--bg);border:1px solid var(--border);border-radius:13px;
+  padding:12px;margin-bottom:10px;color:var(--text);
+}
+.cp-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.cp-top b{font-size:13px}
+.cp-top span{
+  margin-left:auto;font-size:10.5px;font-weight:700;color:#fff;
+  background:var(--btn-grad);padding:4px 9px;border-radius:99px;
+}
+.cp-card{
+  background:var(--surface);border:1px solid var(--border-pink);border-left:4px solid var(--accent);
+  border-radius:11px;padding:9px 11px;font-size:12.5px;font-weight:600;
+}
+.cp-tag{
+  display:inline-block;font-size:9.5px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.03em;padding:1.5px 7px;border-radius:99px;margin-right:5px;
+  background:color-mix(in srgb,var(--accent) 22%,transparent);
+  color:var(--accent-ink);
+}
+.cp-sub{font-size:11px;color:var(--text-soft);font-weight:500;margin-top:3px}
+.cp-row{display:flex;align-items:center;gap:8px;margin-top:9px}
+.cp-btn{
+  background:var(--btn-grad);color:#fff;font-size:11.5px;font-weight:700;
+  padding:7px 13px;border-radius:9px;
+}
+.cp-dot{width:16px;height:16px;border-radius:50%;background:var(--teal)}
 </style>
 </head>
 <body>
@@ -519,6 +583,7 @@ html.dark .row.late{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#D56090 45%,t
     <button class="tab" id="tabEstudos" onclick="trocarAba('estudos')" role="tab">Estudos</button>
   </nav>
   <div class="top-actions">
+    <button class="ic" id="btnCores" onclick="abrirCores()" aria-label="Personalizar cores" title="Personalizar cores">🎨</button>
     <button class="ic" id="themeBtn" onclick="alternarTema()" aria-label="Alternar tema">☾</button>
     <button class="ic" onclick="menuMais()" aria-label="Mais opções">⋯</button>
   </div>
@@ -750,6 +815,8 @@ function aplicarTema(modo){
   const b = el('themeBtn');
   if(b) b.textContent = escuro ? '☀' : '☾';
   store.set(K_TEMA, escuro ? 'escuro' : 'claro');
+  // cada tema pode ter as cores personalizadas pela Marcela
+  if(typeof aplicarCoresDoTema === 'function') aplicarCoresDoTema();
 }
 function alternarTema(){
   aplicarTema(document.documentElement.classList.contains('dark') ? 'claro' : 'escuro');
@@ -1199,6 +1266,226 @@ function restaurar(inp){
     inp.value = '';
   };
   r.readAsText(f);
+}
+
+/* ============================================================
+   Personalizar cores — paleta editável, salva no aparelho.
+   Guarda uma paleta por tema (claro e escuro).
+   ============================================================ */
+const K_CORES = 'agc-cores';
+
+/* ---- utilitários de cor ---- */
+function hx(c){
+  c = String(c).trim().replace('#','');
+  if(c.length === 3) c = c.split('').map(x => x + x).join('');
+  const n = parseInt(c, 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+const toHex = o => '#' + [o.r, o.g, o.b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+function mix(a, b, t){
+  const A = hx(a), B = hx(b);
+  return toHex({ r: A.r + (B.r - A.r) * t, g: A.g + (B.g - A.g) * t, b: A.b + (B.b - A.b) * t });
+}
+function lum(c){
+  const { r, g, b } = hx(c);
+  const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+const contraste = (a, b) => {
+  const L1 = lum(a), L2 = lum(b);
+  return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+};
+/* escurece até o branco por cima ficar legível (4,5:1) */
+function legivelNoBranco(c){
+  let atual = c;
+  for(let i = 0; i < 24 && contraste(atual, '#FFFFFF') < 4.5; i++) atual = mix(atual, '#000000', 0.09);
+  return atual;
+}
+/* garante contraste de texto sobre um fundo */
+function legivelSobre(frente, fundo, alvo){
+  alvo = alvo || 4.5;
+  const rumo = lum(fundo) > 0.4 ? '#000000' : '#FFFFFF';
+  let atual = frente;
+  for(let i = 0; i < 24 && contraste(atual, fundo) < alvo; i++) atual = mix(atual, rumo, 0.10);
+  return atual;
+}
+const ehEscuro = c => lum(c) < 0.35;
+
+/* ---- paletas prontas ---- */
+const PALETAS = {
+  'Preto · Teal · Rosa': { bg:'#020202', surface:'#1C1C1F', accent:'#D62A96', teal:'#53BBC1', text:'#F4F4F7' },
+  'Rosa · Azul':         { bg:'#0F0F11', surface:'#1C1C1F', accent:'#D62A96', teal:'#6FA8DC', text:'#F4F4F7' },
+  'Lilás · Rosa':        { bg:'#0B0B0D', surface:'#1C1C1F', accent:'#EE6FB8', teal:'#B886DB', text:'#F4F4F7' },
+  'Grafite neon':        { bg:'#101014', surface:'#1B1B22', accent:'#F0308F', teal:'#3FD9CF', text:'#EDEDF2' },
+  'Claro suave':         { bg:'#FBF8FC', surface:'#FFFFFF', accent:'#C0247F', teal:'#227F86', text:'#1A141C' },
+  'Claro areia':         { bg:'#FAF7F2', surface:'#FFFFFF', accent:'#A8622E', teal:'#2A7F7A', text:'#221C18' }
+};
+
+/* ---- estado ---- */
+function paletaPadrao(tema){
+  return tema === 'claro'
+    ? { bg:'#FBF8FC', surface:'#FFFFFF', accent:'#C0247F', teal:'#2A8A90', text:'#1A141C' }
+    : { bg:'#020202', surface:'#1C1C1F', accent:'#D62A96', teal:'#53BBC1', text:'#F4F4F7' };
+}
+function temaAtual(){ return document.documentElement.classList.contains('dark') ? 'escuro' : 'claro'; }
+function coresSalvas(){
+  const t = temaAtual();
+  const todas = store.get(K_CORES, null);
+  return (todas && todas[t]) ? todas[t] : paletaPadrao(t);
+}
+
+/* ---- aplica no CSS ---- */
+function aplicarCores(p, gravar){
+  const tema = temaAtual();
+  const bg = p.bg, surface = p.surface;
+  const escuro = ehEscuro(bg);
+  const text = p.text;
+  const accent = p.accent;
+  const teal = p.teal;
+
+  const surface2 = escuro ? mix(surface, '#FFFFFF', 0.07) : mix(surface, text, 0.05);
+  const campo    = escuro ? mix(surface, text, 0.045) : mix(surface, accent, 0.055);
+  const border   = escuro ? mix(surface, text, 0.13) : mix(surface, text, 0.11);
+  const borderPk = escuro ? mix(accent, surface, 0.42) : mix(accent, surface, 0.60);
+  const soft     = legivelSobre(mix(text, bg, 0.55), bg, 4.5);
+  const accentLt = escuro ? mix(accent, '#FFFFFF', 0.22) : accent;
+  const accentIn = escuro ? accentLt : legivelSobre(accent, surface, 5.2);
+  const btn      = 'linear-gradient(140deg,' + legivelNoBranco(teal) + ',' +
+                    legivelNoBranco(mix(teal, accent, 0.5)) + ',' +
+                    legivelNoBranco(accent) + ')';
+
+  const r = document.documentElement.style;
+  r.setProperty('--bg', bg);
+  r.setProperty('--surface', surface);
+  r.setProperty('--surface-2', surface2);
+  r.setProperty('--paper', surface);
+  r.setProperty('--campo', campo);
+  r.setProperty('--text', text);
+  r.setProperty('--text-soft', soft);
+  r.setProperty('--border', border);
+  r.setProperty('--border-pink', borderPk);
+  r.setProperty('--accent', accent);
+  r.setProperty('--accent-lt', accentLt);
+  r.setProperty('--accent-ink', accentIn);
+  r.setProperty('--teal', teal);
+  r.setProperty('--blue', teal);
+  r.setProperty('--lilac', escuro ? mix(teal, accent, 0.45) : legivelSobre(mix(teal, accent, 0.45), surface, 4.5));
+  r.setProperty('--grad', 'linear-gradient(140deg,' + teal + ',' + mix(teal, accent, 0.5) + ',' + accent + ')');
+  r.setProperty('--btn-grad', btn);
+  r.setProperty('--shadow', escuro ? '0 10px 30px rgba(0,0,0,.55)' : '0 10px 30px rgba(40,25,50,.10)');
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', bg);
+
+  if(gravar !== false){
+    const todas = store.get(K_CORES, {}) || {};
+    todas[tema] = { bg, surface, accent, teal: p.teal, text };
+    store.set(K_CORES, todas);
+  }
+}
+function aplicarCoresDoTema(){ aplicarCores(coresSalvas(), false); }
+function restaurarCores(){
+  const todas = store.get(K_CORES, {}) || {};
+  delete todas[temaAtual()];
+  store.set(K_CORES, todas);
+  const r = document.documentElement.style;
+  ['--bg','--surface','--surface-2','--paper','--campo','--text','--text-soft','--border','--border-pink',
+   '--accent','--accent-lt','--accent-ink','--teal','--blue','--lilac','--grad','--btn-grad','--shadow']
+    .forEach(v => r.removeProperty(v));
+  aplicarTema(temaAtual());
+  renderAgenda(); renderNotas();
+  if(typeof esRender === 'function') esRender();
+  toast('Cores voltaram ao padrão');
+  fecharModal();
+}
+
+/* ---- janela ---- */
+let _coresDraft = null;
+function abrirCores(){
+  _coresDraft = Object.assign({}, coresSalvas());
+  const tema = temaAtual();
+  const campos = [
+    ['bg',     'Fundo'],
+    ['surface','Cartões'],
+    ['accent', 'Rosa / destaque'],
+    ['teal',   'Teal / secundária'],
+    ['text',   'Texto']
+  ];
+  abrirModal(
+    '<div class="modal-head"><div><h3>Personalizar cores</h3>' +
+      '<p>Editando o tema <b>' + (tema === 'escuro' ? 'escuro' : 'claro') + '</b></p></div>' +
+      '<button class="x" onclick="fecharModal()" aria-label="Fechar">✕</button></div>' +
+
+    '<div class="cor-prontas">' + Object.keys(PALETAS).map(n => {
+      const p = PALETAS[n];
+      const ativo = p.bg.toLowerCase() === _coresDraft.bg.toLowerCase() &&
+                    p.accent.toLowerCase() === _coresDraft.accent.toLowerCase();
+      return '<button class="cor-pt' + (ativo ? ' on' : '') + '" onclick="corPronta(\'' + n + '\')">' +
+        '<span class="cor-bolas">' +
+          '<i style="background:' + p.bg + ';border-color:' + p.surface + '"></i>' +
+          '<i style="background:' + p.accent + '"></i>' +
+          '<i style="background:' + p.teal + '"></i>' +
+        '</span>' + n + '</button>';
+    }).join('') + '</div>' +
+
+    '<div class="cor-grade">' + campos.map(([k, rot]) =>
+      '<label class="cor-campo"><span>' + rot + '</span>' +
+        '<input type="color" id="cor_' + k + '" value="' + _coresDraft[k] + '" oninput="corMudou()">' +
+        '<b id="hex_' + k + '">' + _coresDraft[k].toUpperCase() + '</b>' +
+      '</label>').join('') + '</div>' +
+
+    '<div class="cor-previa" id="corPrevia">' +
+      '<div class="cp-top"><b>Marcela Melo</b><span>Agenda</span></div>' +
+      '<div class="cp-card"><span class="cp-tag">Prazo</span> Protocolar contestação' +
+        '<div class="cp-sub">Hoje · 14:30</div></div>' +
+      '<div class="cp-row"><button class="cp-btn">+ Compromisso</button><span class="cp-dot"></span></div>' +
+    '</div>' +
+
+    '<div class="hint" id="corContraste"></div>' +
+    '<div class="modal-foot" style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button class="btn ghost" onclick="restaurarCores()">Restaurar padrão</button>' +
+      '<button class="btn prim" style="flex:1" onclick="salvarCores()">Usar estas cores</button>' +
+    '</div>'
+  );
+  corPrevia();
+}
+function corPronta(nome){
+  const p = PALETAS[nome];
+  _coresDraft = Object.assign({}, p);
+  // a paleta pronta define o tema pelo fundo
+  const deveEscuro = ehEscuro(p.bg);
+  if(deveEscuro !== (temaAtual() === 'escuro')){
+    aplicarTema(deveEscuro ? 'escuro' : 'claro');
+  }
+  abrirCores();
+}
+function corMudou(){
+  ['bg','surface','accent','teal','text'].forEach(k => {
+    const i = el('cor_' + k);
+    if(i){ _coresDraft[k] = i.value; const b = el('hex_' + k); if(b) b.textContent = i.value.toUpperCase(); }
+  });
+  corPrevia(true);
+}
+function corPrevia(soPrev){
+  // prévia ao vivo: aplica sem gravar
+  aplicarCores(_coresDraft, false);
+  const c = el('corContraste');
+  if(c){
+    const t = _coresDraft.text, f = _coresDraft.surface;
+    const ct = contraste(t, f);
+    const ok = ct >= 4.5;
+    c.innerHTML = 'Texto sobre o cartão: <b>' + ct.toFixed(2) + ':1</b> ' +
+      (ok ? '✓ legível' : '⚠️ baixo — escureça ou clareie o texto');
+    c.style.color = ok ? 'var(--text-soft)' : 'var(--accent-lt)';
+  }
+  if(!soPrev){ /* nada */ }
+}
+function salvarCores(){
+  aplicarCores(_coresDraft, true);
+  fecharModal();
+  renderAgenda(); renderNotas();
+  if(typeof esRender === 'function') esRender();
+  toast('Cores salvas');
 }
 
 /* ============================================================
@@ -1804,6 +2091,7 @@ function menuMais(){
       '<button class="btn" onclick="el(\'impICS\').click()">Importar agenda (.ics)</button>' +
       '<button class="btn" onclick="backup();fecharModal()">Backup completo (.json) — agenda, notas e estudos</button>' +
       '<button class="btn" onclick="el(\'impBackup\').click()">Restaurar backup</button>' +
+      '<button class="btn" onclick="abrirCores()">Personalizar cores</button>' +
       '<button class="btn ghost" onclick="pedirNotif();fecharModal()">Ativar lembrete do navegador</button>' +
       '<button class="btn ghost" onclick="instrucoes();fecharModal()">Como colocar na tela inicial</button>' +
       '<div class="hint" style="margin-top:6px">Tudo é salvo no próprio iPad/celular. Para trocar de aparelho, use o backup.</div>' +
@@ -1855,6 +2143,7 @@ const hora = e => (e.tipo || '') + (e.hora ? ' às ' + e.hora : '') + (e.process
 /* ---------- boot ---------- */
 function iniciar(){
   aplicarTema(store.get(K_TEMA, 'escuro'));
+  if(typeof aplicarCoresDoTema === 'function') aplicarCoresDoTema();
   renderAgenda();
   renderNotas();
   const aba = store.get('agc-aba', 'agenda');
