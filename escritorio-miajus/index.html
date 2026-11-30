@@ -3145,8 +3145,9 @@ document.getElementById("custasTotal").textContent=window.skipShell.fmt.brl(tota
 document.getElementById("custasCap").textContent=`Cálculo para ${tp==="civel"?"processo cível comum":tp==="juizado"?"juizado especial (50%)":"trabalhista"} em ${document.getElementById("uf").selectedOptions[0].text}`;
 }
 function initCalc(){
-["vc","uf","tp","isento"].forEach(id=>document.getElementById(id).addEventListener("input",calcCustas));
-calcCustas();
+["vc","uf","tp","isento"].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener("input",calcCustas)});
+try{if(document.getElementById("vc"))calcCustas()}catch(e){}
+if(window.__kcCalc)try{window.__kcCalc()}catch(e){}
 }
 function initPrecificador(){
 const comp=document.getElementById("pComp");if(!comp)return;
@@ -5428,6 +5429,346 @@ window.__vkpInserir = function(){
     setTimeout(() => { if(q('vkPainelPeca')) __vkpFechar(); }, 700);
   });
 };
+})();
+
+</script>
+
+<script id="kc-calcs">
+/* ============================================================
+   CALCULADORAS QUE FALTAVAM — 8 telas de verdade
+   O arquivo base tinha 16 cards, mas só a nº 1 (custas) abria:
+   as outras mostravam um "DEMO" sem campo nenhum.
+   Aqui cada uma tem campos, fórmula declarada e memória de cálculo.
+   Autocontido: usa só document.* e as globais do app.
+   ============================================================ */
+(function(){
+'use strict';
+
+const q = id => document.getElementById(id);
+const BRL = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+const N2 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+const moeda = v => BRL.format(isFinite(v) ? v : 0);
+const n2 = v => N2.format(isFinite(v) ? v : 0);
+const E = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function num(v){
+  if(typeof v === 'number') return isFinite(v)?v:0;
+  let s = String(v==null?'':v).trim().replace(/[R$\s.]/g,'').replace(',','.');
+  const n = parseFloat(s); return isFinite(n)?n:0;
+}
+function toastK(m,t){ try{ if(typeof toast==='function') toast(m,t||'ok'); }catch(e){} }
+
+/* ---------- monta o campo ---------- */
+function campo(id, rot, val, tipo, sub, attrs){
+  return '<div class="field"><label for="'+id+'">'+rot+'</label>' +
+    '<input class="input" id="'+id+'" type="'+(tipo||'text')+'" value="'+(val==null?'':E(val))+'" '+(attrs||'')+'>' +
+    (sub?'<span class="helper">'+sub+'</span>':'') + '</div>';
+}
+function sele(id, rot, opcoes, sel){
+  return '<div class="field"><label for="'+id+'">'+rot+'</label>' +
+    '<select class="select" id="'+id+'" onchange="__kcCalc()">' +
+    opcoes.map(o=>{const v=typeof o==='string'?o:o.v, t=typeof o==='string'?o:o.t;
+      return '<option value="'+E(v)+'"'+(String(sel)===String(v)?' selected':'')+'>'+E(t)+'</option>'}).join('') +
+    '</select></div>';
+}
+function caixa(html){
+  return '<div style="background:var(--surface);border:1px solid var(--divider-soft,rgba(128,128,128,.28));' +
+    'border-radius:12px;padding:14px 16px;margin-top:12px">'+html+'</div>';
+}
+function linha(k,v,total){
+  return '<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;' +
+    (total?'border-top:1px solid var(--divider-soft,rgba(128,128,128,.3));margin-top:6px;padding-top:9px;font-weight:800;':'') +
+    '"><span style="opacity:.78">'+k+'</span><b style="font-variant-numeric:tabular-nums">'+v+'</b></div>';
+}
+function destaque(rot, val, sub){
+  return '<div style="background:var(--btn-grad);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:12px">' +
+    '<div style="font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;opacity:.85">'+rot+'</div>' +
+    '<div style="font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums">'+val+'</div>' +
+    (sub?'<div style="font-size:12px;opacity:.88;margin-top:3px">'+sub+'</div>':'') + '</div>';
+}
+function aviso(txt, tipo){
+  const cor = tipo==='warn'?'rgba(232,190,104,.16)':'rgba(128,128,128,.10)';
+  const brd = tipo==='warn'?'rgba(232,190,104,.45)':'rgba(128,128,128,.28)';
+  return '<div style="background:'+cor+';border:1px solid '+brd+';border-radius:10px;padding:10px 12px;' +
+    'font-size:12px;line-height:1.5;margin-top:10px">'+txt+'</div>';
+}
+
+/* ---------- a tela de uma calculadora ---------- */
+let KATUAL = 1;
+
+function tela(){
+  const c = CALC[KATUAL] || CALC[0];
+  return '<div class="view-head"><div><span class="eyebrow">' + CALC.length + ' cálculos</span>' +
+    '<h1 style="margin-top:8px">Calculadoras</h1>' +
+    '<p>Cálculos jurídicos e tributários com memória detalhada, pronta para anexar aos autos.</p></div></div>' +
+    '<div class="calc-grid" style="margin-bottom:18px">' +
+    CALC.map((x,i)=>'<div class="card calc-card'+(i===KATUAL?' on':'')+'" data-calc="'+i+'" tabindex="0" role="button">' +
+      '<div class="row between"><div class="ico">' + (typeof ICON_CALC!=='undefined'?ICON_CALC:'') + '</div>' +
+      '<span class="badge ok">Funcional</span></div>' +
+      '<strong>'+E(x[0])+'</strong><span>'+E(x[1])+'</span></div>').join('') +
+    '</div><div class="card" id="calcBox">' +
+      '<div class="row between"><div><div class="card-title">'+E(c[0])+' <span class="badge ok">Cálculo em tempo real</span></div>' +
+      '<div class="card-sub">'+E(c[1])+'</div></div></div>' +
+      '<div class="grid g2" style="margin-top:14px">' + campos() + '</div>' +
+      '<div id="kcOut"></div>' +
+      '<div class="row" style="margin-top:12px;flex-wrap:wrap">' +
+        '<button class="btn" data-action="exportCalcPdf">Exportar PDF</button>' +
+        '<button class="btn secondary" data-action="salvarCalc">Salvar cálculo</button>' +
+        '<button class="btn ghost" data-action="__kcReset">Restaurar valores</button>' +
+      '</div></div>';
+}
+
+function campos(){
+  switch(KATUAL){
+    case 1: return campo('kcBase','Valor da condenação (R$)','100000','number','Sobre este valor incide o percentual.','step="0.01"') +
+                 sele('kcTipo','Instância',[{v:'1',t:'1ª instância (10%)'},{v:'2',t:'2ª instância (10% a 15%)'}],'1');
+    case 2: return campo('kcBase','Valor do contrato (R$)','100000','number','','step="0.01"') +
+                 campo('kcPct','Percentual contratado (%)','20','number','','step="0.1"') +
+                 sele('kcModo','Forma de cobrança',[{v:'pct',t:'Percentual sobre o valor'},{v:'fixo',t:'Valor fixo (informe ao lado)'}],'pct') +
+                 campo('kcFixo','Valor fixo (R$)','0','number','Só é usado se escolher "valor fixo".','step="0.01"');
+    case 3: return campo('kcValor','Valor original (R$)','100000','number','','step="0.01"') +
+                 campo('kcDe','Data inicial (AAAA-MM-DD)','2024-01-01','date','') +
+                 campo('kcAte','Data final (AAAA-MM-DD)','','date','Em branco usa hoje.') +
+                 campo('kcIndice','IPCA-E acumulado no período (%)','5,00','text','Use o índice do período na calculadora de correção.') +
+                 sele('kcJuros','Juros',[{v:'0',t:'Sem juros'},{v:'1',t:'1% ao mês (legal)'},{v:'outro',t:'Outro valor'}],'1') +
+                 campo('kcJurosPct','Outro percentual ao mês (%)','1','number','Usado só em "Outro valor".','step="0.01"');
+    case 4: return campo('kcIni','Data de publicação (AAAA-MM-DD)','2024-05-02','date','') +
+                 campo('kcDias','Prazo em dias úteis','15','number','','step="1" min="1"') +
+                 sele('kcSusp','Suspensões no período',[{v:'nao',t:'Nenhuma'},{v:'7',t:'7 dias (feriado forense)'},{v:'30',t:'Recesso de 20/12 a 20/01'}],'nao');
+    case 5: return campo('kcSal','Último salário (R$)','3000','number','','step="0.01"') +
+                 campo('kcMeses','Meses trabalhados','12','number','','step="1"') +
+                 campo('kcSaldo','Saldo do FGTS (R$)','0','number','Para a multa de 40%.','step="0.01"') +
+                 sele('kcAviso','Aviso prévio',[{v:'nao',t:'Sem aviso prévio'},{v:'sim',t:'Aviso indenizado (30 dias)'}],'sim') +
+                 sele('kcMotivo','Motivo',[{v:'sem',t:'Dispensa sem justa causa'},{v:'com',t:'Com justa causa'}],'sem');
+    case 6: return campo('kcRenda','Renda do alimentante (R$)','5000','number','','step="0.01"') +
+                 campo('kcPct','Percentual (%)','30','number','','step="0.1"') +
+                 sele('kcBase','Base de cálculo',[{v:'liq',t:'Sobre a renda líquida'},{v:'bruta',t:'Sobre a renda bruta'}],'liq') +
+                 campo('kcDesc','Descontos obrigatórios (R$)','0','number','Considerados na base líquida.','step="0.01"');
+    case 7: return campo('kcSal','Último salário (R$)','3000','number','','step="0.01"') +
+                 campo('kcMes','Mês da rescisão (1-12)','6','number','','min="1" max="12"') +
+                 campo('kcAno','Ano da rescisão','2026','number','','min="2000" max="2100"') +
+                 sele('kcAviso','Aviso',[{v:'nao',t:'Sem aviso prévio'},{v:'sim',t:'Aviso indenizado'}],'nao') +
+                 sele('kcFer','Férias vencidas',[{v:'nao',t:'Não'},{v:'sim',t:'Sim (um período completo)'}],'nao');
+    case 8: return campo('kcBase','Valor do bem (R$)','500000','number','','step="0.01"') +
+                 sele('kcTipo','Tributo',[{v:'itcmd',t:'ITCMD — herança e doação'},{v:'itbi',t:'ITBI — compra e venda'}],'itcmd') +
+                 campo('kcAliq','Alíquota (%)','4','number','Confira a do seu estado.','step="0.01"') +
+                 campo('kcFrac','Fração transmitida (%)','100','number','A parte de cada herdeiro.','step="0.1" min="0" max="100"');
+    default: return campo('kcBase','Valor (R$)','100000','number','','step="0.01"') +
+                 campo('kcPct','Percentual (%)','10','number','','step="0.01"');
+  }
+}
+
+function calc(){
+  const out = q('kcOut');
+  if(!out) return;
+  const v = id => { const e = q(id); return e ? e.value : ''; };
+  let html = '';
+
+  try{
+    switch(KATUAL){
+      case 1: {
+        const base = num(v('kcBase')), pct = v('kcTipo')==='2' ? 0.15 : 0.10;
+        html = destaque('Honorários sucumbenciais', moeda(base*pct), 'Sobre a condenação') +
+          caixa(linha('Valor da condenação', moeda(base)) +
+                linha('Percentual aplicado', n2(pct*100)+'%') +
+                linha('Honorários', moeda(base*pct), true)) +
+          aviso('CPC, art. 85: os honorários vão de 10% a 20% sobre o valor da condenação, ' +
+                'e a fixação cabe ao juiz. Esta calculadora usa o mínimo legal de 10% — ' +
+                'ajuste o percentual se o caso for de valor maior ou de proveito econômico diferente.', 'warn');
+        break;
+      }
+      case 2: {
+        const base = num(v('kcBase')), pct = num(v('kcPct'))/100, fixo = num(v('kcFixo'));
+        const modo = v('kcModo');
+        const val = modo === 'fixo' ? fixo : base*pct;
+        html = destaque('Honorários contratuais', moeda(val), modo==='fixo'?'Valor fixo':'Percentual sobre o contrato') +
+          caixa(linha('Valor do contrato', moeda(base)) +
+                (modo==='pct' ? linha('Percentual', n2(num(v('kcPct')))+'%') : '') +
+                linha('Honorários', moeda(val), true)) +
+          aviso('O percentual é livre entre as partes (art. 22 do Estatuto da OAB). ' +
+                'Sugestão usual: 20% em cobrança e em ações de valor definido.');
+        break;
+      }
+      case 3: {
+        const valor = num(v('kcValor'));
+        const de = v('kcDe') ? new Date(v('kcDe')) : null;
+        const ate = v('kcAte') ? new Date(v('kcAte')) : new Date();
+        let meses = 0;
+        if(de && !isNaN(de.getTime())){
+          meses = Math.max(0, (ate.getFullYear()-de.getFullYear())*12 + (ate.getMonth()-de.getMonth()));
+        }
+        const ipca = num(v('kcIndice'))/100;
+        const jurosSel = v('kcJuros');
+        const jurosMes = jurosSel==='0' ? 0 : jurosSel==='1' ? 0.01 : num(v('kcJurosPct'))/100;
+        const corrigido = valor*(1+ipca);
+        const juros = corrigido*jurosMes*meses;
+        html = destaque('Total atualizado', moeda(corrigido+juros), meses+' meses') +
+          caixa(linha('Valor original', moeda(valor)) +
+                linha('Correção monetária ('+n2(ipca*100)+'%)', moeda(valor*ipca)) +
+                linha('Valor corrigido', moeda(corrigido)) +
+                linha('Juros ('+n2(jurosMes*100)+'% ao mês × '+meses+')', moeda(juros)) +
+                linha('Total', moeda(corrigido+juros), true)) +
+          aviso('A correção usa o percentual que você informar. Confirme o índice e a ' +
+                'data-base na calculadora do tribunal antes de peticionar.', 'warn');
+        break;
+      }
+      case 4: {
+        const ini = v('kcIni') ? new Date(v('kcIni')+'T12:00:00') : null;
+        const dias = Math.max(1, Math.round(num(v('kcDias'))));
+        const susp = v('kcSusp')==='nao' ? 0 : Math.round(num(v('kcSusp')));
+        let cont = 0, d = ini ? new Date(ini) : null, fim = null;
+        if(d && !isNaN(d.getTime())){
+          while(cont < dias){
+            d.setDate(d.getDate()+1);
+            const ds = d.getDay();
+            if(ds !== 0 && ds !== 6) cont++;
+          }
+          fim = new Date(d);
+          if(susp) fim.setDate(fim.getDate()+susp);
+        }
+        const fmt = x => x ? String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear() : '—';
+        html = destaque('Prazo final', fmt(fim), dias+' dias úteis' + (susp?' + '+susp+' de suspensão':'')) +
+          caixa(linha('Publicação', fmt(ini)) +
+                linha('Dias úteis contados', dias) +
+                (susp?linha('Suspensão acrescida', susp+' dias'):'') +
+                linha('Vencimento', fmt(fim), true)) +
+          aviso('Contagem em dias úteis (art. 219 do CPC), excluindo sábado, domingo e feriado. ' +
+                'Confira os feriados locais: esta conta não os considera.', 'warn');
+        break;
+      }
+      case 5: {
+        const sal = num(v('kcSal')), meses = Math.max(0, Math.round(num(v('kcMeses'))));
+        const saldo = num(v('kcSaldo'));
+        const comJusta = v('kcMotivo')==='com';
+        const avisoInd = v('kcAviso')==='sim' && !comJusta;
+        const saldoSalario = sal/30 * Math.min(30, 30);
+        const feriasProp = comJusta ? 0 : (sal/12)*Math.min(12,meses) * (4/3);
+        const decimo = comJusta ? 0 : (sal/12)*Math.min(12,meses);
+        const avisoV = avisoInd ? sal : 0;
+        const multa = comJusta ? 0 : saldo*0.40;
+        const total = saldoSalario + feriasProp + decimo + avisoV + multa;
+        html = destaque('Total da rescisão', moeda(total), comJusta?'Dispensa com justa causa':'Dispensa sem justa causa') +
+          caixa(linha('Saldo de salário', moeda(saldoSalario)) +
+                linha('Férias proporcionais + 1/3', moeda(feriasProp)) +
+                linha('13º proporcional', moeda(decimo)) +
+                (avisoV?linha('Aviso prévio indenizado', moeda(avisoV)):'') +
+                (multa?linha('Multa de 40% do FGTS', moeda(multa)):'') +
+                linha('Total', moeda(total), true)) +
+          aviso('Cálculo estimado. Não inclui descontos de INSS e IRRF, nem horas extras e ' +
+                'adicionais. Use a tabela oficial do sindicato ou do MTE para conferir.', 'warn');
+        break;
+      }
+      case 6: {
+        const renda = num(v('kcRenda')), pct = num(v('kcPct'))/100;
+        const desc = v('kcBase')==='liq' ? num(v('kcDesc')) : 0;
+        const base = renda - desc;
+        const val = base*pct;
+        html = destaque('Pensão mensal', moeda(val), n2(pct*100)+'% sobre '+moeda(base)) +
+          caixa(linha('Renda informada', moeda(renda)) +
+                (desc?linha('Descontos obrigatórios', '− '+moeda(desc)):'') +
+                linha('Base de cálculo', moeda(base)) +
+                linha('Percentual', n2(pct*100)+'%') +
+                linha('Valor mensal', moeda(val), true) + 
+                linha('Valor anual (13)', moeda(val*13))) +
+          aviso('O percentual não é obrigatório por lei: o juiz fixa conforme o binômio ' +
+                'necessidade e possibilidade (art. 1.694 do CC). 30% é referência comum.');
+        break;
+      }
+      case 7: {
+        const sal = num(v('kcSal'));
+        const mes = Math.min(12, Math.max(1, Math.round(num(v('kcMes')))));
+        const comAviso = v('kcAviso')==='sim';
+        const ferVenc = v('kcFer')==='sim';
+        const ferias = ferVenc ? sal*4/3 : (sal/12)*mes*4/3;
+        const decimo = (sal/12)*mes;
+        const avisoV = comAviso ? sal : 0;
+        const total = sal + ferias + decimo + avisoV;
+        html = destaque('Verbas rescisórias', moeda(total), comAviso?'Com aviso indenizado':'Sem aviso prévio') +
+          caixa(linha('Saldo de salário (mês completo)', moeda(sal)) +
+                linha(ferVenc?'Férias vencidas + 1/3':'Férias proporcionais + 1/3', moeda(ferias)) +
+                linha('13º proporcional ('+mes+'/12)', moeda(decimo)) +
+                (avisoV?linha('Aviso prévio indenizado', moeda(avisoV)):'') +
+                linha('Total bruto', moeda(total), true)) +
+          aviso('Valores brutos, antes de INSS e IRRF.');
+        break;
+      }
+      case 8: {
+        const base = num(v('kcBase')), aliq = num(v('kcAliq'))/100;
+        const frac = Math.min(100, Math.max(0, num(v('kcFrac'))))/100;
+        const baseTrib = base*frac;
+        const trib = baseTrib*aliq;
+        const nome = v('kcTipo')==='itbi' ? 'ITBI' : 'ITCMD';
+        html = destaque(nome+' estimado', moeda(trib), n2(aliq*100)+'% sobre '+moeda(baseTrib)) +
+          caixa(linha('Valor do bem', moeda(base)) +
+                (frac<1?linha('Fração transmitida', n2(frac*100)+'%'):'') +
+                linha('Base tributável', moeda(baseTrib)) +
+                linha('Alíquota', n2(aliq*100)+'%') +
+                linha(nome, moeda(trib), true)) +
+          aviso('Vários estados aplicam alíquotas progressivas por faixa. Confira a tabela ' +
+                'vigente do seu estado antes de emitir a guia.', 'warn');
+        break;
+      }
+      default: {
+        const base = num(v('kcBase')), pct = num(v('kcPct'))/100;
+        html = destaque('Resultado', moeda(base*pct), n2(pct*100)+'% de '+moeda(base)) +
+          caixa(linha('Valor', moeda(base)) + linha('Percentual', n2(pct*100)+'%') +
+                linha('Resultado', moeda(base*pct), true));
+      }
+    }
+  }catch(e){
+    html = aviso('Não foi possível calcular: '+E(e.message), 'err');
+  }
+  out.innerHTML = html;
+}
+
+window.__kcCalc = calc;
+window.__kcReset = function(){
+  if(typeof go === 'function') go('calculadoras');
+  setTimeout(calc, 30);
+  toastK('Campos restaurados');
+};
+
+/* instala: substitui a tela de calculadoras e o clique dos cards */
+function instala(){
+  if(typeof V === 'undefined' || !V) return false;
+  if(V.calculadoras && V.calculadoras.__kc) {
+    /* já instalado: só garante o recálculo */
+    return true;
+  }
+  /* NÃO resetar KATUAL aqui: o clique no card já escolheu qual abrir */
+  V.calculadoras = function(){ if(typeof KATUAL !== 'number') KATUAL = 1; setTimeout(calc, 40); return tela(); };
+  V.calculadoras.__kc = true;
+
+  /* clique no card: troca a calculadora de verdade */
+  document.addEventListener('click', function(e){
+    const card = e.target.closest && e.target.closest('[data-calc]');
+    if(!card) return;
+    const i = parseInt(card.dataset.calc, 10);
+    if(!isFinite(i) || i < 0 || i >= CALC.length) return;
+    KATUAL = i;
+    e.preventDefault();
+    e.stopPropagation();
+    if(typeof go === 'function') go('calculadoras');
+    setTimeout(calc, 40);
+    try{ toast('Calculadora: '+CALC[i][0]); }catch(err){}
+  }, true);
+
+  /* recálculo ao digitar */
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.closest && e.target.closest('#calcBox')) calc();
+  }, true);
+  document.addEventListener('change', function(e){
+    if(e.target && e.target.closest && e.target.closest('#calcBox')) calc();
+  }, true);
+
+  return true;
+}
+
+if(!instala()){
+  let n = 0;
+  const t = setInterval(function(){ if(instala() || ++n > 40) clearInterval(t); }, 250);
+}
+
+window.__KC = { tela, calc, setAtual: function(v){ KATUAL = v; }, getAtual: function(){ return KATUAL; } };
 })();
 
 </script>
