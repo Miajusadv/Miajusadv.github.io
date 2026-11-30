@@ -1053,7 +1053,7 @@ table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: ce
 --bg:#1A1325;--surface:#2B1F3F;--primary:#B886DB;--accent:#F8BBD0;--text-light:#D8BFEA;--title:#F7F3FB;--divider:#7D235C;
 --primary-dark:#8E5FB8;--primary-soft:rgba(184,134,219,.16);--accent-soft:rgba(248,187,208,.18);
 --on-primary:#1A1325;--on-accent:#1A1325;
---btn-grad:linear-gradient(135deg,#3F959C 0%,#7B4E9E 48%,#A81B75 100%);--shadow:0 10px 30px -12px rgba(0,0,0,.55);
+--btn-grad:linear-gradient(135deg,#35787D 0%,#636F93 48%,#8D1C63 100%);--shadow:0 10px 30px -12px rgba(0,0,0,.55);
 --ok:#6FD9A6;--warn:#E8BE68;--danger:#E8788E;
 --radius:14px;
 --sidebar-w:268px;
@@ -2348,6 +2348,7 @@ function contrastText(hex){return lum(hex)>.36?"#1A1325":"#F7F3FB"}
 function hexToRgb(h){return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}
 function rgbToHex(r,g,b){return"#"+[r,g,b].map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,"0")).join("")}
 function darken(hex,p){const[r,g,b]=hexToRgb(hex);return rgbToHex(r*(1-p),g*(1-p),b*(1-p))}
+function mixHex(h1,h2,t){const a=hexToRgb(h1),b=hexToRgb(h2);return rgbToHex(Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t))}
 function alpha(hex,a){const[r,g,b]=hexToRgb(hex);return`rgba(${r},${g},${b},${a})`}
 function aplicarTema(paleta){
 const root=document.documentElement.style;
@@ -2371,8 +2372,11 @@ root.setProperty("--azul",azul);root.setProperty("--azul-soft",alpha(azul,.22));
 root.setProperty("--azul-2",darken(azul,.24));
 /* degrade dos botoes: azul -> violeta-azulado -> rosa (print 30/11) */
 const violetaAzul = mixHex(primary, azul, .45);
-root.setProperty("--btn-grad","linear-gradient(135deg,"+darken(azul,.20)+" 0%,"+darken(violetaAzul,.18)+" 48%,"+darken(accent,.28)+" 100%)");
+root.setProperty("--btn-grad","linear-gradient(135deg,"+darken(azul,.34)+" 0%,"+darken(violetaAzul,.30)+" 48%,"+darken(accent,.30)+" 100%)");
 root.setProperty("--btn-grad-soft","linear-gradient(135deg,"+alpha(azul,.32)+" 0%,"+alpha(primary,.26)+" 50%,"+alpha(accent,.30)+" 100%)");
+root.setProperty("--azul",azul);root.setProperty("--azul-soft",alpha(azul,.22));
+root.setProperty("--azul-2",darken(azul,.24));
+/* degrade dos botoes: azul -> violeta-azulado -> rosa (print 30/11) */
 root.setProperty("--text-light",pal.text);root.setProperty("--title",pal.title);
 root.setProperty("--text-main",pal.title);
 root.setProperty("--divider",pal.divider);root.setProperty("--divider-soft",alpha(pal.divider,.45));
