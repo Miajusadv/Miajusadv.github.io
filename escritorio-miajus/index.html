@@ -5031,7 +5031,7 @@ window.__contratoAbrir=open;window.__contratoStudio={open,close,mia,importFile};
 /* Aviso de versão: funciona mesmo com a página em cache (max-age=600 do GitHub Pages).
    Busca ver.txt com cache-buster e compara com a versão gravada neste arquivo. */
 (function(){
-  var VERSAO_LOCAL = "7079c70fc2";
+  var VERSAO_LOCAL = "ae0892f9ad";
   function depois(ms, fn){ setTimeout(fn, ms); }
   depois(1200, function(){
     fetch("ver.txt?t=" + Date.now(), {cache: "no-store"})
@@ -5348,6 +5348,335 @@ if(typeof window.go === 'function' && !window.__seloIaGo){
   const antigo = window.go;
   window.go = function(){ const r = antigo.apply(this, arguments); injeta(); return r; };
 }
+})();
+
+</script>
+<script id="monetiza">
+/* Monetização: planos, créditos e cobrança.
+   - 1 crédito = 1 documento montado na Pesquisa com IA (ou 1 peça exportada).
+   - A cobrança não passa pelo site: o botão "Assinar" abre o link do Asaas
+     (Pix/boleto/cartão) que a Marcela cadastra em Administração de Planos.
+   - O saldo fica no aparelho (localStorage). É o suficiente para validar o
+     produto antes de ter servidor com login. */
+(function(){
+'use strict';
+
+const q = id => document.getElementById(id);
+const E = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const BRL = n => { const v=Number(n)||0; const dec = Number.isInteger(v) ? 0 : 2;
+  return 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:dec, maximumFractionDigits:2}); };
+
+function aviso(m,t){ try{ if(typeof toast==='function') return toast(m,t); }catch(e){} }
+
+/* ---------------- configuração ---------------- */
+const CFG_KEY = 'miajus-monet';
+const CRED_KEY = 'miajus-creditos';
+
+const PADRAO = {
+  asaas: '',                                  /* link de pagamento do Asaas */
+  whats: '5511967495705',
+  extra: 1.5,                                 /* preço do crédito avulso */
+  planos: [
+    {id:'teste', nome:'Teste', preco:0, creditos:10, usuarios:1, destaque:false,
+     itens:['10 créditos para experimentar','33 peças processuais','Calculadoras e contratos','Papel rosa ou lilás']},
+    {id:'start', nome:'Start', preco:49, creditos:30, usuarios:1, destaque:false,
+     itens:['30 créditos por mês','1 advogada','33 peças e 12 contratos','Pesquisa com IA e jurisprudência']},
+    {id:'pro', nome:'Profissional', preco:99, creditos:65, usuarios:3, destaque:true,
+     itens:['65 créditos por mês','3 usuários','Tudo do Start','Suporte por WhatsApp']}
+  ]
+};
+
+function cfg(){
+  let c = null;
+  try{ c = JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); }catch(e){}
+  if(!c || !Array.isArray(c.planos) || !c.planos.length) c = JSON.parse(JSON.stringify(PADRAO));
+  if(c.asaas == null) c.asaas = '';
+  if(!c.extra) c.extra = PADRAO.extra;
+  return c;
+}
+function salvaCfg(c){ try{ localStorage.setItem(CFG_KEY, JSON.stringify(c)); }catch(e){} }
+
+function saldo(){
+  let s = null;
+  try{ s = JSON.parse(localStorage.getItem(CRED_KEY) || 'null'); }catch(e){}
+  if(!s || typeof s !== 'object'){
+    s = {plano:'pessoal', saldo:0, ilimitado:true, renovacao:''};
+    try{ localStorage.setItem(CRED_KEY, JSON.stringify(s)); }catch(e){}
+  }
+  return s;
+}
+function salvaSaldo(s){ try{ localStorage.setItem(CRED_KEY, JSON.stringify(s)); }catch(e){} }
+
+/* ---------------- chip de créditos no topo ---------------- */
+function chip(){
+  const s = saldo();
+  const bar = document.querySelector('.topbar .row') || document.querySelector('.topbar');
+  if(!bar || q('mk-creditos')) return;
+  const el = document.createElement('button');
+  el.id = 'mk-creditos';
+  el.type = 'button';
+  el.className = 'btn secondary sm';
+  el.title = 'Créditos disponíveis · clique para ver os planos';
+  el.style.cssText = 'white-space:nowrap;display:inline-flex;align-items:center;gap:6px';
+  el.innerHTML = '<b style="font-variant-numeric:tabular-nums">' +
+    (s.ilimitado ? '∞' : s.saldo) + '</b><span style="opacity:.75;font-size:11px">créditos</span>';
+  el.onclick = function(){ try{ go('planos'); }catch(e){} };
+  const notif = q('btnNotif');
+  if(notif && notif.parentElement === bar) bar.insertBefore(el, notif);
+  else bar.appendChild(el);
+}
+function atualizaChip(){
+  const el = q('mk-creditos'); const s = saldo();
+  if(!el) return chip();
+  el.querySelector('b').textContent = s.ilimitado ? '∞' : s.saldo;
+}
+
+/* ---------------- consumo ---------------- */
+function consumir(n, motivo){
+  const s = saldo();
+  if(s.ilimitado) return true;
+  if(s.saldo < n){
+    aviso('Seus créditos acabaram. Veja os planos para recarregar.', 'err');
+    try{ go('planos'); }catch(e){}
+    return false;
+  }
+  s.saldo -= n;
+  salvaSaldo(s);
+  atualizaChip();
+  return true;
+}
+
+/* ---------------- tela de planos ---------------- */
+function telaPlanos(){
+  const c = cfg(), s = saldo();
+  const anual = function(p){ return Math.round(p.preco * 10); };
+  const cartao = function(p){
+    return '<div class="card plan' + (p.destaque ? ' featured' : '') + '">' +
+      (p.destaque ? '<span class="badge solid flag">Mais escolhido</span>' : '') +
+      '<div class="card-title">' + E(p.nome) + '</div>' +
+      '<div class="price"><span>' + (p.preco ? BRL(p.preco) : 'Grátis') + '</span>' +
+        (p.preco ? '<small>/mês</small>' : '') + '</div>' +
+      '<div class="helper" style="margin:-4px 0 10px">' + p.creditos + ' créditos/mês</div>' +
+      '<ul>' + p.itens.map(i => '<li>' + E(i) + '</li>').join('') + '</ul>' +
+      (p.preco
+        ? '<div class="helper" style="margin-bottom:8px">Anual ' + BRL(anual(p)) + ' (2 meses grátis)</div>' +
+          '<button class="btn ' + (p.destaque ? '' : 'secondary') + '" style="margin-top:auto" ' +
+          'data-mk-assinar="' + p.id + '">Assinar</button>'
+        : '<button class="btn secondary" style="margin-top:auto" data-mk-teste="1">Começar agora</button>') +
+    '</div>';
+  };
+
+  return '<div class="view-head"><div><span class="eyebrow">' +
+      (s.ilimitado ? 'Acesso pessoal · sem cobrança' : 'Créditos: ' + s.saldo + ' disponíveis') +
+      '</span><h1 style="margin-top:8px">Planos</h1>' +
+      '<p>1 crédito = 1 documento montado. Recarregue quando quiser; nada de fidelidade.</p></div>' +
+      '<div class="row">' +
+        (s.ilimitado
+          ? '<button class="btn secondary" data-mk-ilimitado="0">Voltar ao plano pago</button>'
+          : '<button class="btn secondary" data-mk-ilimitado="1">Marcar como uso pessoal</button>') +
+        '<button class="btn" data-mk-assinar="extra">Comprar créditos</button>' +
+      '</div></div>' +
+
+      '<div class="card" style="margin-bottom:16px"><div class="row between" style="align-items:flex-start;gap:14px">' +
+        '<div><strong>Seu saldo</strong><p class="small" style="margin-top:4px">' +
+        (s.ilimitado ? 'Acesso pessoal liberado: os documentos não descontam créditos.'
+                     : 'Plano ' + E((c.planos.find(p => p.id === s.plano) || {}).nome || 'Teste') +
+                       ' · ' + s.saldo + ' créditos restantes.') + '</p></div>' +
+        '<div class="price" style="margin:0"><span>' + (s.ilimitado ? '∞' : s.saldo) + '</span><small>créditos</small></div>' +
+      '</div></div>' +
+
+      '<div class="grid g3">' + c.planos.map(cartao).join('') + '</div>' +
+
+      '<div class="grid g2" style="margin-top:18px">' +
+        '<div class="card"><div class="card-title">Créditos avulsos</div>' +
+          '<div class="card-sub">Quando o mês aperta e você não quer mudar de plano.</div>' +
+          '<p class="small" style="margin:10px 0">Cada crédito ' + BRL(c.extra) + ' · sem validade.' +
+          ' O crédito só é descontado quando o documento é montado.</p>' +
+          '<button class="btn secondary" data-mk-assinar="extra">Comprar créditos</button></div>' +
+        '<div class="card"><div class="card-title">Como o pagamento chega</div>' +
+          '<div class="card-sub">Pix, boleto ou cartão pelo link do Asaas.</div>' +
+          '<p class="small" style="margin:10px 0">O site não guarda dado de cartão. ' +
+          'A nota fiscal e o comprovante saem no nome do titular da conta.</p>' +
+          (c.asaas ? '<span class="badge ok">Link de pagamento configurado</span>'
+                   : '<span class="badge warn">Falta colar o link do Asaas</span>') +
+        '</div>' +
+      '</div>' +
+
+      '<p class="helper" style="margin-top:16px">O consumo é registrado neste navegador. ' +
+      'Para cobrar de terceiros com controle por login, o próximo passo é ligar a conta do Asaas ' +
+      'a um servidor de assinaturas.</p>';
+}
+
+function abrirPagamento(planoId){
+  const c = cfg();
+  const p = planoId === 'extra' ? null : c.planos.find(x => x.id === planoId);
+  const valor = p ? p.preco : 0;
+  const desc = p ? ('Plano ' + p.nome + ' — ' + p.creditos + ' créditos') : 'Créditos avulsos';
+
+  if(c.asaas){
+    const url = c.asaas + (c.asaas.indexOf('?') >= 0 ? '&' : '?') +
+      'valor=' + encodeURIComponent(valor) + '&descricao=' + encodeURIComponent(desc);
+    window.open(url, '_blank', 'noopener');
+    return;
+  }
+  const m = q('modal');
+  const html = '<h2 style="margin:0 0 6px;font-size:19px">' + E(desc) + '</h2>' +
+    '<p class="small" style="margin:0 0 14px">Falta informar o seu link de pagamento.</p>' +
+    '<div class="card" style="padding:12px 14px;font-size:12.5px;line-height:1.6">' +
+      '<b>1.</b> Crie a conta no Asaas (gratuita, sem mensalidade).<br>' +
+      '<b>2.</b> Em <b>Cobranças → Link de pagamento</b>, crie um link e copie o endereço.<br>' +
+      '<b>3.</b> Abra <b>Administração de Planos</b> e cole o link no campo indicado.<br>' +
+      '<b>4.</b> A partir daí, este botão abre a cobrança pronta.' +
+    '</div>' +
+    '<div class="actions" style="margin-top:16px">' +
+      '<button class="btn secondary" data-close>Agora não</button>' +
+      '<button class="btn" data-close data-action="configPlanos">Configurar link</button>' +
+    '</div>';
+  if(m){ m.innerHTML = '<div style="padding:22px 24px 18px">' + html + '</div>'; m.classList.add('open');
+    const ov = q('overlay'); if(ov) ov.classList.add('open'); }
+  else openDrawer('<div class="drawer-head"><h2>Pagamento</h2></div>' + html);
+}
+
+/* ---------------- administração ---------------- */
+function telaAdmin(){
+  const c = cfg();
+  const linhas = c.planos.map((p, i) =>
+    '<tr><td>' + E(p.nome) + '</td><td class="num">' +
+      '<input class="input" style="max-width:92px" type="number" value="' + p.preco + '" data-mk-preco="' + i + '">' +
+      '</td><td class="num">' +
+      '<input class="input" style="max-width:92px" type="number" value="' + p.creditos + '" data-mk-cred="' + i + '">' +
+      '</td><td class="num">' +
+      '<input class="input" style="max-width:92px" type="number" value="' + p.usuarios + '" data-mk-user="' + i + '">' +
+      '</td></tr>').join('');
+
+  return '<div class="view-head"><div><span class="eyebrow">' + c.planos.length + ' planos</span>' +
+      '<h1 style="margin-top:8px">Administração de Planos</h1>' +
+      '<p>Preços, créditos e o link de cobrança. O que você mudar aqui vale na tela de Planos.</p></div>' +
+      '<button class="btn" data-mk-salvar="1">Salvar alterações</button></div>' +
+
+    '<div class="grid g2">' +
+      '<div class="card stack"><div class="card-title">Cobrança</div>' +
+        '<div class="card-sub">O site não recebe cartão: ele abre o link do Asaas.</div>' +
+        '<div class="field"><label for="mkAsaas">Link de pagamento (Asaas)</label>' +
+          '<input class="input" id="mkAsaas" value="' + E(c.asaas) + '" placeholder="https://asaas.com/c/...">' +
+          '<span class="helper">No Asaas: Cobranças → Link de pagamento → copiar.</span></div>' +
+        '<div class="field"><label for="mkExtra">Crédito avulso (R$)</label>' +
+          '<input class="input" id="mkExtra" type="number" step="0.1" value="' + c.extra + '">' +
+          '<span class="helper">Sem validade; descontado só quando o documento é montado.</span></div>' +
+        '<div class="field"><label for="mkWhats">WhatsApp de cobrança</label>' +
+          '<input class="input" id="mkWhats" value="' + E(c.whats) + '"></div>' +
+        '<div class="card" style="padding:11px 13px;font-size:12px;line-height:1.6">' +
+          'Taxas do Asaas: Pix <b>R$ 1,99</b> por recebimento · cartão à vista <b>R$ 0,49 + 2,99%</b> · ' +
+          'nota fiscal <b>R$ 0,49</b>. Sem mensalidade.</div>' +
+      '</div>' +
+      '<div class="card"><div class="card-title">Planos</div>' +
+        '<div class="card-sub">Preço mensal, créditos por mês e quantos usuários.</div>' +
+        '<table style="width:100%;margin-top:12px"><thead><tr><th>Plano</th><th>R$/mês</th><th>Créditos</th><th>Usuários</th></tr></thead>' +
+        '<tbody>' + linhas + '</tbody></table>' +
+        '<p class="helper" style="margin-top:12px">O plano Teste é o que um cliente novo recebe uma vez.</p>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="card" style="margin-top:16px"><div class="card-title">Seu acesso</div>' +
+      '<div class="card-sub">Enquanto você usa para o seu escritório, marque como uso pessoal.</div>' +
+      '<div class="row" style="margin-top:12px">' +
+        '<button class="btn secondary" data-mk-ilimitado="' + (saldo().ilimitado ? '0' : '1') + '">' +
+        (saldo().ilimitado ? 'Desligar uso ilimitado' : 'Marcar como uso pessoal (ilimitado)') + '</button>' +
+        '<button class="btn ghost" data-mk-simular="1">Simular cliente novo (10 créditos)</button>' +
+      '</div></div>';
+}
+
+/* ---------------- instalação ---------------- */
+function instalar(){
+  if(typeof V === 'undefined') return false;
+  V.planos = telaPlanos;
+  V.admin = telaAdmin;
+  window.initPlanos = function(){ chip(); };
+  setTimeout(chip, 60);
+  return true;
+}
+
+if(!instalar()){
+  document.addEventListener('DOMContentLoaded', instalar);
+  let n = 0; const t = setInterval(() => { if(instalar() || ++n > 40) clearInterval(t); }, 150);
+}
+
+/* ações */
+document.addEventListener('click', function(e){
+  const b = e.target.closest('[data-mk-assinar],[data-mk-teste],[data-mk-ilimitado],[data-mk-simular],[data-mk-salvar]');
+  if(!b) return;
+  if(b.hasAttribute('data-mk-assinar')){ abrirPagamento(b.dataset.mkAssinar); return; }
+  if(b.hasAttribute('data-mk-teste')){
+    const s = saldo(); s.plano = 'teste'; s.ilimitado = false; s.saldo = 10;
+    salvaSaldo(s); atualizaChip(); aviso('10 créditos liberados para testar', 'ok');
+    try{ go('planos'); }catch(err){}
+    return;
+  }
+  if(b.hasAttribute('data-mk-ilimitado')){
+    const s = saldo(); s.ilimitado = b.dataset.mkIlimitado === '1';
+    salvaSaldo(s); atualizaChip(); aviso(s.ilimitado ? 'Uso pessoal: sem desconto de créditos' : 'Cobrança por crédito ativada', 'ok');
+    try{ go(currentView === 'admin' ? 'admin' : 'planos'); }catch(err){}
+    return;
+  }
+  if(b.hasAttribute('data-mk-simular')){
+    const s = saldo(); s.saldo = 10; s.plano = 'teste'; s.ilimitado = false; salvaSaldo(s); atualizaChip();
+    aviso('Agora você vê o app como um cliente novo: 10 créditos', 'ok'); try{ go('admin'); }catch(err){}
+    return;
+  }
+  if(b.hasAttribute('data-mk-salvar')){
+    const c = cfg();
+    document.querySelectorAll('[data-mk-preco]').forEach(el => {
+      const i = Number(el.dataset.mkPreco); if(c.planos[i]) c.planos[i].preco = Number(el.value) || 0;
+    });
+    document.querySelectorAll('[data-mk-cred]').forEach(el => {
+      const i = Number(el.dataset.mkCred); if(c.planos[i]) c.planos[i].creditos = Number(el.value) || 0;
+    });
+    document.querySelectorAll('[data-mk-user]').forEach(el => {
+      const i = Number(el.dataset.mkUser); if(c.planos[i]) c.planos[i].usuarios = Number(el.value) || 1;
+    });
+    if(q('mkAsaas')) c.asaas = q('mkAsaas').value.trim();
+    if(q('mkExtra')) c.extra = Number(q('mkExtra').value) || PADRAO.extra;
+    if(q('mkWhats')) c.whats = q('mkWhats').value.trim();
+    salvaCfg(c);
+    aviso('Planos e cobrança salvos', 'ok');
+    return;
+  }
+}, true);
+
+/* cada documento montado na Pesquisa com IA custa 1 crédito */
+(function(){
+  let tentativas = 0;
+  const hook = setInterval(function(){
+    if(typeof window.__iaConstruir === 'function' && !window.__iaConstruirCobrado){
+      window.__iaConstruirCobrado = true;
+      const antigo = window.__iaConstruir;
+      window.__iaConstruir = function(){
+        const s = saldo();
+        if(!s.ilimitado && s.saldo < 1){
+          aviso('Sem créditos. Escolha um plano para continuar.', 'err');
+          try{ go('planos'); }catch(e){}
+          return;
+        }
+        const antes = s.saldo;
+        antigo.apply(this, arguments);
+        const depois = saldo();
+        /* só desconta se o documento realmente foi montado */
+        if(!depois.ilimitado && depois.saldo === antes){
+          depois.saldo = Math.max(0, antes - 1);
+          salvaSaldo(depois); atualizaChip();
+        }
+      };
+      clearInterval(hook);
+    }
+    if(++tentativas > 60) clearInterval(hook);
+  }, 200);
+})();
+
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(chip, 200); });
+setTimeout(chip, 900);
+setTimeout(chip, 2500);
+window.__MK = {cfg, saldo, consumir, abrirPagamento};
 })();
 
 </script>
