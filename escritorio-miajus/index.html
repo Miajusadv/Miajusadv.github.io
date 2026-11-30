@@ -1358,7 +1358,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .dcard .icon-tile{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--primary) 25%,transparent);display:flex;align-items:center;justify-content:center;color:var(--accent)}
 .dcard .icon-tile svg{width:22px;height:22px}
 
-/* Visual law locked */
+/* Editor bloqueado */
 .locked-wrap{position:relative;min-height:540px;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(125,35,92,.45)}
 .locked-bg{filter:blur(5px);opacity:.55;padding:24px;pointer-events:none}
 .locked-overlay{position:absolute;inset:0;background:rgba(26,19,37,.72);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
@@ -2221,10 +2221,10 @@ const DEMO_TAG = '<span class="demo-tag" title="Função simulada para fins de d
 /* ============ DATA ============ */
 const NAV = [
 {g:"Operação",items:[["painel","Painel","M3 12l9-8 9 8v9h-6v-6H9v6H3z"],["processos","Processos","M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"],["publicacoes","Publicações e Prazos","M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7"],["pecas","Peças Processuais","M6 3h9l4 4v14H6zM14 3v5h5"],["contratos","Contratos e Procurações","M5 4h14v16H5zM9 9h6M9 13h6M9 17h4"]]},
-{g:"Inteligência",items:[["pesquisa","Pesquisa com IA","M4 6h16M4 12h10M4 18h7"],["calculadoras","Calculadoras","M5 3h14v18H5zM9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"]]},
+{g:"Inteligência",items:[["pesquisa","Jurisprudência","M4 6h16M4 12h10M4 18h7"],["calculadoras","Calculadoras","M5 3h14v18H5zM9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"]]},
 {g:"Gestão e conta",items:[["financeiro","Financeiro","M3 17l6-6 4 4 8-8M14 7h7v7"],["crm","Gestão e CRM","M4 5h5v14H4zM10 5h5v9h-5zM16 5h4v14h-4z"],["clientes","Clientes","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"],["documentos","Documentos","M4 6h6l2 2h8v10H4z"],["planos","Planos","M3 7h18v12H3zM3 11h18"],["config","Configurações","M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2M18 12h2M12 4v2M12 18v2"],["admin","Administração de Planos","M4 4h16v4H4zM4 12h16v8H4z"],["ajuda","Ajuda e Suporte","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9a3 3 0 1 1 3 3v2"]]}
 ];
-const VIEW_TITLES={painel:"Painel",processos:"Processos",publicacoes:"Publicações e Prazos",pecas:"Peças Processuais",contratos:"Contratos e Procurações",pesquisa:"Pesquisa com IA",calculadoras:"Calculadoras",financeiro:"Financeiro",crm:"Gestão e CRM",clientes:"Clientes",documentos:"Documentos",planos:"Planos",config:"Configurações",admin:"Administração de Planos",ajuda:"Ajuda e Suporte",editor:"Editor de peça"};
+const VIEW_TITLES={painel:"Painel",processos:"Processos",publicacoes:"Publicações e Prazos",pecas:"Peças Processuais",contratos:"Contratos e Procurações",pesquisa:"Jurisprudência",calculadoras:"Calculadoras",financeiro:"Financeiro",crm:"Gestão e CRM",clientes:"Clientes",documentos:"Documentos",planos:"Planos",config:"Configurações",admin:"Administração de Planos",ajuda:"Ajuda e Suporte",editor:"Editor de peça"};
 const ICON_SPARK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/><path d="M19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8z"/><path d="M5 16l.6 1.6L7 18l-1.4.4L5 20l-.6-1.6L3 18l1.4-.4z"/></svg>';
 const AI = (tip,lg,hl)=>`<span class="ai-badge ${lg?'ai-badge--lg':''} ${hl?'ai-badge--highlight':''}" role="img" aria-label="Usa Inteligência Artificial" data-tip="Usa Inteligência Artificial">${ICON_SPARK}</span>`;
 const aiWrap = (inner,ai=true,lg=false)=>`<span class="has-ai" style="display:inline-block">${inner}${ai?AI('',lg):''}</span>`;
@@ -2330,17 +2330,6 @@ const PLANS = [
 {nome:"Premium",preco:449,users:6,proc:150,cred:"15.000",gb:25,feat:true,highlight:true},
 {nome:"Corporativo ERP",preco:749,users:15,proc:300,cred:"30.000",gb:50,feat:false}
 ];
-const JURIS = {
-prescricao:[
-{tipo:"STJ",t:"REsp 1.762.408/RS – Prescrição de honorários advocatícios",e:"Os honorários advocatícios contratuais prescrevem em cinco anos, contados do vencimento da última parcela pactuada, nos termos do art. 206, § 5º, II, do Código Civil."},
-{tipo:"TJSP",t:"Apelação Cível 1009872-14.2024.8.26.0100",e:"Cobrança de honorários. Termo inicial da prescrição coincide com a data do inadimplemento; afastada a alegação de prescrição trienal por se tratar de contrato de prestação de serviços."}
-],
-dano:[
-{tipo:"STJ",t:"AgInt no AREsp 2.105.331/SP – Dano moral por negativação indevida",e:"A inscrição indevida em cadastro de inadimplentes gera dano moral presumido (in re ipsa), independentemente da comprovação de prejuízo concreto."},
-{tipo:"TJSP",t:"Apelação Cível 1002291-38.2025.8.26.0053",e:"Negativação indevida de consumidor já com registro anterior legítimo. Quantum fixado em R$ 8.000,00, observados os critérios de razoabilidade e proporcionalidade."}
-]
-};
-
 /* ============ PALETTES & THEME ============ */
 const PALETTES = {
 "Rosa, Azul":{bg:"#0B0B0D",surface:"#1C1C1F",primary:"#B886DB",accent:"#D62A96",text:"#A9A9B2",title:"#F4F4F7",divider:"#7D235C",azul:"#4FB3BA"},
@@ -2574,39 +2563,6 @@ V.contratos=()=>`
 ${CONTRATOS.map((c,i)=>`<div class="card dcard"><div class="icon-tile">${ICON_FILE}</div><div class="title">${c}</div><div class="meta">${i<4?'Honorários e mandato':'Modelo contratual'} · ${4+i%4} cláusulas condicionais</div><div class="foot"><button class="btn sm" data-action="abrirContrato" data-idx="${i}">Abrir modelo</button></div></div>`).join("")}
 </div>`;
 
-V.pesquisa=()=>`
-<div class="view-head"><div><span class="eyebrow">Pesquisa jurídica com IA</span><h1 style="margin-top:8px">Pesquisa com IA</h1><p>Converse com a Mia e encontre jurisprudência com ementa e fonte.</p></div>
-<div class="row"><label class="toggle-inline"><button class="switch" role="switch" aria-checked="${webOn}" data-web></button><span>Busca na internet ${DEMO_TAG}</span></label><span class="badge ${webOn?'ok':''}" id="webBadge">${webOn?'Web ativa':'Base interna'}</span></div></div>
-<div class="grid" style="grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start">
-<div class="card stack" style="gap:10px">
-<div class="card-title">Conversas</div>
-<div class="conv active" data-conv="prescricao"><strong style="color:var(--title)">Prescrição em cobrança de honorários</strong><div class="helper">Hoje, 09h12</div></div>
-<div class="conv" data-conv="dano"><strong style="color:var(--title)">Dano moral por negativação indevida</strong><div class="helper">Ontem, 16h40</div></div>
-<div class="card-title" style="margin-top:8px">Filtros</div>
-<div class="field"><label>Tribunal</label><select class="select"><option>Todos</option><option>STJ</option><option>TJSP</option><option>TJMG</option><option>TRF-3</option></select></div>
-<div class="field"><label>Órgão</label><select class="select"><option>Todos os órgãos</option><option>Turma</option><option>Câmara Cível</option></select></div>
-<div class="field"><label>Período</label><select class="select"><option>Últimos 5 anos</option><option>Último ano</option><option>Todo o acervo</option></select></div>
-<div class="field"><label>Tema</label><select class="select"><option>Todos os temas</option><option>Prescrição</option><option>Dano moral</option></select></div>
-</div>
-<div class="card" style="min-height:520px">
-<div class="chat" id="chatBox">${chatHtml("prescricao")}</div>
-<div class="chat-input">
-<input class="input grow" id="chatIn" placeholder="Ex.: prazo prescricional para cobrança de honorários contratuais">
-<button class="btn" data-action="chatSend">Enviar</button>
-<button class="btn secondary btn-icon" data-dictate="chat" aria-label="Ditar">${ICO.mic}</button>
-</div>
-<div class="helper" style="margin-top:8px">A Mia pode errar. Revise as ementas antes de usar na peça.</div>
-</div>
-</div>`;
-function chatHtml(k){
-const j=JURIS[k];
-const intro=k==="prescricao"?"Qual o prazo prescricional para cobrar honorários advocatícios contratuais?":"Quando a negativação indevida gera dano moral presumido?";
-const ans=k==="prescricao"?"Encontrei dois precedentes recentes. Em regra, a prescrição é quinquenal, contada do vencimento da última parcela pactuada.":"Segundo a jurisprudência do STJ, o dano é presumido. Os precedentes abaixo mostram os parâmetros de valor.";
-return`<div class="msg user"><div class="bubble">${intro}</div></div>
-<div class="msg">${miaImg("md")}<div class="bubble">${ans}<div style="margin-top:12px">${j.map(x=>`<div class="jur"><span class="badge solid">${x.tipo}</span><h5 style="margin-top:8px">${x.t}</h5><p>${x.e}</p><div class="row" style="margin-top:8px"><button class="btn secondary sm" data-toast="Ementa copiada">${ICO.copy} Copiar</button><button class="btn sm" data-toast="Jurisprudência inserida na peça">Inserir na peça</button></div></div>`).join("")}</div>
-<div class="helper" style="margin-top:6px">⚠ Aviso: esta resposta deve ser revisada pelo advogado responsável antes do uso.</div></div></div>`;
-}
-
 V.calculadoras=()=>`
 <div class="view-head"><div><span class="eyebrow">12 cálculos</span><h1 style="margin-top:8px">Calculadoras</h1><p>Cálculos jurídicos e tributários com memória detalhada, pronta para anexar aos autos.</p></div></div>
 <div class="calc-grid" style="margin-bottom:18px">
@@ -2726,10 +2682,6 @@ ${[["Contestação – 1002345-67.2026.pdf","PDF","1,4 MB","v2","08/11/2026"],["
 <td><div class="row" style="gap:6px"><button class="btn secondary sm" data-toast="Arquivo baixado">Baixar</button><button class="btn ghost sm" data-toast="Link copiado">Compartilhar</button></div></td></tr>`).join("")}
 </tbody></table></div>`;
 
-
-
-
-
 V.planos=()=>`
 <div class="view-head"><div><span class="eyebrow">Economize 2 meses no plano anual</span><h1 style="margin-top:8px">Planos</h1><p>Escolha o plano do seu escritório. Você pode trocar de plano quando quiser.</p></div>
 <div class="row"><div class="tabs" style="border:none;margin:0"><button class="chip active" data-period="mensal">Mensal</button><button class="chip" data-period="anual">Anual (dois meses grátis)</button></div></div></div>
@@ -2767,10 +2719,11 @@ V.config=()=>`
 <div class="list-item"><div class="grow"><strong>Google Calendar</strong><span>Prazos sincronizados automaticamente</span></div><button class="switch" role="switch" aria-checked="true" aria-label="Google Calendar"></button></div>
 <div class="list-item"><div class="grow"><strong>Google Drive</strong><span>Backup diário dos documentos</span></div><button class="switch" role="switch" aria-checked="false" aria-label="Google Drive"></button></div></div>
 </div>
-<div class="card" id="aparencia"><div class="card-title">Aparência dos documentos</div><div class="card-sub">Peças e contratos seguem o padrão forense, sem cores.</div>
+<div class="card" id="aparencia"><div class="card-title">Aparência dos documentos</div><div class="card-sub">Peças e contratos seguem o padrão forense do escritório.</div>
 <div class="grid g2" style="margin-top:14px">
 <div class="preview-mini"><strong style="color:var(--title)">Peças e contratos</strong><p class="small" style="margin-top:6px">Fonte serifada, texto preto sobre papel branco, sem cores. Padrão exigido nos tribunais.</p></div>
-</div>`;
+<div class="preview-mini"><strong style="color:var(--title)">Documentos</strong><p class="small" style="margin-top:6px">Peças, contratos e procurações no padrão do escritório.</p></div>
+</div></div>`;
 
 V.admin=()=>`
 <div class="view-head"><div><span class="eyebrow">3 planos ativos</span><h1 style="margin-top:8px">Administração de Planos</h1><p>Crie e edite os planos oferecidos aos escritórios e defina os limites de cada um.</p></div></div>
@@ -2825,7 +2778,7 @@ V.ajuda=()=>`
 let editorTitle="Petição inicial";
 let docDirty=false, lastSaved=Date.now();
 V.editor=()=>`
-<div class="view-head"><div><span class="eyebrow">Peça em edição · salvo automaticamente</span><h1 style="margin-top:8px" id="docTitle">${editorTitle}</h1><p>Editor com padrão forense.</p></div>
+<div class="view-head"><div><span class="eyebrow">Peça em edição · salvo automaticamente</span><h1 style="margin-top:8px" id="docTitle">${editorTitle}</h1><p>Editor de peças do escritório.</p></div>
 <div class="row"><button class="btn ghost" data-action="voltarPecas">← Voltar às peças</button><button class="btn secondary" data-action="iaEditor">${aiWrap('Gerar com IA',false)}</button></div></div>
 <div class="editor-bar" id="ebar">
 <span class="helper" style="padding:0 6px">Arquivo</span>
@@ -2843,18 +2796,18 @@ V.editor=()=>`
 <select class="tsel" data-size aria-label="Tamanho"><option>12</option><option selected>14</option><option>16</option><option>18</option><option>24</option><option>32</option><option>48</option><option>72</option></select>
 <button class="tbtn" data-size-step="-2">A−</button><button class="tbtn" data-size-step="2">A+</button>
 <span class="sep"></span>
-<button class="tbtn" data-ins="link" data-tip="Link">🔗</button><button class="tbtn" data-ins="table" data-tip="Tabela">▦</button><button class="tbtn" data-ins="hr" data-tip="Linha horizontal">—</button><button class="tbtn" data-ins="jur" data-tip="Citação de jurisprudência">§J</button><button class="tbtn" data-ins="foot" data-tip="Nota de rodapé">¹</button><button class="tbtn" data-ins="proc" data-tip="Número do processo">CNJ</button><button class="tbtn" data-ins="img" data-tip="Imagem">🖼</button>
+<button class="tbtn" data-ins="link" data-tip="Link">🔗</button><button class="tbtn" data-ins="table" data-tip="Tabela">▦</button><button class="tbtn" data-ins="hr" data-tip="Linha horizontal">—</button><button class="tbtn" data-action="abrirJuris" data-tip="Buscar jurisprudência">§J</button><button class="tbtn" data-ins="foot" data-tip="Nota de rodapé">¹</button><button class="tbtn" data-ins="proc" data-tip="Número do processo">CNJ</button><button class="tbtn" data-ins="img" data-tip="Imagem">🖼</button>
 <button class="tbtn" data-sym="§">§</button><button class="tbtn" data-sym="°">°</button><button class="tbtn" data-sym="ª">ª</button><button class="tbtn" data-sym="º">º</button><button class="tbtn" data-sym="art. ">art.</button>
 <span class="sep"></span>
 <button class="tbtn" data-cmd="copy" data-tip="Copiar">Copiar</button><button class="tbtn" data-cmd="cut" data-tip="Recortar">Recortar</button><button class="tbtn" data-cmd="paste" data-tip="Colar">Colar</button><button class="tbtn" data-cmd="dup" data-tip="Duplicar">Duplicar</button><button class="tbtn" data-cmd="plain" data-tip="Exportar texto puro">Texto puro</button>
 <span class="sep"></span>
 <button class="tbtn" data-dl="docx" data-tip="Baixar DOCX">DOCX</button><button class="tbtn" data-dl="pdf" data-tip="Baixar PDF">PDF</button><button class="tbtn" data-dl="txt" data-tip="Baixar TXT">TXT</button><button class="tbtn" data-dl="html" data-tip="Baixar HTML">HTML</button><button class="tbtn" data-dl="md" data-tip="Baixar Markdown">MD</button><button class="tbtn" data-cmd="print" data-tip="Imprimir">Imprimir</button>
 <span class="sep"></span>
-<button class="tbtn has-ai" data-iaaction="Gerar" style="position:relative">Gerar${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></button><button class="tbtn has-ai" data-iaaction="Revisar" style="position:relative">Revisar${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></button><button class="tbtn has-ai" data-iaaction="Resumir" style="position:relative">Resumir${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></button><button class="tbtn has-ai" data-iaaction="Melhorar" style="position:relative">Melhorar${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></button><button class="tbtn has-ai" data-iaaction="Jurisprudência" style="position:relative">Sugerir jurisprudência${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></button>
+<button class="tbtn has-ai" data-iaaction="Gerar" style="position:relative">Gerar${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></button><button class="tbtn has-ai" data-iaaction="Revisar" style="position:relative">Revisar${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></button><button class="tbtn has-ai" data-iaaction="Resumir" style="position:relative">Resumir${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></button><button class="tbtn has-ai" data-iaaction="Melhorar" style="position:relative">Melhorar${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></button><button class="tbtn" data-action="abrirJuris" style="position:relative">Buscar jurisprudência</button>
 <button class="tbtn has-ai" data-dictate="doc" style="position:relative" title="Ditado por voz funciona no Google Chrome e navegadores compatíveis">${ICO.mic} Ditado${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px" title="Funciona nativamente no Chrome">DEMO*</span></button>
 <label class="toggle-inline" style="margin-left:6px"><button class="switch" role="switch" aria-checked="${webOn}" data-web></button><span>Busca na internet <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></span></label>
 </div>
-<div class="card" style="margin-top:12px;padding:10px 14px;border-color:rgba(248,187,208,.35);font-size:12px">${ICO.palette.replace('<svg','<svg style="width:16px;height:16px;vertical-align:middle;color:var(--accent)"')} Peças e contratos seguem o padrão forense, sem cores.</div>
+<div class="card" style="margin-top:12px;padding:10px 14px;border-color:rgba(248,187,208,.35);font-size:12px">${ICO.palette.replace('<svg','<svg style="width:16px;height:16px;vertical-align:middle;color:var(--accent)"')} Peças e contratos seguem o padrão forense do escritório.</div>
 <div class="grid" style="grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start">
 <div><div class="doc" id="docArea" contenteditable="true" spellcheck="true">
 <h1 style="text-align:center;font-size:20px">EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA 2ª VARA CÍVEL DO FORO CENTRAL DE SÃO PAULO/SP</h1>
@@ -2958,7 +2911,6 @@ Gerar:"<p><strong>Proposta de texto gerado:</strong> Requer a procedência do pe
 Revisar:"<p>Revisão: o item III pede juros sem indicar o índice. Sugiro acrescentar “IPCA-E a partir do vencimento de cada parcela”.</p>",
 Resumir:"<p><strong>Resumo:</strong> Ação de cobrança de R$ 18.600 em honorários. Prescrição quinquenal afastada. Pedido de R$ 9.200 mais juros e 20% de sucumbência.</p>",
 Melhorar:"<p>Versão mais objetiva: “Em 12/03/2024, as partes firmaram contrato de honorários, pagos em quatro parcelas mensais, conforme cláusula terceira.”</p>",
-"Jurisprudência":"<p><strong>STJ, REsp 1.762.408/RS</strong> — honorários contratuais prescrevem em cinco anos (art. 206, § 5º, II, CC).</p>"
 };
 function runIA(a,doc){
 const out=document.getElementById("iaOut");if(!out)return;
@@ -3189,7 +3141,6 @@ if(sw){webOn=!webOn;document.querySelectorAll("[data-web],#webToggleTop").forEac
 if(e.target.closest("#webToggleTop")){webOn=!webOn;document.querySelectorAll("[data-web],#webToggleTop").forEach(s=>s.setAttribute("aria-checked",webOn));toast(webOn?"Busca na internet ativada":"Busca na internet desativada",webOn?"ok":"")}
 const ai=e.target.closest("[data-action]");
 if(ai){handleAction(ai.dataset.action,ai);return}
-const cv=e.target.closest("[data-conv]");if(cv){document.querySelectorAll(".conv").forEach(x=>x.classList.remove("active"));cv.classList.add("active");document.getElementById("chatBox").innerHTML=chatHtml(cv.dataset.conv);return}
 const cl=e.target.closest("[data-calc]");if(cl){go("calculadoras");toast("Calculadora aberta: "+CALC[cl.dataset.calc][0]);return}
 const pl=e.target.closest("[data-period]");if(pl){document.querySelectorAll("[data-period]").forEach(x=>x.classList.toggle("active",x===pl));const mult=pl.dataset.period==="anual"?10/12:1;document.querySelectorAll("[data-price]").forEach(p=>{const base=+p.dataset.price;p.textContent="R$ "+Math.round(base*mult)});toast(pl.dataset.period==="anual"?"Plano anual: dois meses grátis":"Plano mensal selecionado");return}
 const fin=e.target.closest("[data-fin]");if(fin){document.querySelectorAll("[data-fin]").forEach(x=>x.classList.toggle("active",x===fin));toast("Aba: "+fin.dataset.fin);return}
@@ -3220,7 +3171,7 @@ document.addEventListener("keydown",e=>{
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();document.getElementById("globalSearch").focus();openSearch()}
 if(e.key==="Escape")closeAll();
 if(e.key==="Enter"&&e.target.id==="globalSearch"){openSearch(e.target.value)}
-if(e.key==="Enter"&&e.target.id==="chatIn"){chatSend()}
+
 });
 
 function openSearch(q){openModal(`<h3>Busca global</h3><p class="small muted" style="margin-bottom:12px">Procure processos, clientes e peças do escritório</p><input class="input" id="gsIn" value="${q||""}" placeholder="Ex.: 1023744 ou Marcelo"><div class="stack" style="margin-top:12px">${PROC.filter(p=>!q||(p.cnj+p.cliente+p.parte).toLowerCase().includes(q.toLowerCase())).slice(0,4).map(p=>`<div class="list-item"><div class="grow"><strong>${p.cliente}</strong><span class="cnj">${p.cnj}</span></div><button class="btn sm" data-close data-toast="Processo aberto">Abrir</button></div>`).join("")||'<p class="small muted">Nenhum resultado para esta busca.</p>'}</div><div class="actions"><button class="btn secondary" data-close>Fechar</button></div>`)}
@@ -3258,6 +3209,7 @@ novaPecaIA:()=>{go("editor");toast("Peça gerada com IA a partir de modelo de ex
 editarPeca:()=>{editorTitle=el.dataset.title;go("editor")},
 abrirContrato:()=>{openDrawer(`<div class="drawer-head"><div><span class="eyebrow">Modelo</span><h2 style="font-size:18px;margin-top:8px">${CONTRATOS[+el.dataset.idx]}</h2></div><button class="btn ghost btn-icon" data-close>${ICO.x}</button></div><div class="drawer-body stack"><div class="field"><label for="cOutorg">Outorgante</label><input class="input" id="cOutorg" value="Maria Aparecida Souza Lima"></div><div class="field"><label for="cOutorgado">Outorgado</label><input class="input" id="cOutorgado" value="Dra. Marcela Melo Rodrigues — OAB/SP 455.495"></div><div class="field"><label for="cPode">Poderes</label><textarea class="textarea" id="cPode">Foro em geral, com cláusula ad judicia et extra para propor e acompanhar ações no TJSP.</textarea></div><label class="row small"><input type="checkbox" checked> Incluir cláusula de honorários contratuais</label><label class="row small"><input type="checkbox"> Incluir cláusula de confidencialidade</label><div class="card" style="background:var(--bg)"><div class="helper">Prévia do instrumento</div><p class="small" style="margin-top:6px">Pelo presente instrumento, <mark class="km-hl">Maria Aparecida Souza Lima</mark>, CPF 412.876.930-15, nomeia e constitui <mark class="km-hl">Dra. Marcela Melo Rodrigues</mark>, OAB/SP 455.495, para representá-la com poderes de foro em geral.</p><div class="row" style="margin-top:8px">${aiWrap('<span class="badge">Análise de cláusulas de risco</span>',false)} ${aiWrap('<span class="badge">Extração de dados</span>',false)}</div></div></div><div class="drawer-foot"><button class="btn secondary" data-toast="Contrato baixado em DOCX">Baixar</button><button class="btn" data-close data-toast="Contrato salvo">Salvar</button></div>`)},
 voltarPecas:()=>go("pecas"),
+abrirJuris:()=>{go("pesquisa")},
 iaEditor:()=>{runIA("Gerar",document.getElementById("docArea"))},
 expCSV:()=>{const rows=FIN_LINES.map(f=>[f.desc,f.cliente,f.tipo,f.valor,f.venc,f.status].join(";")).join("\n");dl(new Blob(["Descrição;Cliente;Tipo;Valor;Vencimento;Status\n"+rows],{type:"text/csv"}),"financeiro.csv");toast("Planilha CSV exportada","ok")},
 expXLSX:()=>{if(window.XLSX){const ws=XLSX.utils.json_to_sheet(FIN_LINES);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Financeiro");XLSX.writeFile(wb,"financeiro.xlsx");toast("Planilha XLSX exportada","ok")}else toast("Exportação XLSX indisponível","err")},
@@ -3273,7 +3225,8 @@ consultaCNPJ:()=>openModal(`<h3>Consultar CNPJ ou CPF</h3><p class="small muted"
 novoCliente:()=>openModal(`<h3>Novo cliente</h3><div class="stack" style="margin-top:14px"><div class="field"><label for="ncNome">Nome</label><input class="input" id="ncNome" placeholder="Nome completo ou razão social"></div><div class="field"><label for="ncDoc">CPF ou CNPJ</label><input class="input" id="ncDoc" placeholder="000.000.000-00"></div></div><div class="actions"><button class="btn secondary" data-close>Cancelar</button><button class="btn" data-close data-toast="Cliente cadastrado">Salvar</button></div>`),
 upload:()=>document.getElementById("fileInput").click(),
 novaPasta:()=>toast("Pasta criada","ok"),
-upgrade:()=>{openModal(`<h3>Fazer upgrade</h3><p class="small muted">Os planos maiores ampliam usuários, processos e créditos de IA</p><div class="stack" style="margin-top:14px"><div class="card"><strong style="color:var(--title)">Premium · R$ 449/mês</strong><p class="small">6 usuários, 150 processos e 15.000 créditos de IA.</p></div></div><div class="actions"><button class="btn secondary" data-close>Agora não</button><button class="btn" data-close data-go="planos">Ver planos</button></div>`)},
+upgrade:()=>{go("planos")},
+demo:()=>go("pesquisa"),
 checkout:()=>{openModal(`<h3>Assinar ${el.dataset.plan} ${DEMO_TAG}</h3><p class="small muted">Simulação de checkout seguro</p><div class="stack" style="margin-top:14px"><div class="hero-calc"><div class="lbl">Total mensal</div><div class="val">R$ ${el.dataset.price}</div><div class="small muted">Cancele quando quiser · Sem fidelidade</div></div><div class="field"><label for="ckPay">Forma de pagamento</label><select class="select" id="ckPay"><option>Pix (aprovação imediata)</option><option>Boleto bancário</option><option>Cartão de crédito</option></select></div><div class="field"><label for="ckCard">Dados do titular / cartão</label><input class="input" id="ckCard" placeholder="Número do cartão de crédito (simulado)"></div></div><div class="actions"><button class="btn secondary" data-close>Cancelar</button><button class="btn" data-close data-toast="Assinatura simulada com sucesso! Bem-vindo à MiaJus">Confirmar assinatura ${DEMO_TAG}</button></div>`)},
 salvarPlano:()=>toast("Plano salvo com sucesso","ok"),
 ticket:()=>{const v=document.getElementById("tkAssunto").value.trim();if(!v)return toast("Informe o assunto do chamado","err");toast("Chamado enviado. Número 4821","ok")},
@@ -3521,7 +3474,7 @@ const KPECAS = [
       {h:'Reserva de usufruto', t:'<p>O DOADOR reserva para si o usufruto vitalício do bem, com direito a usar e perceber os frutos (art. 1.390 do Código Civil). A nua-propriedade é transmitida ao DONATÁRIO desde já.</p>'},
       {h:'Tributos e registro', t:'<p>O ITCMD será recolhido pelo DONATÁRIO, conforme a legislação estadual. A escritura será levada a registro no Cartório de Registro de Imóveis.</p>'}
     ],
-    nota:'Visual law: quadro com valor, usufruto e natureza gratuita — os três pontos que decidem.'
+    nota:'Ponto de atenção: quadro com valor, usufruto e natureza gratuita — os três pontos que decidem.'
   };}
 },
 {
@@ -3548,7 +3501,7 @@ const KPECAS = [
         '<p>Bens: ' + K_ESC(c.bens||'—') + '</p>'},
       {h:'Item de conferência', t:'<p>A Res. CNJ 695/2026 dispensa o recolhimento prévio do ITCMD em alguns casos — confira a regra vigente no seu estado antes de exigir a guia do cliente.</p>'}
     ],
-    nota:'Visual law: linha do tempo em 5 passos + caixa com as três situações que obrigam o judicial.'
+    nota:'Ponto de atenção: linha do tempo em 5 passos + caixa com as três situações que obrigam o judicial.'
   };}
 },
 {
@@ -3572,7 +3525,7 @@ const KPECAS = [
         '</tbody></table>'},
       {h:'Recomendação de percurso', t:'<div class="dk-box">Para patrimônio com imóveis e sem empresa, o caminho costuma começar pela doação com usufruto, por reduzir o monte partilhável sem tirar o uso. Com empresa, a holding entra antes. Nos dois casos, o testamento cobre o que sobrar.</div>'}
     ],
-    nota:'Visual law: tabela comparativa de quatro instrumentos, com o limite de cada um.'
+    nota:'Ponto de atenção: tabela comparativa de quatro instrumentos, com o limite de cada um.'
   };}
 },
 {
@@ -3590,7 +3543,7 @@ const KPECAS = [
 
     ],
     assinatura:true,
-    nota:'Visual law: blocos numerados com disposição, herdeiros e testamenteiro.'
+    nota:'Ponto de atenção: blocos numerados com disposição, herdeiros e testamenteiro.'
   };}
 },
 {
@@ -3609,7 +3562,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se o recálculo do tributo sobre a base correta, com a restituição do que foi pago a maior.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: quadro com os dois valores divergentes antes do pedido.'
+    nota:'Ponto de atenção: quadro com os dois valores divergentes antes do pedido.'
   };}
 },
 /* ---------------- FAMÍLIA ---------------- */
@@ -3627,7 +3580,7 @@ const KPECAS = [
       {h:'Filhos e alimentos', t:'<p>' + K_ESC(c.filhos||'Não há filhos menores ou incapazes.') + '</p><p>' + K_ESC(c.pensao||'Não há alimentos entre os cônjuges.') + '</p>'},
       {h:'Limite do cartório', t:'<div class="dk-box"><b>Atenção:</b> havendo filho menor, o cartório <b>não decide guarda</b> — apenas formaliza o que já foi decidido pelo juízo. Sem decisão judicial, o caminho é o judicial.</div>'}
     ],
-    nota:'Visual law: caixa de requisitos com o limite sobre guarda de menor.'
+    nota:'Ponto de atenção: caixa de requisitos com o limite sobre guarda de menor.'
   };}
 },
 {
@@ -3647,7 +3600,7 @@ const KPECAS = [
         '% dos rendimentos líquidos do réu, com desconto em folha, além da fixação de alimentos provisórios.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: os dois lados do binômio em quadro próprio.'
+    nota:'Ponto de atenção: os dois lados do binômio em quadro próprio.'
   };}
 },
 {
@@ -3663,7 +3616,7 @@ const KPECAS = [
       {h:'Patrimônio', t:'<div class="dk-box">' + K_ESC(c.bens||'Não há bens a declarar.') + '</div>'}
     ],
     assinatura:true,
-    nota:'Visual law: declaração, regime e patrimônio em três blocos.'
+    nota:'Ponto de atenção: declaração, regime e patrimônio em três blocos.'
   };}
 },
 {
@@ -3680,7 +3633,7 @@ const KPECAS = [
       {h:'Alimentos', t:'<div class="dk-box">' + K_ESC(c.alimentos||'—') + '</div>'}
     ],
     assinatura:true,
-    nota:'Visual law: plano de convivência em linha do tempo.'
+    nota:'Ponto de atenção: plano de convivência em linha do tempo.'
   };}
 },
 /* ---------------- CÍVEL ---------------- */
@@ -3700,7 +3653,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se a condenação ao pagamento do valor atualizado, com correção monetária, juros de mora e multa, além de custas e honorários.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: quadro do valor e do vencimento.'
+    nota:'Ponto de atenção: quadro do valor e do vencimento.'
   };}
 },
 {
@@ -3720,7 +3673,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se a declaração do domínio, com a consequente averbação no Registro de Imóveis.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: quadro do imóvel, área e tempo de posse.'
+    nota:'Ponto de atenção: quadro do imóvel, área e tempo de posse.'
   };}
 },
 {
@@ -3738,7 +3691,7 @@ const KPECAS = [
         '</b>, com correção monetária desde o arbitramento e juros de mora desde o evento.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: fato, prova e pedido em blocos separados.'
+    nota:'Ponto de atenção: fato, prova e pedido em blocos separados.'
   };}
 },
 {
@@ -3757,7 +3710,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se a notificação dos confrontantes e do poder público, e após, o registro da aquisição.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: quadro com imóvel, posse e ata notarial.'
+    nota:'Ponto de atenção: quadro com imóvel, posse e ata notarial.'
   };}
 },
 /* ---------------- TRABALHISTA ---------------- */
@@ -3780,7 +3733,7 @@ const KPECAS = [
       {h:'Do valor da causa', t:'<div class="dk-box"><p>Dá-se à causa o valor de ' + K_ESC(c.salario||'—') + ' para efeito de alçada, sem prejuízo da apuração em liquidação.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: lista de pedidos em tabela, um por linha.'
+    nota:'Ponto de atenção: lista de pedidos em tabela, um por linha.'
   };}
 },
 {
@@ -3797,7 +3750,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se o reconhecimento da rescisão indireta, com o pagamento de todas as verbas como na dispensa sem justa causa, incluindo aviso prévio, multa de 40% do FGTS e seguro-desemprego.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: falta grave e prova em blocos separados, com o efeito no pedido.'
+    nota:'Ponto de atenção: falta grave e prova em blocos separados, com o efeito no pedido.'
   };}
 },
 /* ---------------- PREVIDENCIÁRIO ---------------- */
@@ -3816,7 +3769,7 @@ const KPECAS = [
       {h:'Das diferenças', t:'<div class="dk-box"><p>Requer-se a revisão com o pagamento das diferenças no valor estimado de <b>' + K_ESC(c.valor||'—') + '</b>, respeitada a prescrição quinquenal.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: quadro do NB e DIB antes do motivo.'
+    nota:'Ponto de atenção: quadro do NB e DIB antes do motivo.'
   };}
 },
 {
@@ -3833,7 +3786,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se o provimento do recurso, com a reforma da decisão e a concessão do benefício.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: decisão recorrida e fundamento em blocos.'
+    nota:'Ponto de atenção: decisão recorrida e fundamento em blocos.'
   };}
 },
 /* ---------------- TRIBUTÁRIO ---------------- */
@@ -3851,7 +3804,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se a extinção da execução, ou subsidiariamente a redução do valor exequendo, com o levantamento de eventual penhora.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: valor exequendo em destaque antes da tese.'
+    nota:'Ponto de atenção: valor exequendo em destaque antes da tese.'
   };}
 },
 {
@@ -3869,7 +3822,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se a restituição do valor, acrescido de juros pela taxa Selic, com a declaração incidental de inconstitucionalidade se necessário.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: valor e período em quadro antes do fundamento.'
+    nota:'Ponto de atenção: valor e período em quadro antes do fundamento.'
   };}
 },
 /* ---------------- CONSUMIDOR ---------------- */
@@ -3887,7 +3840,7 @@ const KPECAS = [
         K_ESC(c.valor||'—') + '</b> a título de danos morais.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: produto e defeito em blocos, com as três opções do art. 18.'
+    nota:'Ponto de atenção: produto e defeito em blocos, com as três opções do art. 18.'
   };}
 },
 {
@@ -3904,7 +3857,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se a retirada do registro e o pagamento de <b>' + K_ESC(c.valor||'—') + '</b> por dano moral.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: caixa amarela com o alerta da Súmula 385 — o ponto que perde a ação.'
+    nota:'Ponto de atenção: caixa amarela com o alerta da Súmula 385 — o ponto que perde a ação.'
   };}
 },
 /* ---------------- PENAL ---------------- */
@@ -3923,7 +3876,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>' + K_ESC(c.pedido||'Requer-se a concessão da ordem, com a expedição de salvo-conduto.') + '</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: qualificação em quadro, pedido em caixa.'
+    nota:'Ponto de atenção: qualificação em quadro, pedido em caixa.'
   };}
 },
 {
@@ -3940,7 +3893,7 @@ const KPECAS = [
       {h:'Das provas', t:'<div class="dk-box">' + K_ESC(c.provas||'Requer-se a produção de prova testemunhal e documental.') + '</div>'}
     ],
     assinatura:true,
-    nota:'Visual law: preliminares, mérito e provas em blocos separados.'
+    nota:'Ponto de atenção: preliminares, mérito e provas em blocos separados.'
   };}
 },
 /* ---------------- EMPRESARIAL / CONTRATOS ---------------- */
@@ -3963,7 +3916,7 @@ const KPECAS = [
       {h:'Do foro', t:'<p>Fica eleito o foro da comarca da sede da CONTRATADA para dirimir controvérsias.</p>'}
     ],
     assinatura:true,
-    nota:'Visual law: quadro dos honorários com as quatro variáveis do contrato.'
+    nota:'Ponto de atenção: quadro dos honorários com as quatro variáveis do contrato.'
   };}
 },
 {
@@ -3980,7 +3933,7 @@ const KPECAS = [
       {h:'Finalidade', t:'<p>' + K_ESC(c.finalidade||'—') + '</p>'}
     ],
     assinatura:true,
-    nota:'Visual law: poderes em caixa destacada — é o que se confere na hora de usar.'
+    nota:'Ponto de atenção: poderes em caixa destacada — é o que se confere na hora de usar.'
   };}
 },
 {
@@ -3996,7 +3949,7 @@ const KPECAS = [
       {h:'Da quitação', t:'<div class="dk-box"><p>Com o pagamento de <b>' + K_ESC(c.saldo||'R$ 0,00') + '</b>, as partes dão plena e total quitação, nada mais tendo a reclamar.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: valor da quitação em destaque.'
+    nota:'Ponto de atenção: valor da quitação em destaque.'
   };}
 },
 /* ---------------- PROCEDIMENTOS ---------------- */
@@ -4014,7 +3967,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>' + K_ESC(c.pedido||'Requer-se a total improcedência dos pedidos.') + '</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: preliminares e mérito separados, para o juiz localizar.'
+    nota:'Ponto de atenção: preliminares e mérito separados, para o juiz localizar.'
   };}
 },
 {
@@ -4031,7 +3984,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se o prosseguimento do feito, afastadas as teses da defesa.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: cada ponto da defesa impugnado em um passo numerado.'
+    nota:'Ponto de atenção: cada ponto da defesa impugnado em um passo numerado.'
   };}
 },
 {
@@ -4049,7 +4002,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>' + K_ESC(c.pedido||'Requer-se o conhecimento e provimento do recurso, com a reforma da sentença.') + '</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: razões numeradas em linha do tempo.'
+    nota:'Ponto de atenção: razões numeradas em linha do tempo.'
   };}
 },
 {
@@ -4067,7 +4020,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>' + K_ESC(c.pedido||'Requer-se o acolhimento, com efeitos infringentes.') + '</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: vício em quadro próprio, com o efeito pretendido.'
+    nota:'Ponto de atenção: vício em quadro próprio, com o efeito pretendido.'
   };}
 },
 {
@@ -4086,7 +4039,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer-se a intimação do executado para pagamento em 15 dias, sob pena de multa de 10% e honorários de 10% (art. 523, §1º).</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: memória de cálculo em três quadros, antes do prazo.'
+    nota:'Ponto de atenção: memória de cálculo em três quadros, antes do prazo.'
   };}
 },
 {
@@ -4102,7 +4055,7 @@ const KPECAS = [
       {h:'Da prova', t:'<div class="dk-box">' + K_ESC(c.prova||'A prova é documental e acompanha esta petição, não exigindo dilação probatória.') + '</div>'}
     ],
     assinatura:true,
-    nota:'Visual law: caixa explicando por que não precisa de garantia.'
+    nota:'Ponto de atenção: caixa explicando por que não precisa de garantia.'
   };}
 },
 {
@@ -4118,7 +4071,7 @@ const KPECAS = [
       {h:'Do pedido', t:'<div class="dk-box"><p>Requer o deferimento e o prosseguimento do feito.</p></div>'}
     ],
     assinatura:true,
-    nota:'Visual law: estrutura mínima em três blocos.'
+    nota:'Ponto de atenção: estrutura mínima em três blocos.'
   };}
 }
 ];
@@ -4130,7 +4083,7 @@ function kTextoPlano(html){
   return d.innerText || d.textContent || '';
 }
 
-/* ---------- monta a folha visual law ---------- */
+/* ---------- monta a folha da peça ---------- */
 function kFolha(doc){
   const blocos = doc.blocos.map(b =>
     (b.h ? '<div class="dk-sech">' + b.h + '</div>' : '') + b.t).join('');
@@ -4171,7 +4124,6 @@ function kAbrirPeca(id){
   abrirJanela(p.nome, p.area + ' · ' + p.desc,
     campos +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
-      
       botao('Copiar texto', '__kmCopiarPeca(\'' + id + '\')') +
       botao('Imprimir / PDF', '__kmImprimir()') +
       botao('Baixar .doc', '__kmBaixarPeca(\'' + id + '\')') +
@@ -4526,7 +4478,6 @@ document.addEventListener("DOMContentLoaded",boot);
 </script>
 </div>
 
-
 <script id="kc-calcs">
 /* ============================================================
    CALCULADORAS QUE FALTAVAM — 8 telas de verdade
@@ -4866,6 +4817,117 @@ window.__KC = { tela, calc, setAtual: function(v){ KATUAL = v; }, getAtual: func
 })();
 
 </script>
+
+<script id="dk-aviso-versao">
+/* Aviso de versão: funciona mesmo com a página em cache (max-age=600 do GitHub Pages).
+   Busca ver.txt com cache-buster e compara com a versão gravada neste arquivo. */
+(function(){
+  var VERSAO_LOCAL = "8914c9c6b9";
+  function depois(ms, fn){ setTimeout(fn, ms); }
+  depois(1200, function(){
+    fetch("ver.txt?t=" + Date.now(), {cache: "no-store"})
+      .then(function(r){ return r.ok ? r.text() : null; })
+      .then(function(txt){
+        if(!txt) return;
+        var nova = String(txt).trim().slice(0, 10);
+        if(!nova || nova === VERSAO_LOCAL) return;
+        var bar = document.createElement("div");
+        bar.id = "dk-versao";
+        bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99999;" +
+          "background:linear-gradient(135deg,#34767b,#606c8f 48%,#961d69);color:#fff;" +
+          "border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;" +
+          "box-shadow:0 14px 40px rgba(0,0,0,.5);font:600 13px/1.35 -apple-system,Segoe UI,Roboto,sans-serif;" +
+          "max-width:min(560px,94vw)";
+        bar.innerHTML = '<span style="flex:1">Versão nova disponível. A sua tela ainda é a anterior.</span>' +
+          '<button id="dk-versao-btn" style="background:#fff;color:#8D1C63;border:0;border-radius:9px;' +
+          'padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap">Atualizar agora</button>' +
+          '<button id="dk-versao-x" aria-label="Fechar" style="background:transparent;border:0;color:#fff;' +
+          'font-size:16px;cursor:pointer;opacity:.8">✕</button>';
+        document.body.appendChild(bar);
+        document.getElementById("dk-versao-btn").onclick = function(){ location.reload(true); };
+        document.getElementById("dk-versao-x").onclick = function(){ bar.remove(); };
+      })
+      .catch(function(){ /* offline: ignora */ });
+  });
+})();
+</script>
+<script id="dk-pwa">
+(function(){
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+<script id="office-utils">
+/* Utilitários do Escritório Digital: leitura local de arquivos e IA opcional. */
+(function(){
+'use strict';
+/* ---------- ZIP (DOCX) ---------- */
+async function vkInflateRaw(bytes){
+  if(typeof DecompressionStream === 'undefined') throw new Error('navegador sem suporte');
+  const ds = new DecompressionStream('deflate-raw');
+  const stream = new Blob([bytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function vkReadZipEntries(buf){
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let eocd = -1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-66000);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+  if(eocd<0) throw new Error('ZIP inválido');
+  const total=dv.getUint16(eocd+10,true); let off=dv.getUint32(eocd+16,true); const out={};
+  for(let n=0;n<total;n++){
+    if(dv.getUint32(off,true)!==0x02014b50) break;
+    const method=dv.getUint16(off+10,true), compSize=dv.getUint32(off+20,true), nameLen=dv.getUint16(off+28,true), extraLen=dv.getUint16(off+30,true), cmtLen=dv.getUint16(off+32,true), localOff=dv.getUint32(off+42,true);
+    const name=new TextDecoder().decode(u8.subarray(off+46,off+46+nameLen)); out[name]={method,compSize,localOff}; off+=46+nameLen+extraLen+cmtLen;
+  }
+  return out;
+}
+async function vkZipRead(buf,entry){
+  const dv=new DataView(buf),u8=new Uint8Array(buf),nameLen=dv.getUint16(entry.localOff+26,true),extraLen=dv.getUint16(entry.localOff+28,true),start=entry.localOff+30+nameLen+extraLen,data=u8.subarray(start,start+entry.compSize);
+  if(entry.method===0)return data; return await vkInflateRaw(data);
+}
+async function vkReadDocx(buf){
+  const entries=await vkReadZipEntries(buf),main=entries['word/document.xml']; if(!main)throw new Error('DOCX sem word/document.xml');
+  const xml=new TextDecoder().decode(await vkZipRead(buf,main)),doc=new DOMParser().parseFromString(xml,'application/xml'),ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main',paras=doc.getElementsByTagNameNS(ns,'p'),lines=[];
+  for(let i=0;i<paras.length;i++){const p=paras[i];let txt='';const runs=p.getElementsByTagNameNS(ns,'t');for(let j=0;j<runs.length;j++)txt+=runs[j].textContent;if(p.getElementsByTagNameNS(ns,'br').length&&!txt){lines.push('');continue}lines.push(txt)}
+  return lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function vkAscii85Decode(bytes){
+  let s='';for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);s=s.replace(/\s+/g,'');if(s.startsWith('<~'))s=s.slice(2);const end=s.indexOf('~>');if(end>=0)s=s.slice(0,end);const out=[];let i=0;
+  while(i<s.length){if(s[i]==='z'){out.push(0,0,0,0);i++;continue}const chunk=s.slice(i,i+5);i+=5;if(!chunk.length)break;const pad=5-chunk.length;let grp=chunk;for(let k=0;k<pad;k++)grp+='u';let val=0;for(let k=0;k<5;k++){const c=grp.charCodeAt(k)-33;if(c<0||c>84)return null;val=val*85+c}const b=[(val>>>24)&255,(val>>>16)&255,(val>>>8)&255,val&255];for(let k=0;k<4-pad;k++)out.push(b[k])}
+  return new Uint8Array(out);
+}
+function vkAsciiHexDecode(bytes){let s='';for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);s=s.replace(/[^0-9A-Fa-f>]/g,'').replace(/>.*$/,'');if(s.length%2)s+='0';const out=new Uint8Array(s.length/2);for(let i=0;i<out.length;i++)out[i]=parseInt(s.substr(i*2,2),16);return out}
+async function vkInflate(bytes){const ds=new DecompressionStream('deflate'),stream=new Blob([bytes]).stream().pipeThrough(ds);return new Uint8Array(await new Response(stream).arrayBuffer())}
+async function vkApplyFilters(raw,filters){let data=raw;for(const f of filters){if(f==='ASCII85Decode'){const d=vkAscii85Decode(data);if(!d)throw new Error('ASCII85');data=d}else if(f==='ASCIIHexDecode'){data=vkAsciiHexDecode(data)}else if(f==='FlateDecode'){data=await vkInflate(data)}else if(f==='LZWDecode'||f==='RunLengthDecode'||f==='DCTDecode'||f==='JPXDecode'||f==='CCITTFaxDecode'){throw new Error('filtro '+f)}}return data}
+function vkPdfFiltersBefore(latin,pos){const objStart=latin.lastIndexOf('obj',pos),dict=latin.slice(Math.max(0,objStart),pos),out=[],arr=dict.match(/\/Filter\s*\[([^\]]*)\]/);if(arr){(arr[1].match(/\/[A-Za-z0-9]+/g)||[]).forEach(x=>out.push(x.slice(1)));return out}const single=dict.match(/\/Filter\s*\/([A-Za-z0-9]+)/);if(single)out.push(single[1]);return out}
+function vkPdfUnescape(s){return s.replace(/\\([nrtbf()\\])/g,(m,c)=>({'n':'\n','r':'\r','t':'\t','b':'\b','f':'\f','(':'(',')':')','\\':'\\'}[c]||c)).replace(/\\([0-7]{1,3})/g,(m,o)=>String.fromCharCode(parseInt(o,8)))}
+function vkPdfTextFromContent(content){const out=[];let line='';const re=/\((?:\\.|[^\\()])*\)|\[[\s\S]*?\]\s*TJ|(?:^|\s)(Td|TD|T\*|ET|BT)(?=\s|$)/g;let m;while((m=re.exec(content))){const tok=m[0];if(tok.startsWith('(')){line+=vkPdfUnescape(tok.slice(1,-1))}else if(tok.trim().endsWith('TJ')){const parts=tok.match(/\((?:\\.|[^\\()])*\)/g)||[];parts.forEach(p=>{line+=vkPdfUnescape(p.slice(1,-1))})}else if(/Td|TD|T\*/.test(tok)){if(line.trim()){out.push(line.trim());line=''}}else if(/ET/.test(tok)){if(line.trim())out.push(line.trim());line=''}}if(line.trim())out.push(line.trim());return out.join('\n')}
+async function vkReadPdf(buf){
+  const u8=new Uint8Array(buf),latin=new TextDecoder('latin1').decode(u8),chunks=[],seen=new Set();let idx=0;
+  while(true){const s=latin.indexOf('stream',idx);if(s<0)break;const e=latin.indexOf('endstream',s);if(e<0)break;let dataStart=s+6;if(latin[dataStart]==='\r')dataStart++;if(latin[dataStart]==='\n')dataStart++;const raw=u8.subarray(dataStart,e),filters=vkPdfFiltersBefore(latin,s);try{const data=filters.length?await vkApplyFilters(raw,filters):raw,txt=vkPdfTextFromContent(new TextDecoder('latin1').decode(data)),key=txt.slice(0,60);if(txt.trim()&&!seen.has(key)){seen.add(key);chunks.push(txt)}}catch(_){}idx=e+9}
+  const text=chunks.join('\n\n').replace(/[ \t]{2,}/g,' ').trim();if(text.length<25)throw new Error('este PDF não tem texto legível (pode ser digitalizado como imagem)');return text;
+}
+async function vkExtractFileText(file){
+  const name=String(file.name||'').toLowerCase(),buf=await file.arrayBuffer();
+  if(/\.txt$|\.md$|\.csv$/i.test(name))return new TextDecoder('utf-8').decode(buf);
+  if(/\.docx$/i.test(name))return await vkReadDocx(buf);
+  if(/\.pdf$/i.test(name))return await vkReadPdf(buf);
+  if(/\.doc$/i.test(name))throw new Error('formato .doc antigo não é suportado — salve como .docx ou PDF');
+  throw new Error('formato não suportado');
+}
+async function officeChamaIA(prompt){
+  const cfg=window.MIAJUS_IA;if(!cfg||!cfg.endpoint)return null;
+  const r=await fetch(cfg.endpoint,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},cfg.headers||{}),body:JSON.stringify({prompt,finalidade:'escritorio'})});
+  if(!r.ok)throw new Error('IA indisponível');const data=await r.json();return data.texto||data.text||data.content||null;
+}
+window.__officeExtractFileText=vkExtractFileText;
+window.__officeChamaIA=officeChamaIA;
+})();
+
+</script>
 <script id="dk-editor-full">
 /* Editor de peças em página inteira — mantém todas as ferramentas. */
 (function(){
@@ -4998,8 +5060,8 @@ function download(blob,name){const a=document.createElement('a');a.href=URL.crea
 function exportWord(){const html='<!doctype html><html><head><meta charset="utf-8"><title>'+esc(atual.titulo)+'</title><style>body{font-family:Georgia,serif;background:'+atual.folha+';color:'+atual.tinta+';padding:40px;line-height:1.7}h1,h2,h3{color:'+atual.tinta+'}</style></head><body>'+doc.innerHTML+'</body></html>';download(new Blob(['\ufeff',html],{type:'application/msword'}),atual.titulo.replace(/[^\w\dÀ-ÿ]+/g,'-')+'.doc');setStatus('Arquivo Word exportado.')}
 function exportTxt(){download(new Blob([doc.innerText],{type:'text/plain;charset=utf-8'}),atual.titulo.replace(/[^\w\dÀ-ÿ]+/g,'-')+'.txt');setStatus('Arquivo TXT exportado.')}
 function exportPdf(){const w=window.open('','_blank');if(!w){setStatus('O navegador bloqueou a janela de impressão. Use Exportar Word ou permita pop-ups.');return}w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(atual.titulo)+'</title><style>@page{size:A4;margin:16mm}body{font-family:Georgia,serif;background:'+atual.folha+';color:'+atual.tinta+';line-height:1.7}h1,h2,h3{color:'+atual.tinta+'}</style></head><body>'+doc.innerHTML+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),300);setStatus('Na janela de impressão, escolha Salvar como PDF.')}
-async function importFile(file){if(!file)return;if(file.size>15*1024*1024){setStatus('O arquivo deve ter no máximo 15 MB.');return}setStatus('Lendo '+file.name+'…');try{if(typeof window.__vkExtractFileText!=='function')throw new Error('leitor indisponível');const txt=await window.__vkExtractFileText(file);if(!txt||txt.trim().length<3)throw new Error('não encontrei texto legível');doc.innerHTML=txt.split(/\r?\n/).map(l=>'<p>'+esc(l)+'</p>').join('');atual.texto=doc.innerHTML;setStatus('Arquivo importado: '+file.name+'. O texto foi lido somente neste navegador.');toast('Arquivo importado')}catch(e){setStatus('Não consegui ler este arquivo. '+(e.message||'Tente TXT, DOCX ou PDF com texto.'))}finally{fileInput.value=''}}
-async function mia(){const pergunta=(query.value||'Revise o contrato e aponte os pontos que precisam de conferência.').trim();aiOut.textContent='A Mia está organizando a análise…';let external=null;try{if(typeof window.__vkChamaIA==='function')external=await window.__vkChamaIA('Analise o contrato abaixo sem inventar fatos, ementas ou jurisprudência. Responda em português, separando: resumo, pontos a conferir e sugestões de redação. Pergunta: '+pergunta+'\n\n'+doc.innerText.slice(0,18000))}catch(e){external=null}if(external){aiOut.textContent=external;setStatus('Resposta recebida da IA configurada. Revise antes de usar.');return}const texto=doc.innerText;const partes=[];if(atual.outorgante)partes.push('Outorgante: '+atual.outorgante);if(atual.outorgado)partes.push('Outorgada: '+atual.outorgado);const pontos=[];if(!/prazo|vigência|vigencia/i.test(texto))pontos.push('Confira se convém indicar prazo de vigência e data de início.');if(!/honor/i.test(texto))pontos.push('Confira se o contrato deve detalhar honorários, forma de pagamento e inadimplemento.');if(!/rescis|distrato/i.test(texto))pontos.push('Inclua ou revise as condições de rescisão e distrato.');if(!/foro/i.test(texto))pontos.push('Revise a cláusula de foro e a legislação aplicável.');pontos.push('Confirme nomes, CPF/CNPJ, endereços, assinaturas e eventuais anexos antes de assinar.');aiOut.textContent='Resumo organizado pela Mia (neste navegador):\n\n'+partes.join('\n')+'\n\nPontos para revisar:\n• '+pontos.join('\n• ')+'\n\nA IA externa ainda não está conectada; esta análise não inventa jurisprudência nem substitui sua revisão.';setStatus('Análise local concluída. Revise os pontos antes de usar.')}
+async function importFile(file){if(!file)return;if(file.size>15*1024*1024){setStatus('O arquivo deve ter no máximo 15 MB.');return}setStatus('Lendo '+file.name+'…');try{if(typeof window.__officeExtractFileText!=='function')throw new Error('leitor indisponível');const txt=await window.__officeExtractFileText(file);if(!txt||txt.trim().length<3)throw new Error('não encontrei texto legível');doc.innerHTML=txt.split(/\r?\n/).map(l=>'<p>'+esc(l)+'</p>').join('');atual.texto=doc.innerHTML;setStatus('Arquivo importado: '+file.name+'. O texto foi lido somente neste navegador.');toast('Arquivo importado')}catch(e){setStatus('Não consegui ler este arquivo. '+(e.message||'Tente TXT, DOCX ou PDF com texto.'))}finally{fileInput.value=''}}
+async function mia(){const pergunta=(query.value||'Revise o contrato e aponte os pontos que precisam de conferência.').trim();aiOut.textContent='A Mia está organizando a análise…';let external=null;try{if(typeof window.__officeChamaIA==='function')external=await window.__officeChamaIA('Analise o contrato abaixo sem inventar fatos, ementas ou jurisprudência. Responda em português, separando: resumo, pontos a conferir e sugestões de redação. Pergunta: '+pergunta+'\n\n'+doc.innerText.slice(0,18000))}catch(e){external=null}if(external){aiOut.textContent=external;setStatus('Resposta recebida da IA configurada. Revise antes de usar.');return}const texto=doc.innerText;const partes=[];if(atual.outorgante)partes.push('Outorgante: '+atual.outorgante);if(atual.outorgado)partes.push('Outorgada: '+atual.outorgado);const pontos=[];if(!/prazo|vigência|vigencia/i.test(texto))pontos.push('Confira se convém indicar prazo de vigência e data de início.');if(!/honor/i.test(texto))pontos.push('Confira se o contrato deve detalhar honorários, forma de pagamento e inadimplemento.');if(!/rescis|distrato/i.test(texto))pontos.push('Inclua ou revise as condições de rescisão e distrato.');if(!/foro/i.test(texto))pontos.push('Revise a cláusula de foro e a legislação aplicável.');pontos.push('Confirme nomes, CPF/CNPJ, endereços, assinaturas e eventuais anexos antes de assinar.');aiOut.textContent='Resumo organizado pela Mia (neste navegador):\n\n'+partes.join('\n')+'\n\nPontos para revisar:\n• '+pontos.join('\n• ')+'\n\nA IA externa ainda não está conectada; esta análise não inventa jurisprudência nem substitui sua revisão.';setStatus('Análise local concluída. Revise os pontos antes de usar.')}
 function onClick(e){const b=e.target.closest('[data-cs]');if(!b)return;const a=b.dataset.cs;if(a==='close')return close();if(a==='import')return fileInput.click();if(a==='word')return exportWord();if(a==='txt')return exportTxt();if(a==='pdf')return exportPdf();if(a==='copy'){copyText(doc.innerText).then(()=>setStatus('Texto copiado.')).catch(()=>setStatus('Selecione o texto e use Ctrl+C.'));return}if(a==='paste'){if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(t=>{doc.focus();document.execCommand('insertText',false,t);setStatus('Texto colado.')}).catch(()=>{doc.focus();setStatus('Clique na folha e use Ctrl+V ou toque e segure para colar.')})}else{doc.focus();setStatus('Use Ctrl+V para colar.')}return}if(a==='applyColor'){doc.focus();document.execCommand('hiliteColor',false,atual.destaque);document.execCommand('foreColor',false,atual.tinta);setStatus('Cor aplicada ao texto selecionado.');return}if(a==='fields'){atual.titulo=overlay.querySelector('#csTitle').value;atual.outorgante=overlay.querySelector('#csOutorgante').value;atual.outorgado=overlay.querySelector('#csOutorgado').value;atual.poderes=overlay.querySelector('#csPoderes').value;doc.innerHTML=defaultText();atual.texto=doc.innerHTML;setStatus('Folha atualizada com os dados do contrato.');return}if(a==='save'){atual.texto=doc.innerHTML;try{localStorage.setItem('miajus-contrato-rascunho',JSON.stringify(atual));setStatus('Rascunho salvo neste navegador.');toast('Rascunho salvo')}catch(e){setStatus('Não foi possível salvar neste navegador.')}return}if(a==='mia')return mia();if(a==='insertAi'){if(aiOut.textContent.trim()){doc.insertAdjacentHTML('beforeend','<hr><h2>Observações para revisão</h2><p>'+esc(aiOut.textContent).replace(/\n/g,'<br>')+'</p>');atual.texto=doc.innerHTML;setStatus('Observação inserida na folha.')}return}}
 function onFile(e){importFile(e.target.files&&e.target.files[0])}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action="abrirContrato"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();open(Number(b.dataset.idx||0))},true);
@@ -5008,62 +5070,91 @@ window.__contratoAbrir=open;window.__contratoStudio={open,close,mia,importFile};
 })();
 
 </script>
-
-<script id="dk-aviso-versao">
-/* Aviso de versão: funciona mesmo com a página em cache (max-age=600 do GitHub Pages).
-   Busca ver.txt com cache-buster e compara com a versão gravada neste arquivo. */
+<script id="jurisprudencia">
+/* Busca de jurisprudência — acervo local e portais oficiais. */
 (function(){
-  var VERSAO_LOCAL = "d8fe1a24cd";
-  function depois(ms, fn){ setTimeout(fn, ms); }
-  depois(1200, function(){
-    fetch("ver.txt?t=" + Date.now(), {cache: "no-store"})
-      .then(function(r){ return r.ok ? r.text() : null; })
-      .then(function(txt){
-        if(!txt) return;
-        var nova = String(txt).trim().slice(0, 10);
-        if(!nova || nova === VERSAO_LOCAL) return;
-        var bar = document.createElement("div");
-        bar.id = "dk-versao";
-        bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99999;" +
-          "background:linear-gradient(135deg,#34767b,#606c8f 48%,#961d69);color:#fff;" +
-          "border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;" +
-          "box-shadow:0 14px 40px rgba(0,0,0,.5);font:600 13px/1.35 -apple-system,Segoe UI,Roboto,sans-serif;" +
-          "max-width:min(560px,94vw)";
-        bar.innerHTML = '<span style="flex:1">Versão nova disponível. A sua tela ainda é a anterior.</span>' +
-          '<button id="dk-versao-btn" style="background:#fff;color:#8D1C63;border:0;border-radius:9px;' +
-          'padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap">Atualizar agora</button>' +
-          '<button id="dk-versao-x" aria-label="Fechar" style="background:transparent;border:0;color:#fff;' +
-          'font-size:16px;cursor:pointer;opacity:.8">✕</button>';
-        document.body.appendChild(bar);
-        document.getElementById("dk-versao-btn").onclick = function(){ location.reload(true); };
-        document.getElementById("dk-versao-x").onclick = function(){ bar.remove(); };
-      })
-      .catch(function(){ /* offline: ignora */ });
-  });
+'use strict';
+const q=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FONTES={
+ stj:{nome:'STJ — Jurisprudência',url:'https://scon.stj.jus.br/SCON/jurisprudencia/SOS_simplificado.jsp',desc:'Pesquisa oficial de acórdãos do Superior Tribunal de Justiça.'},
+ tjsp:{nome:'TJSP — Consulta completa (SAJ)',url:'https://esaj.tjsp.jus.br/cjsg/consultaCompleta.do?f=1',desc:'Consulta de segundo grau, com filtros e acesso à íntegra dos acórdãos.'},
+ eproc:{nome:'TJSP — Jurisprudência (eproc)',url:'https://eproc1g.tjsp.jus.br/eproc/externo_controlador.php?acao=jurisprudencia@jurisprudencia/pesquisar',desc:'Pesquisa de julgados de 1º e 2º graus no eproc.'}
+};
+const KEY='miajus-juris-acervo';
+function ler(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function gravar(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function fontesHtml(termo){return Object.entries(FONTES).map(([id,f])=>`<div class="card" style="margin-bottom:12px"><div class="row between" style="align-items:flex-start;gap:12px"><div><strong style="color:var(--title)">${f.nome}</strong><p class="small" style="margin-top:6px">${f.desc}</p><div class="helper" style="margin-top:7px">O termo pesquisado será copiado para você colar na consulta oficial.</div></div><div class="row" style="flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary sm" data-juris-copiar="${esc(termo)}">Copiar termos</button><button class="btn sm" data-juris-abrir="${id}">Abrir fonte</button></div></div></div>`).join('')}
+function resultadosLocais(termo){
+ const t=termo.trim().toLowerCase(); if(!t)return [];
+ return ler().filter(x=>!t||[x.titulo,x.ementa,x.tribunal,x.fonte].join(' ').toLowerCase().includes(t));
+}
+function renderResultados(){
+ const termo=(q('jurisQuery')?.value||'').trim(), box=q('jurisResults'); if(!box)return;
+ const encontrados=ler().filter(x=>!termo || [x.titulo,x.ementa,x.tribunal,x.fonte].join(' ').toLowerCase().includes(termo.toLowerCase()));
+ let html=`<div class="card" style="margin-bottom:14px"><strong style="color:var(--title)">Fontes oficiais para pesquisar</strong><p class="small" style="margin-top:6px">A consulta abre o site do tribunal. Confira número, ementa, data e inteiro teor antes de usar na peça.</p></div>`;
+ html+=fontesHtml(termo);
+ if(encontrados.length){
+  html+=`<div class="card" style="margin-top:16px"><strong style="color:var(--title)">Meu acervo (${encontrados.length})</strong><p class="small" style="margin-top:6px">Referências salvas neste navegador, não resultados automáticos da internet.</p></div>`;
+  html+=encontrados.map((x,i)=>`<article class="card" style="margin-bottom:12px"><div class="row between" style="align-items:flex-start;gap:10px"><div><span class="badge">${esc(x.tribunal||'Sem tribunal')}</span><h3 style="margin:8px 0 6px;font-size:15px;color:var(--title)">${esc(x.titulo)}</h3><p class="small" style="white-space:pre-wrap">${esc(x.ementa)}</p><div class="helper" style="margin-top:8px">Fonte cadastrada: ${x.fonte?`<a href="${esc(x.fonte)}" target="_blank" rel="noopener">abrir referência</a>`:'não informada'}</div></div><button class="btn ghost sm" data-juris-remover="${i}" title="Remover referência">Excluir</button></div></article>`).join('');
+ }else if(termo){
+  html+=`<div class="card" style="margin-top:14px"><p class="small">Nenhuma referência local encontrada para <strong>${esc(termo)}</strong>. Use os portais oficiais acima ou cadastre uma referência depois de conferi-la.</p></div>`;
+ }
+ box.innerHTML=html;
+}
+function buscar(){renderResultados()}
+function abrirFonte(id){
+ const f=FONTES[id];if(!f)return;
+ const termo=(q('jurisQuery')?.value||'').trim();
+ if(termo && navigator.clipboard?.writeText){navigator.clipboard.writeText(termo).catch(()=>{})}
+ window.open(f.url,'_blank','noopener');
+}
+function copiar(texto){
+ if(!texto){toast('Digite um termo para copiar','err');return}
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(texto).then(()=>toast('Termos copiados')).catch(()=>toast('Selecione e copie os termos','err'))}
+ else toast('Selecione e copie os termos','err');
+}
+function salvarReferencia(){
+ const titulo=(q('jurisNovoTitulo')?.value||'').trim(), ementa=(q('jurisNovaEmenta')?.value||'').trim(), tribunal=(q('jurisNovoTribunal')?.value||'').trim(), fonte=(q('jurisNovaFonte')?.value||'').trim();
+ if(!titulo||!ementa){toast('Preencha o título e a ementa ou resumo','err');return}
+ const a=ler();a.unshift({titulo,ementa,tribunal,fonte});gravar(a);
+ q('jurisNovoTitulo').value='';q('jurisNovaEmenta').value='';q('jurisNovaFonte').value='';
+ renderResultados();toast('Referência salva no seu acervo');
+}
+function remover(i){const a=ler();if(a[i]){a.splice(i,1);gravar(a);renderResultados();toast('Referência removida')}}
+function instalar(){
+ if(typeof V==='undefined')return;
+ const inicial=fontesHtml('');
+ V.pesquisa=()=>`
+ <div class="view-head"><div><span class="eyebrow">Pesquisa jurídica</span><h1 style="margin-top:8px">Jurisprudência</h1><p>Busque referências no seu acervo e consulte os portais oficiais dos tribunais.</p></div></div>
+ <div class="grid" style="grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start">
+ <div>
+ <div class="card" style="margin-bottom:14px"><div class="field"><label for="jurisQuery">Termo, tema, número do processo ou palavra da ementa</label><div class="row" style="align-items:stretch"><input class="input grow" id="jurisQuery" placeholder="Ex.: prescrição de honorários, dano moral, inventário"><button class="btn" data-juris-buscar>Pesquisar</button></div></div><div class="helper">A busca local não inventa ementas. Os resultados oficiais abrem em uma nova aba para você conferir a fonte.</div></div>
+ <div id="jurisResults">${inicial}</div>
+ </div>
+ <aside class="card stack" style="gap:10px"><div class="card-title">Cadastrar referência</div><p class="small">Depois de conferir um julgado, salve aqui o que for útil para o seu trabalho.</p>
+ <div class="field"><label for="jurisNovoTitulo">Título / processo</label><input class="input" id="jurisNovoTitulo" placeholder="Ex.: REsp 0000000-00.0000.0.00.0000"></div>
+ <div class="field"><label for="jurisNovoTribunal">Tribunal</label><select class="select" id="jurisNovoTribunal"><option>STJ</option><option>TJSP</option><option>TJMG</option><option>STF</option><option>Outro</option></select></div>
+ <div class="field"><label for="jurisNovaEmenta">Ementa ou resumo conferido</label><textarea class="textarea" id="jurisNovaEmenta" rows="5" placeholder="Cole o texto conferido na fonte oficial"></textarea></div>
+ <div class="field"><label for="jurisNovaFonte">Link da fonte (opcional)</label><input class="input" id="jurisNovaFonte" type="url" placeholder="https://..."></div>
+ <button class="btn secondary" data-juris-salvar>Salvar no meu acervo</button>
+ <div class="helper">Os dados ficam somente neste navegador. Não são uma base oficial nem uma busca automática de jurisprudência.</div>
+ </aside></div>`;
+ setTimeout(renderResultados,0);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-juris-buscar],[data-juris-abrir],[data-juris-copiar],[data-juris-salvar],[data-juris-remover]');if(!b)return;
+ if(b.hasAttribute('data-juris-buscar'))buscar();
+ else if(b.hasAttribute('data-juris-abrir'))abrirFonte(b.dataset.jurisAbrir);
+ else if(b.hasAttribute('data-juris-copiar'))copiar(b.dataset.jurisCopiar);
+ else if(b.hasAttribute('data-juris-salvar'))salvarReferencia();
+ else if(b.hasAttribute('data-juris-remover'))remover(Number(b.dataset.jurisRemover));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jurisQuery'){e.preventDefault();buscar()}});
+window.__jurisBuscar=buscar;
+instalar();
 })();
-</script>
-<script id="dk-pwa">
-(function(){
-  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js').catch(function(){});
-    });
-  }
-})();
-</script>
 
-
+</script>
 </body>
-<script id="sem-visual-law">
-/* modulo retirado: atalho antigo cai no painel */
-(function(){
-  var g = window.go;
-  if(typeof g === 'function'){
-    window.go = function(v){
-      if(v === 'visuallaw') v = 'painel';
-      return g.apply(this, arguments.length ? [v].concat([].slice.call(arguments,1)) : arguments);
-    };
-  }
-})();
-</script>
 </html>
