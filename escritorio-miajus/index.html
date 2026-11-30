@@ -1053,7 +1053,7 @@ table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: ce
 --bg:#1A1325;--surface:#2B1F3F;--primary:#B886DB;--accent:#F8BBD0;--text-light:#D8BFEA;--title:#F7F3FB;--divider:#7D235C;
 --primary-dark:#8E5FB8;--primary-soft:rgba(184,134,219,.16);--accent-soft:rgba(248,187,208,.18);
 --on-primary:#1A1325;--on-accent:#1A1325;
---btn-grad:linear-gradient(135deg,#35787D 0%,#636F93 48%,#8D1C63 100%);--shadow:0 10px 30px -12px rgba(0,0,0,.55);
+--btn-grad:linear-gradient(135deg,#3F959C 0%,#7B4E9E 48%,#A81B75 100%);--shadow:0 10px 30px -12px rgba(0,0,0,.55);
 --ok:#6FD9A6;--warn:#E8BE68;--danger:#E8788E;
 --radius:14px;
 --sidebar-w:268px;
@@ -1441,7 +1441,7 @@ const MIA_FOTO_URL = "./mia-miajus.png";
 <nav class="nav" id="nav"></nav>
 <div class="sidebar-foot">
 <div id="footMia"></div>
-<div class="foot-text">Suporte<br><a href="mailto:suporte@miajus.com.br">suporte@miajus.com.br</a><br><a href="https://wa.me/5511967495705?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MiaJus%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">(11) 96749-5705</a></div>
+<div class="foot-text">Suporte<br><a href="mailto:adv.miajus@gmail.com">adv.miajus@gmail.com</a><br><a href="https://wa.me/5511967495705?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MiaJus%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">(11) 96749-5705</a></div>
 </div>
 </aside>
 
@@ -1456,8 +1456,7 @@ const MIA_FOTO_URL = "./mia-miajus.png";
 </div>
 <label class="toggle-inline"><button class="switch" id="webToggleTop" role="switch" aria-checked="false" aria-label="Busca na internet"></button><span>Busca na internet <span class="demo-tag" title="Função simulada para fins de demonstração neste protótipo">DEMO</span></span></label>
 <button class="btn secondary sm" id="btnDestacarIA">✦ Destacar IA</button>
-
-<button class="btn-paleta" id="btnPaletaTop" type="button" data-open-palette="1" aria-label="Personalizar cores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.5" fill="currentColor"/><circle cx="15" cy="9" r="1.5" fill="currentColor"/><circle cx="9.5" cy="15" r="1.5" fill="currentColor"/></svg><span>Personalizar cores</span></button>
+<button class="btn-paleta" id="btnPaletaTop" aria-label="Personalizar cores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.6-9-7.6Z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg>Personalizar cores</button>
 <span class="plan-badge">Plano Escritório</span>
 <button class="btn-icon ghost bell rel" id="btnBell" aria-label="Notificações">🔔<span class="dot"></span></button>
 <div class="rel">
@@ -1481,7 +1480,7 @@ const MIA_FOTO_URL = "./mia-miajus.png";
 <aside class="drawer" id="drawer" aria-label="Detalhes"></aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 <div class="toasts" id="toasts"></div>
-<button class="fab-paleta tip" id="fabPaleta" data-tip="Paletas" aria-label="Paletas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.6-9-7.6Z"/></svg></button>
+<button class="fab-paleta tip" id="fabPaleta" data-tip="Personalizar cores" aria-label="Personalizar cores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.6-9-7.6Z"/></svg></button>
 <button class="fab-wa" id="fabWa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></button>
 <div class="wa-panel" id="waPanel">
 <strong style="color:var(--title)">Fale com a equipe MiaJus</strong>
@@ -2374,9 +2373,6 @@ root.setProperty("--azul-2",darken(azul,.24));
 const violetaAzul = mixHex(primary, azul, .45);
 root.setProperty("--btn-grad","linear-gradient(135deg,"+darken(azul,.34)+" 0%,"+darken(violetaAzul,.30)+" 48%,"+darken(accent,.30)+" 100%)");
 root.setProperty("--btn-grad-soft","linear-gradient(135deg,"+alpha(azul,.32)+" 0%,"+alpha(primary,.26)+" 50%,"+alpha(accent,.30)+" 100%)");
-root.setProperty("--azul",azul);root.setProperty("--azul-soft",alpha(azul,.22));
-root.setProperty("--azul-2",darken(azul,.24));
-/* degrade dos botoes: azul -> violeta-azulado -> rosa (print 30/11) */
 root.setProperty("--text-light",pal.text);root.setProperty("--title",pal.title);
 root.setProperty("--text-main",pal.title);
 root.setProperty("--divider",pal.divider);root.setProperty("--divider-soft",alpha(pal.divider,.45));
@@ -2429,7 +2425,7 @@ ${bannerDemoHtml}
 <div class="banner-paleta" style="margin-bottom:18px">
 <div class="ico">${ICO.palette}</div>
 <div class="grow"><h2>Deixe a MiaJus com a sua cara</h2><p>Escolha entre cinco paletas ou ajuste o tom do lilás e do rosa</p></div>
-<button class="btn lg" data-open-palette>${ICO.palette} Escolher paleta</button>
+<button class="btn lg" data-open-palette>${ICO.palette} Personalizar cores agora</button>
 </div>
 <div class="card welcome" style="margin-bottom:18px">
 ${miaImg("lg")}
@@ -2813,7 +2809,7 @@ V.ajuda=()=>`
 <div class="row"><button class="btn" data-action="ticket">Enviar chamado</button><button class="btn secondary" data-dictate="ticket">${ICO.mic} Ditar</button></div></div>
 <div class="card"><div class="card-title">Canais de atendimento</div>
 <div class="list-item"><div class="grow"><strong>WhatsApp oficial</strong><span>${WHATSAPP_NUMERO_EXIBICAO} · Seg a sex, 8h às 18h</span></div><a class="btn sm" href="${getWhatsAppUrl()}" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
-<div class="list-item"><div class="grow"><strong>E-mail de suporte</strong><span>suporte@miajus.com.br</span></div><button class="btn secondary sm" data-toast="E-mail de suporte copiado">Copiar</button></div>
+<div class="list-item"><div class="grow"><strong>E-mail de suporte</strong><span>adv.miajus@gmail.com</span></div><button class="btn secondary sm" data-toast="E-mail de suporte copiado">Copiar</button></div>
 <div class="list-item"><div class="grow"><strong>Plantão telefônico</strong><span>${WHATSAPP_NUMERO_EXIBICAO}</span></div><a class="btn ghost sm" href="tel:+5511967495705">Ligar</a></div>
 </div>
 </div></div>`;
@@ -3073,7 +3069,7 @@ const lilac=cur.lilac??hexToHsl(PALETTES["Rosa, Azul"].primary)[0];
 const pink=cur.pink??hexToHsl(PALETTES["Rosa, Azul"].accent)[0];
 const curPrim=getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
 const curAcc=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-openDrawer(`<div class="drawer-head"><div><h2 style="font-size:18px">Paletas</h2><p class="small muted" style="margin-top:4px">A alteração vale para toda a interface e fica salva neste navegador</p></div><button class="btn ghost btn-icon" data-close aria-label="Fechar">${ICO.x}</button></div>
+openDrawer(`<div class="drawer-head"><div><h2 style="font-size:18px">Personalizar cores</h2><p class="small muted" style="margin-top:4px">A alteração vale para toda a interface e fica salva neste navegador</p></div><button class="btn ghost btn-icon" data-close aria-label="Fechar">${ICO.x}</button></div>
 <div class="drawer-body stack" style="gap:20px">
 <div><div class="card-title">Paletas</div><div class="palette-grid" style="margin-top:10px">${cards}</div></div>
 <div><div class="card-title">Ajuste fino</div><div class="card-sub">Ajuste o tom do lilás e do rosa e a intensidade das cores</div>
@@ -3085,7 +3081,7 @@ openDrawer(`<div class="drawer-head"><div><h2 style="font-size:18px">Paletas</h2
 </div></div>
 <div><div class="card-title">Exemplo de aplicação</div>
 <div class="preview-mini stack" style="margin-top:10px">
-<div class="row"><button class="btn-paleta" type="button">${ICO.palette} Paletas</button><span class="badge solid">${aiWrap('Selo de IA',false)}</span><button class="btn">Ação primária</button><button class="btn secondary">Secundária</button></div>
+<div class="row"><button class="btn-paleta" type="button">${ICO.palette} Personalizar cores</button><span class="badge solid">${aiWrap('Selo de IA',false)}</span><button class="btn">Ação primária</button><button class="btn secondary">Secundária</button></div>
 <p class="small">Prévia de um texto de apoio com as cores escolhidas.</p></div></div>
 </div>
 <div class="drawer-foot"><button class="btn secondary" id="btnRestaurar">Restaurar padrão</button><button class="btn" data-close>Concluir</button></div>`);
@@ -3277,7 +3273,7 @@ m[a]&&m[a]();
 /* ============ LOGIN (Sair) ============ */
 function showLogin(){
 const m=document.getElementById("content");
-m.innerHTML=`<div class="view" style="display:flex;justify-content:center;padding-top:40px"><div class="card" style="max-width:420px;width:100%;text-align:center">${miaImg("lg").replace('avatar-mia lg','avatar-mia lg" style="margin:0 auto')}<h2 style="margin-top:14px">Entrar na MiaJus</h2><p class="small muted">Use as credenciais de demonstração</p><div class="stack" style="margin-top:14px;text-align:left"><div class="field"><label for="lgEmail">E-mail</label><input class="input" id="lgEmail" value="camila@ferraznogueira.adv.br"></div><div class="field"><label for="lgPass">Senha</label><input class="input" id="lgPass" type="password" value="demo1234"></div><button class="btn" data-action="entrar">Entrar</button><p class="helper" style="text-align:center">Demonstração: camila@ferraznogueira.adv.br · demo1234</p></div></div></div>`;
+m.innerHTML=`<div class="view" style="display:flex;justify-content:center;padding-top:40px"><div class="card" style="max-width:420px;width:100%;text-align:center">${miaImg("lg").replace('avatar-mia lg','avatar-mia lg" style="margin:0 auto')}<h2 style="margin-top:14px">Entrar na MiaJus</h2><p class="small muted">Use as credenciais de demonstração</p><div class="stack" style="margin-top:14px;text-align:left"><div class="field"><label for="lgEmail">E-mail</label><input class="input" id="lgEmail" value="adv.miajus@gmail.com"></div><div class="field"><label for="lgPass">Senha</label><input class="input" id="lgPass" type="password" value="demo1234"></div><button class="btn" data-action="entrar">Entrar</button><p class="helper" style="text-align:center">Demonstração: adv.miajus@gmail.com · demo1234</p></div></div></div>`;
 document.querySelector(".sidebar").style.opacity=".6";
 }
 document.addEventListener("click",e=>{if(e.target.closest('[data-action="entrar"]')){document.querySelector(".sidebar").style.opacity="";go("painel")}});
@@ -5781,7 +5777,7 @@ window.__KC = { tela, calc, setAtual: function(v){ KATUAL = v; }, getAtual: func
 /* Aviso de versão: funciona mesmo com a página em cache (max-age=600 do GitHub Pages).
    Busca ver.txt com cache-buster e compara com a versão gravada neste arquivo. */
 (function(){
-  var VERSAO_LOCAL = "7cd7216afb";
+  var VERSAO_LOCAL = "3621820169";
   function depois(ms, fn){ setTimeout(fn, ms); }
   depois(1200, function(){
     fetch("ver.txt?t=" + Date.now(), {cache: "no-store"})
