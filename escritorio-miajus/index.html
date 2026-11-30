@@ -1479,6 +1479,7 @@ html[data-modo="claro"] body{background:var(--bg);color:var(--title)}
 <div class="rel">
 <button class="user-menu" id="userBtn" aria-haspopup="true"><img class="avatar-mia md" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='120'%20height='120'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%231C1C1F'/%3E%3Ctext%20x='50'%20y='68'%20font-family='Georgia,serif'%20font-size='46'%20font-weight='700'%20text-anchor='middle'%20fill='%235CCFD6'%3EMM%3C/text%3E%3C/svg%3E" alt="Dra. Marcela Melo Rodrigues"><span class="who"><strong>Dra. Marcela Melo Rodrigues</strong>OAB/SP 455.495</span></button>
 <div class="menu-pop hidden" id="userMenu">
+<button id="btnMinhaFoto" onclick="__trocarMinhaFoto()">Trocar minha foto</button>
 <button data-go="config">Configurações</button>
 <button data-go="admin">Administração de planos</button>
 <button data-go="ajuda">Ajuda e suporte</button>
@@ -8911,6 +8912,55 @@ window.__KC = { tela, calc, setAtual: function(v){ KATUAL = v; }, getAtual: func
         });
     }catch(e){ try{ toast('Não consegui guardar o arquivo','err'); }catch(x){} }
   };
+})();
+</script>
+
+<script id="dk-minha-foto">
+/* foto da usuária: fica salva no navegador e aparece no topo */
+(function(){
+  var KEY = 'miajus-minha-foto';
+  function aplica(){
+    try{
+      var f = localStorage.getItem(KEY);
+      if(!f) return;
+      document.querySelectorAll('#userBtn img, #userAvatar, .avatar-user').forEach(function(i){ i.src = f; });
+    }catch(e){}
+  }
+  window.__trocarMinhaFoto = function(){
+    var inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = function(){
+      var arq = inp.files && inp.files[0];
+      if(!arq) return;
+      var fr = new FileReader();
+      fr.onload = function(){
+        var img = new Image();
+        img.onload = function(){
+          /* recorta quadrado no centro e reduz para 256px */
+          var lado = Math.min(img.width, img.height);
+          var cv = document.createElement('canvas'); cv.width = cv.height = 256;
+          var ctx = cv.getContext('2d');
+          ctx.drawImage(img, (img.width-lado)/2, (img.height-lado)/2, lado, lado, 0, 0, 256, 256);
+          var dados = cv.toDataURL('image/jpeg', 0.86);
+          try{ localStorage.setItem(KEY, dados); }catch(e){}
+          aplica();
+          try{ toast('Foto atualizada', 'ok'); }catch(e){}
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(arq);
+    };
+    inp.click();
+  };
+  window.__limparMinhaFoto = function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  };
+  setTimeout(aplica, 400);
+  setTimeout(aplica, 1500);
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('#userBtn')) setTimeout(aplica, 100);
+  }, true);
 })();
 </script>
 </body>
