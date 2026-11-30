@@ -100,6 +100,20 @@ html.escuro .tema-sw .ts-knob{
 html.escuro .tema-sw .ts-ico:last-of-type{opacity:.95}
 html.claro .tema-sw .ts-ico:first-of-type{opacity:.95}
 
+/* celular: abas com 4 opções e topo apertado */
+@media(max-width:430px){
+  .top{padding-left:10px;padding-right:10px}
+  .marca b{font-size:13px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .marca span{font-size:9px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+  .mark{width:32px;height:32px}
+  .abas button{font-size:11px;padding:7px 2px;letter-spacing:-.01em}
+  .tema-sw{width:50px;height:29px}
+  .tema-sw .ts-knob{width:21px;height:21px}
+  html.escuro .tema-sw .ts-knob{transform:translateX(21px)}
+  .iconbtn{width:34px;height:34px}
+  .cfg-grade{grid-template-columns:1fr}
+}
+
 /* configuração */
 .cfg-sec{margin-bottom:14px}
 .cfg-sec h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);
