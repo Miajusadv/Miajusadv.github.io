@@ -1050,7 +1050,7 @@ table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: ce
 </script>
 <style>
 :root{
---bg:#1A1325;--surface:#2B1F3F;--primary:#B886DB;--accent:#F8BBD0;--text-light:#D8BFEA;--title:#F7F3FB;--divider:#7B4F9D;
+--bg:#1A1325;--surface:#2B1F3F;--primary:#B886DB;--accent:#F8BBD0;--text-light:#D8BFEA;--title:#F7F3FB;--divider:#7D235C;
 --primary-dark:#8E5FB8;--primary-soft:rgba(184,134,219,.16);--accent-soft:rgba(248,187,208,.18);
 --on-primary:#1A1325;--on-accent:#1A1325;--shadow:0 10px 30px -12px rgba(0,0,0,.55);
 --ok:#6FD9A6;--warn:#E8BE68;--danger:#E8788E;
@@ -1086,7 +1086,7 @@ a{color:var(--accent);text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:13px;transition:transform .15s,box-shadow .2s,background .2s;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:var(--on-primary)}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px -6px color-mix(in srgb,var(--primary) 70%,transparent)}
 .btn:active{transform:translateY(0)}
-.btn.secondary{background:transparent;color:var(--title);border-color:rgba(123,79,157,.45)}
+.btn.secondary{background:transparent;color:var(--title);border-color:rgba(125,35,92,.45)}
 .btn.secondary:hover{background:rgba(184,134,219,.12);box-shadow:none}
 .btn.ghost{background:transparent;color:var(--text-light);padding:6px 10px}
 .btn.ghost:hover{background:rgba(184,134,219,.12);box-shadow:none}
@@ -1097,7 +1097,7 @@ a{color:var(--accent);text-decoration:none}
 .btn-icon{width:34px;height:34px;padding:0;border-radius:10px}
 
 /* Cards */
-.card{background:var(--surface);border:1px solid rgba(123,79,157,.45);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.55);transition:box-shadow .25s,border-color .25s}
+.card{background:var(--surface);border:1px solid rgba(125,35,92,.45);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.55);transition:box-shadow .25s,border-color .25s}
 .card:hover{box-shadow:0 14px 36px -10px rgba(0,0,0,.6),0 0 0 1px rgba(184,134,219,.35),0 0 24px -4px rgba(184,134,219,.25)}
 .card-title{font-size:16px;font-weight:700;color:var(--title)}
 .card-sub{font-size:12px;color:var(--text-light);opacity:.8;margin-top:2px}
@@ -1105,13 +1105,13 @@ a{color:var(--accent);text-decoration:none}
 .eyebrow{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(248,187,208,.14);color:var(--accent);font-size:12px;font-weight:600}
 
 /* Badges & chips */
-.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(184,134,219,.16);color:var(--text-light);border:1px solid rgba(123,79,157,.5);white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(184,134,219,.16);color:var(--text-light);border:1px solid rgba(125,35,92,.5);white-space:nowrap}
 .badge.ok{color:var(--ok);border-color:rgba(111,217,166,.4);background:rgba(111,217,166,.1)}
 .badge.warn{color:var(--warn);border-color:rgba(232,190,104,.4);background:rgba(232,190,104,.1)}
 .badge.danger{color:var(--danger);border-color:rgba(232,120,142,.4);background:rgba(232,120,142,.1)}
 .badge.solid{background:var(--primary);color:var(--on-primary);border-color:transparent}
 .badge.accent{background:var(--accent);color:var(--on-accent);border-color:transparent}
-.chip{display:inline-flex;padding:6px 12px;border-radius:999px;border:1px solid rgba(123,79,157,.5);background:transparent;color:var(--text-light);cursor:pointer;font-size:12px;font-weight:600;transition:.15s}
+.chip{display:inline-flex;padding:6px 12px;border-radius:999px;border:1px solid rgba(125,35,92,.5);background:transparent;color:var(--text-light);cursor:pointer;font-size:12px;font-weight:600;transition:.15s}
 .chip:hover{border-color:var(--primary);color:var(--title)}
 .chip.active{background:var(--primary);color:var(--on-primary);border-color:transparent}
 
@@ -1130,11 +1130,11 @@ a{color:var(--accent);text-decoration:none}
 /* Forms */
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:12px;font-weight:600;color:var(--title)}
-.input,.select,.textarea{width:100%;background:rgba(0,0,0,.18);border:1px solid rgba(123,79,157,.5);border-radius:10px;padding:9px 12px;color:var(--title);outline:none;transition:border-color .15s,box-shadow .15s}
+.input,.select,.textarea{width:100%;background:rgba(0,0,0,.18);border:1px solid rgba(125,35,92,.5);border-radius:10px;padding:9px 12px;color:var(--title);outline:none;transition:border-color .15s,box-shadow .15s}
 .input:focus,.select:focus,.textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(248,187,208,.18)}
 .textarea{resize:vertical;min-height:80px}
 .helper{font-size:11px;color:var(--text-light);opacity:.75}
-.switch{position:relative;width:40px;height:22px;background:rgba(123,79,157,.5);border-radius:999px;cursor:pointer;border:none;transition:.2s;flex-shrink:0}
+.switch{position:relative;width:40px;height:22px;background:rgba(125,35,92,.5);border-radius:999px;cursor:pointer;border:none;transition:.2s;flex-shrink:0}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--title);transition:.2s}
 .switch[aria-checked="true"]{background:var(--primary)}
 .switch[aria-checked="true"]::after{transform:translateX(18px);background:var(--on-primary)}
@@ -1142,10 +1142,10 @@ a{color:var(--accent);text-decoration:none}
 input[type=checkbox]{accent-color:var(--primary);width:16px;height:16px}
 
 /* Tables */
-.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid rgba(123,79,157,.45);background:var(--surface)}
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid rgba(125,35,92,.45);background:var(--surface)}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;padding:11px 12px;background:rgba(123,79,157,.22);color:var(--title);font-weight:600;font-size:12px;white-space:nowrap}
-td{padding:11px 12px;border-top:1px solid rgba(123,79,157,.25);color:var(--text-light);vertical-align:middle}
+th{text-align:left;padding:11px 12px;background:rgba(125,35,92,.22);color:var(--title);font-weight:600;font-size:12px;white-space:nowrap}
+td{padding:11px 12px;border-top:1px solid rgba(125,35,92,.25);color:var(--text-light);vertical-align:middle}
 tbody tr:nth-child(even) td{background:rgba(0,0,0,.12)}
 tbody tr:hover td{background:rgba(184,134,219,.1)}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -1153,10 +1153,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 /* Layout */
 .app{display:flex;min-height:100vh}
-.sidebar{width:var(--sidebar-w);background:var(--surface);border-right:1px solid rgba(123,79,157,.45);position:fixed;top:0;left:0;bottom:0;display:flex;flex-direction:column;z-index:60;transition:transform .25s,width .25s;overflow:hidden}
+.sidebar{width:var(--sidebar-w);background:var(--surface);border-right:1px solid rgba(125,35,92,.45);position:fixed;top:0;left:0;bottom:0;display:flex;flex-direction:column;z-index:60;transition:transform .25s,width .25s;overflow:hidden}
 .sidebar.collapsed{width:76px}
 .sidebar.collapsed .nav-label,.sidebar.collapsed .brand-text,.sidebar.collapsed .group-title,.sidebar.collapsed .foot-text{display:none}
-.brand{padding:18px 18px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(123,79,157,.35)}
+.brand{padding:18px 18px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(125,35,92,.35)}
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
 .brand-text strong{font-size:18px;color:var(--title);font-weight:700}
 .brand-text span{font-size:11px;color:var(--text-light);opacity:.8}
@@ -1168,7 +1168,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .nav-item.active::before{content:"";position:absolute;left:-10px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--primary)}
 .nav-item svg{width:18px;height:18px;flex-shrink:0}
 .nav-item .pill-premium{margin-left:auto;font-size:9px;padding:2px 6px;border-radius:6px;background:var(--accent);color:var(--on-accent);font-weight:700}
-.sidebar-foot{padding:14px;border-top:1px solid rgba(123,79,157,.35);display:flex;gap:10px;align-items:center}
+.sidebar-foot{padding:14px;border-top:1px solid rgba(125,35,92,.35);display:flex;gap:10px;align-items:center}
 .foot-text{font-size:11px;line-height:1.35}
 .avatar-mia{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:center 22%;border:none;flex-shrink:0;background:var(--surface)}
 .avatar-mia.lg{width:76px;height:76px;border:3px solid var(--primary);object-position:center 20%;box-shadow:0 0 0 6px rgba(248,187,208,.18)}
@@ -1181,7 +1181,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 .main{margin-left:var(--sidebar-w);flex:1;min-width:0;transition:margin .25s;display:flex;flex-direction:column}
 .main.collapsed{margin-left:76px}
-.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid rgba(123,79,157,.4);flex-wrap:wrap}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid rgba(125,35,92,.4);flex-wrap:wrap}
 .search{position:relative;flex:1;min-width:220px;max-width:420px}
 .search input{padding-left:36px;padding-right:58px}
 .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-light)}
@@ -1209,7 +1209,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .view-head h1{font-size:26px;font-weight:700}
 .view-head p{font-size:13px;margin-top:4px;opacity:.85}
-.page-foot{margin-top:28px;padding-top:16px;border-top:1px solid rgba(123,79,157,.35);font-size:11px;color:var(--text-light);opacity:.75;text-align:center}
+.page-foot{margin-top:28px;padding-top:16px;border-top:1px solid rgba(125,35,92,.35);font-size:11px;color:var(--text-light);opacity:.75;text-align:center}
 
 /* Banner personalizar */
 .banner-paleta{position:relative;overflow:hidden;border-radius:var(--radius);padding:24px 26px;background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 35%,var(--surface)) 0%,color-mix(in srgb,var(--accent) 22%,var(--surface)) 100%);border:1px solid var(--accent);display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 0 30px -10px var(--accent-soft)}
@@ -1226,7 +1226,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .welcome{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .suggest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:6px}
 @media(max-width:800px){.suggest{grid-template-columns:1fr}}
-.suggest button{text-align:left;padding:12px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(123,79,157,.45);color:var(--title);cursor:pointer;font-size:13px;font-weight:600;transition:.15s;position:relative}
+.suggest button{text-align:left;padding:12px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(125,35,92,.45);color:var(--title);cursor:pointer;font-size:13px;font-weight:600;transition:.15s;position:relative}
 .suggest button:hover{border-color:var(--accent);box-shadow:0 0 16px -4px rgba(248,187,208,.4)}
 .suggest button small{display:block;font-weight:400;color:var(--text-light);opacity:.8;margin-top:3px;font-size:11px}
 
@@ -1239,13 +1239,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .kpi.tint{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 22%,var(--surface)),var(--surface))}
 
 /* Lists */
-.list-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(123,79,157,.25)}
+.list-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(125,35,92,.25)}
 .list-item:first-child{border-top:none}
 .list-item .grow strong{display:block;color:var(--title);font-size:13px}
 .list-item .grow span{font-size:12px;opacity:.8}
 
 /* Tabs */
-.tabs{display:flex;gap:4px;border-bottom:1px solid rgba(123,79,157,.4);margin-bottom:14px;overflow-x:auto}
+.tabs{display:flex;gap:4px;border-bottom:1px solid rgba(125,35,92,.4);margin-bottom:14px;overflow-x:auto}
 .tab{padding:10px 14px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text-light);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
 .tab.active{color:var(--title);border-bottom-color:var(--primary)}
 .tab:hover{color:var(--title)}
@@ -1255,9 +1255,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .overlay.open{display:block;animation:fade .2s}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);border-left:1px solid var(--divider);z-index:95;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px -10px rgba(0,0,0,.6)}
 .drawer.open{transform:translateX(0)}
-.drawer-head{padding:20px 22px;border-bottom:1px solid rgba(123,79,157,.35);display:flex;justify-content:space-between;gap:12px}
+.drawer-head{padding:20px 22px;border-bottom:1px solid rgba(125,35,92,.35);display:flex;justify-content:space-between;gap:12px}
 .drawer-body{padding:18px 22px;overflow-y:auto;flex:1}
-.drawer-foot{padding:14px 22px;border-top:1px solid rgba(123,79,157,.35);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.drawer-foot{padding:14px 22px;border-top:1px solid rgba(125,35,92,.35);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.97);width:min(560px,94vw);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--divider);border-radius:var(--radius);box-shadow:0 30px 80px -10px rgba(0,0,0,.75);z-index:100;opacity:0;pointer-events:none;transition:.2s;padding:22px}
 .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
 .modal h3{font-size:18px;margin-bottom:4px}
@@ -1282,35 +1282,35 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 /* Palette panel */
 .palette-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pal-card{position:relative;padding:12px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(123,79,157,.45);cursor:pointer;text-align:left;color:var(--title);transition:.15s}
+.pal-card{position:relative;padding:12px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(125,35,92,.45);cursor:pointer;text-align:left;color:var(--title);transition:.15s}
 .pal-card:hover{border-color:var(--accent)}
 .pal-card.active{border:2px solid var(--primary);box-shadow:0 0 18px -4px var(--primary-soft)}
 .pal-card .dots{display:flex;gap:5px;margin-bottom:8px}
 .pal-card .dots span{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
 .pal-card .pname{font-weight:700;font-size:13px}
 .pal-card .selo{position:absolute;top:8px;right:8px;font-size:10px;padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700}
-.preview-mini{padding:16px;border-radius:12px;background:var(--bg);border:1px solid rgba(123,79,157,.45)}
+.preview-mini{padding:16px;border-radius:12px;background:var(--bg);border:1px solid rgba(125,35,92,.45)}
 
 /* Tables utility */
 .scroll-x{overflow-x:auto}
 
 /* Kanban */
 .kanban{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto}
-.kcol{background:rgba(0,0,0,.14);border:1px solid rgba(123,79,157,.35);border-radius:var(--radius);padding:12px;min-height:260px}
+.kcol{background:rgba(0,0,0,.14);border:1px solid rgba(125,35,92,.35);border-radius:var(--radius);padding:12px;min-height:260px}
 .kcol h4{font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between}
-.kcard{background:var(--surface);border:1px solid rgba(123,79,157,.45);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;transition:.15s}
+.kcard{background:var(--surface);border:1px solid rgba(125,35,92,.45);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;transition:.15s}
 .kcard:hover{border-color:var(--accent)}
 .kcard strong{color:var(--title);font-size:13px;display:block}
 .kcard span{font-size:11px;opacity:.8}
 
 /* Editor */
-.editor-bar{position:sticky;top:0;z-index:30;background:var(--surface);border:1px solid rgba(123,79,157,.45);border-radius:var(--radius);padding:8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.editor-bar .sep{width:1px;height:24px;background:rgba(123,79,157,.5);margin:0 4px}
+.editor-bar{position:sticky;top:0;z-index:30;background:var(--surface);border:1px solid rgba(125,35,92,.45);border-radius:var(--radius);padding:8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.editor-bar .sep{width:1px;height:24px;background:rgba(125,35,92,.5);margin:0 4px}
 .tbtn{min-width:30px;height:30px;padding:0 7px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text-light);cursor:pointer;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .tbtn:hover{background:rgba(184,134,219,.16);color:var(--title)}
 .tbtn.on{background:var(--primary);color:var(--on-primary)}
 .tbtn svg{width:15px;height:15px}
-.tsel{height:30px;border-radius:8px;background:rgba(0,0,0,.2);border:1px solid rgba(123,79,157,.5);color:var(--title);padding:0 6px;font-size:12px}
+.tsel{height:30px;border-radius:8px;background:rgba(0,0,0,.2);border:1px solid rgba(125,35,92,.5);color:var(--title);padding:0 6px;font-size:12px}
 .doc{background:#FBF9F4;color:#1B1B1F;font-family:Georgia,serif;border-radius:10px;padding:48px 56px;min-height:560px;outline:none;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);font-size:15px;line-height:1.7;max-width:820px;margin:18px auto}
 .doc h1,.doc h2,.doc h3{color:#1B1B1F}
 .doc blockquote{border-left:3px solid #888;padding-left:12px;color:#444;margin:10px 0}
@@ -1319,7 +1319,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .dictate.open{display:block}
 .meter{height:8px;background:rgba(0,0,0,.3);border-radius:999px;overflow:hidden;width:180px}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s}
-.jur{border:1px solid rgba(123,79,157,.45);border-radius:12px;padding:14px;background:rgba(0,0,0,.14);margin-bottom:10px}
+.jur{border:1px solid rgba(125,35,92,.45);border-radius:12px;padding:14px;background:rgba(0,0,0,.14);margin-bottom:10px}
 .jur h5{margin:0 0 4px;color:var(--title);font-size:13px}
 .jur p{font-size:12px;line-height:1.55}
 
@@ -1327,7 +1327,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .chat{display:flex;flex-direction:column;gap:14px}
 .msg{display:flex;gap:10px;align-items:flex-start;max-width:88%}
 .msg.user{align-self:flex-end;flex-direction:row-reverse}
-.bubble{background:rgba(0,0,0,.2);border:1px solid rgba(123,79,157,.4);padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.6}
+.bubble{background:rgba(0,0,0,.2);border:1px solid rgba(125,35,92,.4);padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.6}
 .msg.user .bubble{background:color-mix(in srgb,var(--primary) 30%,var(--surface));color:var(--title)}
 .chat-input{display:flex;gap:8px;margin-top:14px;align-items:center}
 
@@ -1358,7 +1358,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .dcard .icon-tile svg{width:22px;height:22px}
 
 /* Visual law locked */
-.locked-wrap{position:relative;min-height:540px;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(123,79,157,.45)}
+.locked-wrap{position:relative;min-height:540px;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(125,35,92,.45)}
 .locked-bg{filter:blur(5px);opacity:.55;padding:24px;pointer-events:none}
 .locked-overlay{position:absolute;inset:0;background:rgba(26,19,37,.72);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
 .halo{position:relative;display:inline-block}
@@ -1398,10 +1398,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 /* Prompt / chat list */
 .conv{padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid transparent}
-.conv:hover,.conv.active{background:rgba(184,134,219,.1);border-color:rgba(123,79,157,.5)}
+.conv:hover,.conv.active{background:rgba(184,134,219,.1);border-color:rgba(125,35,92,.5)}
 
 /* Ajuda */
-.faq-item{border-bottom:1px solid rgba(123,79,157,.3);padding:12px 0}
+.faq-item{border-bottom:1px solid rgba(125,35,92,.3);padding:12px 0}
 .faq-item strong{color:var(--title);display:block;margin-bottom:4px;font-size:13px}
 
 /* Responsive */
@@ -1440,7 +1440,7 @@ const MIA_FOTO_URL = "./mia-miajus.png";
 <nav class="nav" id="nav"></nav>
 <div class="sidebar-foot">
 <div id="footMia"></div>
-<div class="foot-text">Suporte<br><a href="mailto:suporte@miajus.com.br">suporte@miajus.com.br</a><br><a href="https://wa.me/5511966061396?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MiaJus%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">(11) 96606-1396</a></div>
+<div class="foot-text">Suporte<br><a href="mailto:suporte@miajus.com.br">suporte@miajus.com.br</a><br><a href="https://wa.me/5511967495705?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MiaJus%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">(11) 96749-5705</a></div>
 </div>
 </aside>
 
@@ -1455,11 +1455,11 @@ const MIA_FOTO_URL = "./mia-miajus.png";
 </div>
 <label class="toggle-inline"><button class="switch" id="webToggleTop" role="switch" aria-checked="false" aria-label="Busca na internet"></button><span>Busca na internet <span class="demo-tag" title="Função simulada para fins de demonstração neste protótipo">DEMO</span></span></label>
 <button class="btn secondary sm" id="btnDestacarIA">✦ Destacar IA</button>
-<button class="btn-paleta" id="btnPaletaTop" aria-label="Personalizar cores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.6-9-7.6Z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg>Personalizar cores</button>
+
 <span class="plan-badge">Plano Escritório</span>
 <button class="btn-icon ghost bell rel" id="btnBell" aria-label="Notificações">🔔<span class="dot"></span></button>
 <div class="rel">
-<button class="user-menu" id="userBtn" aria-haspopup="true"><img class="avatar-mia md" src="" alt="Usuária"><span class="who"><strong>Dra. Camila Ferraz</strong>OAB/SP 312.445</span></button>
+<button class="user-menu" id="userBtn" aria-haspopup="true"><img class="avatar-mia md" src="" alt="Usuária"><span class="who"><strong>Dra. Marcela Melo Rodrigues</strong>OAB/SP 455.495</span></button>
 <div class="menu-pop hidden" id="userMenu">
 <button data-go="config">Configurações</button>
 <button data-go="admin">Administração de planos</button>
@@ -1479,13 +1479,13 @@ const MIA_FOTO_URL = "./mia-miajus.png";
 <aside class="drawer" id="drawer" aria-label="Detalhes"></aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 <div class="toasts" id="toasts"></div>
-<button class="fab-paleta tip" id="fabPaleta" data-tip="Personalizar cores" aria-label="Personalizar cores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.6-9-7.6Z"/></svg></button>
+<button class="fab-paleta tip" id="fabPaleta" data-tip="Paletas" aria-label="Paletas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.6-9-7.6Z"/></svg></button>
 <button class="fab-wa" id="fabWa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></button>
 <div class="wa-panel" id="waPanel">
 <strong style="color:var(--title)">Fale com a equipe MiaJus</strong>
 <p class="small muted" style="margin:6px 0 6px">Atendimento em horário comercial, de segunda a sexta, das 8h às 18h.</p>
-<p class="small" style="margin-bottom:12px;font-weight:600"><a href="https://wa.me/5511966061396?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MiaJus%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">(11) 96606-1396</a></p>
-<a class="btn" id="btnWaPanelLink" style="width:100%" href="https://wa.me/5511966061396?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MiaJus%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">Abrir WhatsApp</a>
+<p class="small" style="margin-bottom:12px;font-weight:600"><a href="https://wa.me/5511967495705?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MiaJus%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">(11) 96749-5705</a></p>
+<a class="btn" id="btnWaPanelLink" style="width:100%" href="https://wa.me/5511967495705?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MiaJus%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">Abrir WhatsApp</a>
 </div>
 <div class="dictate" id="dictate" role="region" aria-label="Ditado por voz"></div>
 <input type="file" id="fileInput" class="hidden" accept=".xlsx,.csv,.pdf,.docx,.txt,.html,.md">
@@ -2193,8 +2193,8 @@ const MIA_FOTO_URL = "./mia-miajus.png";
 </script>
 <script>
 /* ============ WHATSAPP & DEMO ============ */
-const WHATSAPP_NUMERO = "5511966061396";
-const WHATSAPP_NUMERO_EXIBICAO = "(11) 96606-1396";
+const WHATSAPP_NUMERO = "5511967495705";
+const WHATSAPP_NUMERO_EXIBICAO = "(11) 96749-5705";
 const WHATSAPP_MENSAGEM_PADRAO = "Olá! Vim pelo site da MiaJus e gostaria de saber mais sobre os planos.";
 function getWhatsAppUrl(msg = WHATSAPP_MENSAGEM_PADRAO) {
   return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
@@ -2231,7 +2231,7 @@ const ICON_GLOBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const ICON_CHART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg>';
 
 const CLIENTS_PF = [
-{nome:"Maria Aparecida Souza Lima",doc:"412.876.930-15",contato:"(11) 98124-5501",cidade:"São Paulo",area:"Cível e Família",proc:1,tipo:"PF"},
+{nome:"Maria Aparecida Souza Lima",doc:"412.876.930-15",contato:"(11) 96749-5705",cidade:"São Paulo",area:"Cível e Família",proc:1,tipo:"PF"},
 {nome:"João Batista Ferreira",doc:"308.554.721-08",contato:"(11) 97412-8830",cidade:"São Bernardo do Campo",area:"Trabalhista",proc:1,tipo:"PF"},
 {nome:"Ana Paula Rodrigues Menezes",doc:"529.103.846-70",contato:"(11) 96305-9922",cidade:"Santo André",area:"Família",proc:1,tipo:"PF"}
 ];
@@ -2326,15 +2326,15 @@ dano:[
 
 /* ============ PALETTES & THEME ============ */
 const PALETTES = {
-"Lilás e Rosa":{bg:"#1A1325",surface:"#2B1F3F",primary:"#B886DB",accent:"#F8BBD0",text:"#D8BFEA",title:"#F7F3FB",divider:"#7B4F9D"},
-"Amarelo":{bg:"#1F1A0E",surface:"#2E2714",primary:"#E8C468",accent:"#F6E3A8",text:"#E6D9B8",title:"#FBF7E8",divider:"#8A7333"},
-"Azul":{bg:"#0F1724",surface:"#1B2739",primary:"#6FA8DC",accent:"#A8D8F0",text:"#BFD4E8",title:"#F2F8FD",divider:"#3D6489"},
-"Cinza":{bg:"#1A1A1C",surface:"#272729",primary:"#A8A8B0",accent:"#D8D8DE",text:"#C4C4CA",title:"#F5F5F7",divider:"#55555C"},
-"Preto":{bg:"#0A0A0B",surface:"#141416",primary:"#B886DB",accent:"#F8BBD0",text:"#C9C9D0",title:"#FAFAFB",divider:"#3A3A40"},
-"Grafite Neon":{bg:"#121214",surface:"#1C1C1F",primary:"#5CCFD6",accent:"#D62A96",text:"#BFBFC6",title:"#F4F4F4",divider:"#3A3A40"},
-"Neon Claro":{bg:"#F4F4F4",surface:"#FFFFFF",primary:"#0B7F89",accent:"#A81B75",text:"#3A3A3A",title:"#121212",divider:"#D0D0D0"}
+"Rosa, Azul":{bg:"#0F0F11",surface:"#1C1C1F",primary:"#B886DB",accent:"#D62A96",text:"#A9A9B2",title:"#F4F4F7",divider:"#7D235C",azul:"#6FA8DC"},
+"Preto":{bg:"#0A0A0B",surface:"#141416",primary:"#B886DB",accent:"#F8BBD0",text:"#C9C9D0",title:"#FAFAFB",divider:"#3A3A40",azul:"#6FA8DC"},
+"Lilás e Rosa":{bg:"#1A1325",surface:"#2B1F3F",primary:"#B886DB",accent:"#F8BBD0",text:"#D8BFEA",title:"#F7F3FB",divider:"#7D235C",azul:"#6FA8DC"},
+"Amarelo":{bg:"#1F1A0E",surface:"#2E2714",primary:"#E8C468",accent:"#F6E3A8",text:"#E6D9B8",title:"#FBF7E8",divider:"#8A7333",azul:"#6FA8DC"},
+"Azul":{bg:"#0F1724",surface:"#1B2739",primary:"#6FA8DC",accent:"#A8D8F0",text:"#BFD4E8",title:"#F2F8FD",divider:"#3D6489",azul:"#6FA8DC"},
+"Cinza":{bg:"#1A1A1C",surface:"#272729",primary:"#A8A8B0",accent:"#D8D8DE",text:"#C4C4CA",title:"#F5F5F7",divider:"#55555C",azul:"#6FA8DC"},
+"Grafite Neon":{bg:"#121214",surface:"#1C1C1F",primary:"#5CCFD6",accent:"#D62A96",text:"#BFBFC6",title:"#F4F4F4",divider:"#3A3A40",azul:"#4C9BC4"}
 };
-const DEFAULT_THEME = {palette:"Grafite Neon",lilac:null,pink:null,intensity:100};
+const DEFAULT_THEME = {palette:"Rosa, Azul",lilac:null,pink:null,intensity:100};
 const STORE_KEY = "miajus_tema";
 const theme = window.skipStore(STORE_KEY, {...DEFAULT_THEME});
 
@@ -2350,8 +2350,8 @@ function alpha(hex,a){const[r,g,b]=hexToRgb(hex);return`rgba(${r},${g},${b},${a}
 function aplicarTema(paleta){
 const root=document.documentElement.style;
 const t=theme.get();
-const pal=paleta||PALETTES[t.palette]||PALETTES["Lilás e Rosa"];
-const base=PALETTES["Lilás e Rosa"];
+const pal=paleta||PALETTES[t.palette]||PALETTES["Rosa, Azul"];
+const base=PALETTES["Rosa, Azul"];
 let primary=pal.primary, accent=pal.accent;
 if(t.lilac!==null&&t.lilac!==undefined&&(t.palette==="Lilás e Rosa")){const[,s,l]=hexToHsl(base.primary);primary=hslToHex(t.lilac,Math.max(.2,s*(t.intensity/100)*1.1),l)}
 if(t.pink!==null&&t.pink!==undefined&&(t.palette==="Lilás e Rosa")){const[,s,l]=hexToHsl(base.accent);accent=hslToHex(t.pink,Math.max(.2,s*(t.intensity/100)*1.1),l)}
@@ -2416,12 +2416,12 @@ ${bannerDemoHtml}
 <div class="banner-paleta" style="margin-bottom:18px">
 <div class="ico">${ICO.palette}</div>
 <div class="grow"><h2>Deixe a MiaJus com a sua cara</h2><p>Escolha entre cinco paletas ou ajuste o tom do lilás e do rosa</p></div>
-<button class="btn lg" data-open-palette>${ICO.palette} Personalizar cores agora</button>
+<button class="btn lg" data-open-palette>${ICO.palette} Escolher paleta</button>
 </div>
 <div class="card welcome" style="margin-bottom:18px">
 ${miaImg("lg")}
 <div class="grow" style="min-width:240px">
-<span class="eyebrow">Bom dia, Dra. Camila Ferraz</span>
+<span class="eyebrow">Bom dia, Dra. Marcela Melo Rodrigues</span>
 <h2 style="font-size:20px;margin-top:8px">Você tem 6 prazos nos próximos 7 dias</h2>
 <p class="muted small" style="margin-top:4px">A Mia já revisou as publicações de hoje e separou o que merece atenção primeiro.</p>
 <div class="suggest">
@@ -2654,7 +2654,7 @@ ${[...CLIENTS_PF,...CLIENTS_PJ].map((c,i)=>`<tr><td><strong style="color:var(--t
 <div class="card-title" style="font-size:13px">Histórico do cliente</div>
 <div class="list-item"><div class="grow"><strong>Contestação juntada aos autos</strong><span>Há 2 dias · Processo 1002345-67.2026.8.26.0100</span></div></div>
 <div class="list-item"><div class="grow"><strong>Procuração ad judicia assinada</strong><span>14/10/2026 · Cláusula ad judicia et extra</span></div></div>
-<div class="field"><label for="obsCli">Observações internas</label><textarea class="textarea" id="obsCli">Cliente prefere contato pelo WhatsApp (11) 98124-5501 no período da tarde. Atendimento conduzido pela Dra. Camila Ferraz.</textarea><span class="helper">Anotações visíveis apenas à equipe do escritório.</span></div>
+<div class="field"><label for="obsCli">Observações internas</label><textarea class="textarea" id="obsCli">Cliente prefere contato pelo WhatsApp (11) 96749-5705 no período da tarde. Atendimento conduzido pela Dra. Marcela Melo Rodrigues.</textarea><span class="helper">Anotações visíveis apenas à equipe do escritório.</span></div>
 <div class="row"><button class="btn secondary sm" data-dictate="cliente">${ICO.mic} Ditar observação</button><button class="btn sm" data-toast="Observações salvas">Salvar</button></div>
 </div></div>
 </div>`;
@@ -2736,8 +2736,8 @@ V.config=()=>`
 <div class="field"><label>CNPJ</label><input class="input" value="38.741.902/0001-55"></div>
 <div class="field"><label>Endereço</label><input class="input" value="Av. Paulista, 1754, 11º andar – Bela Vista, São Paulo/SP"></div></div>
 <div class="card stack"><div class="card-title">Equipe e permissões</div><div class="card-sub">Defina quem pode ver financeiro e editar peças</div>
-<div class="list-item"><div class="grow"><strong>Dra. Camila Ferraz</strong><span>Sócia fundadora · OAB/SP 312.445</span></div><span class="badge ok">Administradora</span></div>
-<div class="list-item"><div class="grow"><strong>Dr. Rafael Nogueira</strong><span>Sócio coordenador · OAB/SP 287.109</span></div><span class="badge">Advogado sênior</span></div>
+<div class="list-item"><div class="grow"><strong>Dra. Marcela Melo Rodrigues</strong><span>Fundadora · OAB/SP 455.495</span></div><span class="badge ok">Administradora</span></div>
+<div class="list-item"><div class="grow"><strong></strong><span>Sócio coordenador · OAB/SP 455.495</span></div><span class="badge">Advogado sênior</span></div>
 <div class="list-item"><div class="grow"><strong>Beatriz Alcantara</strong><span>Assistente jurídica · estagiária OAB</span></div><span class="badge">Estagiária</span></div></div>
 </div>
 <div class="grid g2" style="margin-bottom:16px">
@@ -2801,7 +2801,7 @@ V.ajuda=()=>`
 <div class="card"><div class="card-title">Canais de atendimento</div>
 <div class="list-item"><div class="grow"><strong>WhatsApp oficial</strong><span>${WHATSAPP_NUMERO_EXIBICAO} · Seg a sex, 8h às 18h</span></div><a class="btn sm" href="${getWhatsAppUrl()}" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
 <div class="list-item"><div class="grow"><strong>E-mail de suporte</strong><span>suporte@miajus.com.br</span></div><button class="btn secondary sm" data-toast="E-mail de suporte copiado">Copiar</button></div>
-<div class="list-item"><div class="grow"><strong>Plantão telefônico</strong><span>${WHATSAPP_NUMERO_EXIBICAO}</span></div><a class="btn ghost sm" href="tel:+5511966061396">Ligar</a></div>
+<div class="list-item"><div class="grow"><strong>Plantão telefônico</strong><span>${WHATSAPP_NUMERO_EXIBICAO}</span></div><a class="btn ghost sm" href="tel:+5511967495705">Ligar</a></div>
 </div>
 </div></div>`;
 
@@ -2851,7 +2851,7 @@ V.editor=()=>`
 <h2>III – DOS PEDIDOS</h2>
 <p>Ante o exposto, requer a citação da Ré, a total procedência da ação para condenar à devolução da quantia com juros e correção monetária, bem como à condenação em danos morais e honorários sucumbenciais de 20%.</p>
 <p>São Paulo, 10 de novembro de 2026.</p>
-<p style="text-align:center;margin-top:30px">______________________________<br>Dra. Camila Ferraz — OAB/SP 312.445<br>Dr. Rafael Nogueira — OAB/SP 287.109</p>
+<p style="text-align:center;margin-top:30px">______________________________<br>Dra. Marcela Melo Rodrigues — OAB/SP 455.495</p>
 </div></div>
 <aside class="card" id="iaPanel" style="position:sticky;top:90px">
 <div class="row between"><strong style="color:var(--title)">Sugestão da Mia</strong>${AI('',true)}</div>
@@ -3056,11 +3056,11 @@ function openModal(html){const m=document.getElementById("modal");m.innerHTML=ht
 function openPalette(){
 const cur=theme.get();
 const cards=Object.keys(PALETTES).map(n=>{const p=PALETTES[n];const active=cur.palette===n;return`<button class="pal-card ${active?'active':''}" data-pal="${n}">${active?'<span class="selo">Ativa</span>':''}<div class="dots">${[p.bg,p.surface,p.primary,p.accent,p.divider].map(c=>`<span style="background:${c}"></span>`).join("")}</div><div class="pname">${n}</div></button>`}).join("");
-const lilac=cur.lilac??hexToHsl(PALETTES["Lilás e Rosa"].primary)[0];
-const pink=cur.pink??hexToHsl(PALETTES["Lilás e Rosa"].accent)[0];
+const lilac=cur.lilac??hexToHsl(PALETTES["Rosa, Azul"].primary)[0];
+const pink=cur.pink??hexToHsl(PALETTES["Rosa, Azul"].accent)[0];
 const curPrim=getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
 const curAcc=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-openDrawer(`<div class="drawer-head"><div><h2 style="font-size:18px">Personalizar cores</h2><p class="small muted" style="margin-top:4px">A alteração vale para toda a interface e fica salva neste navegador</p></div><button class="btn ghost btn-icon" data-close aria-label="Fechar">${ICO.x}</button></div>
+openDrawer(`<div class="drawer-head"><div><h2 style="font-size:18px">Paletas</h2><p class="small muted" style="margin-top:4px">A alteração vale para toda a interface e fica salva neste navegador</p></div><button class="btn ghost btn-icon" data-close aria-label="Fechar">${ICO.x}</button></div>
 <div class="drawer-body stack" style="gap:20px">
 <div><div class="card-title">Paletas</div><div class="palette-grid" style="margin-top:10px">${cards}</div></div>
 <div><div class="card-title">Ajuste fino</div><div class="card-sub">Ajuste o tom do lilás e do rosa e a intensidade das cores</div>
@@ -3072,7 +3072,7 @@ openDrawer(`<div class="drawer-head"><div><h2 style="font-size:18px">Personaliza
 </div></div>
 <div><div class="card-title">Exemplo de aplicação</div>
 <div class="preview-mini stack" style="margin-top:10px">
-<div class="row"><button class="btn-paleta" type="button">${ICO.palette} Personalizar cores</button><span class="badge solid">${aiWrap('Selo de IA',false)}</span><button class="btn">Ação primária</button><button class="btn secondary">Secundária</button></div>
+<div class="row"><button class="btn-paleta" type="button">${ICO.palette} Paletas</button><span class="badge solid">${aiWrap('Selo de IA',false)}</span><button class="btn">Ação primária</button><button class="btn secondary">Secundária</button></div>
 <p class="small">Prévia de um texto de apoio com as cores escolhidas.</p></div></div>
 </div>
 <div class="drawer-foot"><button class="btn secondary" id="btnRestaurar">Restaurar padrão</button><button class="btn" data-close>Concluir</button></div>`);
@@ -3211,11 +3211,11 @@ openDrawer(`<div class="drawer-head"><div><span class="eyebrow">${p.tribunal} ·
 }
 function procTab(t,p){
 if(t==="Capa")return`<div class="grid g2"><div class="card"><div class="helper">Classe Processual</div><strong style="color:var(--title)">${p.classe||"Procedimento Comum Cível"}</strong></div><div class="card"><div class="helper">Tribunal / Vara</div><strong style="color:var(--title)">${p.tribunal} · Foro de Origem</strong></div><div class="card"><div class="helper">Último andamento</div><strong style="color:var(--title)">${p.andamento}</strong></div><div class="card"><div class="helper">Próximo prazo</div><span class="badge ${p.status}">${p.prazo}</span></div></div>`;
-if(t==="Partes")return`<div class="list-item"><div class="grow"><strong>${p.cliente}</strong><span>Cliente patrocinado · Dra. Camila Ferraz e Dr. Rafael Nogueira</span></div></div><div class="list-item"><div class="grow"><strong>${p.parte}</strong><span>Parte contrária nos autos</span></div></div>`;
+if(t==="Partes")return`<div class="list-item"><div class="grow"><strong>${p.cliente}</strong><span>Cliente patrocinado · Dra. Marcela Melo Rodrigues e </span></div></div><div class="list-item"><div class="grow"><strong>${p.parte}</strong><span>Parte contrária nos autos</span></div></div>`;
 if(t==="Andamentos")return`<div class="tl"><div class="tl-item"><strong>${p.andamento}</strong><span>${p.prazo}</span></div><div class="tl-item"><strong>Certidão de publicação no DJE</strong><span>04/11/2026</span></div><div class="tl-item"><strong>Distribuição do feito</strong><span>15/02/2026</span></div></div>`;
 if(t==="Documentos")return`<div class="list-item"><div class="grow"><strong>Petição_Inicial_Protocolada.pdf</strong><span>v1 · 15/02/2026</span></div><button class="btn secondary sm" data-toast="Arquivo baixado">Baixar</button></div><div class="list-item"><div class="grow"><strong>Procuracao_e_Documentos.pdf</strong><span>v1 · 15/02/2026</span></div><button class="btn secondary sm" data-toast="Arquivo baixado">Baixar</button></div>`;
 if(t==="Anotações")return`<div class="field"><label for="pNota">Anotação do processo</label><textarea class="textarea" id="pNota" placeholder="Ex.: aguardar manifestação da perícia e conferir prazo"></textarea><span class="helper">Visível apenas à equipe do escritório.</span></div><div class="row" style="margin-top:10px"><button class="btn secondary sm" data-dictate="cliente">${ICO.mic} Ditar</button><button class="btn sm" data-toast="Anotação salva">Salvar</button></div>`;
-if(t==="IA")return`<div class="card" style="margin-bottom:12px"><div class="row between"><strong style="color:var(--title)">Converse com o processo com a Mia ${DEMO_TAG}</strong>${AI('',true)}</div><p class="small" style="margin-top:8px">Resumo inteligente dos autos ${p.cnj}. Patrocinado: ${p.cliente} × ${p.parte}. O próximo prazo limite é ${p.prazo}. Faça perguntas diretamente sobre o histórico processual.</p></div><div class="chat" style="margin-bottom:10px"><div class="msg">${miaImg("md")}<div class="bubble">Olá, Dra. Camila! Analisei este processo. Qual tese ou prazo você quer detalhar agora?</div></div></div><div class="chat-input"><input class="input grow" placeholder="Pergunte sobre o processo (ex: teses cabíveis)"><button class="btn sm" data-toast="Pergunta enviada à Mia">Enviar ${DEMO_TAG}</button><button class="btn secondary btn-icon" data-dictate="chat" aria-label="Ditar">${ICO.mic}</button></div>`;
+if(t==="IA")return`<div class="card" style="margin-bottom:12px"><div class="row between"><strong style="color:var(--title)">Converse com o processo com a Mia ${DEMO_TAG}</strong>${AI('',true)}</div><p class="small" style="margin-top:8px">Resumo inteligente dos autos ${p.cnj}. Patrocinado: ${p.cliente} × ${p.parte}. O próximo prazo limite é ${p.prazo}. Faça perguntas diretamente sobre o histórico processual.</p></div><div class="chat" style="margin-bottom:10px"><div class="msg">${miaImg("md")}<div class="bubble">Olá, Dra. Marcela! Analisei este processo. Qual tese ou prazo você quer detalhar agora?</div></div></div><div class="chat-input"><input class="input grow" placeholder="Pergunte sobre o processo (ex: teses cabíveis)"><button class="btn sm" data-toast="Pergunta enviada à Mia">Enviar ${DEMO_TAG}</button><button class="btn secondary btn-icon" data-dictate="chat" aria-label="Ditar">${ICO.mic}</button></div>`;
 return""}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-ptab]");if(!t)return;document.querySelectorAll("[data-ptab]").forEach(x=>x.classList.toggle("active",x===t));const idx=PROC.findIndex(()=>true);document.getElementById("pBody").innerHTML=procTab(t.dataset.ptab,PROC[currentProcIdx()]);});
 function currentProcIdx(){const h=document.querySelector("#drawer .cnj");if(!h)return 0;return PROC.findIndex(p=>p.cnj===h.textContent)}
@@ -3233,7 +3233,7 @@ exportCal:()=>{const txt="BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:R�
 exportIcal:()=>{dl(new Blob(["BEGIN:VCALENDAR\nEND:VCALENDAR"],{type:"text/calendar"}),"prazos.ics");toast("Arquivo iCal (.ics) baixado","ok")},
 novaPecaIA:()=>{go("editor");toast("Peça gerada com IA a partir de modelo de exemplo")},
 editarPeca:()=>{editorTitle=el.dataset.title;go("editor")},
-abrirContrato:()=>{openDrawer(`<div class="drawer-head"><div><span class="eyebrow">Modelo</span><h2 style="font-size:18px;margin-top:8px">${CONTRATOS[+el.dataset.idx]}</h2></div><button class="btn ghost btn-icon" data-close>${ICO.x}</button></div><div class="drawer-body stack"><div class="field"><label for="cOutorg">Outorgante</label><input class="input" id="cOutorg" value="Maria Aparecida Souza Lima"></div><div class="field"><label for="cOutorgado">Outorgado</label><input class="input" id="cOutorgado" value="Dra. Camila Ferraz — OAB/SP 312.445"></div><div class="field"><label for="cPode">Poderes</label><textarea class="textarea" id="cPode">Foro em geral, com cláusula ad judicia et extra para propor e acompanhar ações no TJSP.</textarea></div><label class="row small"><input type="checkbox" checked> Incluir cláusula de honorários contratuais</label><label class="row small"><input type="checkbox"> Incluir cláusula de confidencialidade</label><div class="card" style="background:var(--bg)"><div class="helper">Prévia do instrumento</div><p class="small" style="margin-top:6px">Pelo presente instrumento, <mark class="km-hl">Maria Aparecida Souza Lima</mark>, CPF 412.876.930-15, nomeia e constitui <mark class="km-hl">Dra. Camila Ferraz</mark>, OAB/SP 312.445, para representá-la com poderes de foro em geral.</p><div class="row" style="margin-top:8px">${aiWrap('<span class="badge">Análise de cláusulas de risco</span>',false)} ${aiWrap('<span class="badge">Extração de dados</span>',false)}</div></div></div><div class="drawer-foot"><button class="btn secondary" data-toast="Contrato baixado em DOCX">Baixar</button><button class="btn" data-close data-toast="Contrato salvo">Salvar</button></div>`)},
+abrirContrato:()=>{openDrawer(`<div class="drawer-head"><div><span class="eyebrow">Modelo</span><h2 style="font-size:18px;margin-top:8px">${CONTRATOS[+el.dataset.idx]}</h2></div><button class="btn ghost btn-icon" data-close>${ICO.x}</button></div><div class="drawer-body stack"><div class="field"><label for="cOutorg">Outorgante</label><input class="input" id="cOutorg" value="Maria Aparecida Souza Lima"></div><div class="field"><label for="cOutorgado">Outorgado</label><input class="input" id="cOutorgado" value="Dra. Marcela Melo Rodrigues — OAB/SP 455.495"></div><div class="field"><label for="cPode">Poderes</label><textarea class="textarea" id="cPode">Foro em geral, com cláusula ad judicia et extra para propor e acompanhar ações no TJSP.</textarea></div><label class="row small"><input type="checkbox" checked> Incluir cláusula de honorários contratuais</label><label class="row small"><input type="checkbox"> Incluir cláusula de confidencialidade</label><div class="card" style="background:var(--bg)"><div class="helper">Prévia do instrumento</div><p class="small" style="margin-top:6px">Pelo presente instrumento, <mark class="km-hl">Maria Aparecida Souza Lima</mark>, CPF 412.876.930-15, nomeia e constitui <mark class="km-hl">Dra. Marcela Melo Rodrigues</mark>, OAB/SP 455.495, para representá-la com poderes de foro em geral.</p><div class="row" style="margin-top:8px">${aiWrap('<span class="badge">Análise de cláusulas de risco</span>',false)} ${aiWrap('<span class="badge">Extração de dados</span>',false)}</div></div></div><div class="drawer-foot"><button class="btn secondary" data-toast="Contrato baixado em DOCX">Baixar</button><button class="btn" data-close data-toast="Contrato salvo">Salvar</button></div>`)},
 voltarPecas:()=>go("pecas"),
 iaEditor:()=>{runIA("Gerar",document.getElementById("docArea"))},
 expCSV:()=>{const rows=FIN_LINES.map(f=>[f.desc,f.cliente,f.tipo,f.valor,f.venc,f.status].join(";")).join("\n");dl(new Blob(["Descrição;Cliente;Tipo;Valor;Vencimento;Status\n"+rows],{type:"text/csv"}),"financeiro.csv");toast("Planilha CSV exportada","ok")},
@@ -4687,17 +4687,18 @@ function pal(){
 /* folha branca: os visuais vão para a peça, então o desenho usa
    sempre fundo claro e tinta escura, independente do tema do app */
 const PAPEL = '#FFFFFF', TINTA = '#1E0F19', APOIO = '#5F5F5F';
-const COR1 = '#8B5FB0', COR2 = '#2A6FA8', COR3 = '#C2547E', COR4 = '#B8860B';
+const COR1 = '#B886DB', COR2 = '#2A6FA8', COR3 = '#C2547E', COR4 = '#B8860B';
 
 /* ---------- estado ---------- */
 const VK_KEY = 'miajus-visuallaw';
 let VK = null;
 try{ VK = JSON.parse(localStorage.getItem(VK_KEY) || 'null'); }catch(e){ VK = null; }
-if(!VK || typeof VK !== 'object') VK = {texto:'', tipo:'timeline', titulo:'', cor:'violeta'};
+if(!VK || typeof VK !== 'object') VK = {texto:'', tipo:'timeline', titulo:'', cor:'magenta'};
 function vkSalva(){
   try{ localStorage.setItem(VK_KEY, JSON.stringify(VK)); }catch(e){}
 }
 const CORES = {
+  magenta: {nome:'Magenta', a:'#D62A96', b:'#B886DB'},
   violeta: {nome:'Violeta', a:'#8B5FB0', b:'#C2547E'},
   azul:    {nome:'Azul',    a:'#2A6FA8', b:'#5FA8D8'},
   rosa:    {nome:'Rosa',    a:'#C2547E', b:'#E88BB4'},

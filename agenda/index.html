@@ -20,38 +20,42 @@
    Agenda & Caderno — estilos (mobile-first, iPad friendly)
    ============================================================ */
 :root{
-  --bg:#FBF8FC;
-  --surface:#FFFFFF;
-  --surface-2:#F6F1F9;
-  --paper:#FFFDFB;
-  --campo:#FFF3F6;
-  --text:#241C2E;
-  --text-soft:#6B5F78;
-  --border:#EDE3F0;
-  --accent:#D56090;
-  --lilac:#8B6BB1;
-  --amber:#F4C563;
-  --green:#5F9E72;
-  --blue:#4E8CB5;
-  --grad:linear-gradient(140deg,#8B6BB1,#C24A7D);
-  --btn-grad:linear-gradient(140deg,#8160A8,#B84571);
-  --accent-ink:#B84571;
-  --shadow:0 10px 30px rgba(80,50,100,.10);
+  --bg:#0F0F11;
+  --surface:#1C1C1F;
+  --surface-2:#242427;
+  --paper:#1C1C1F;
+  --campo:#242427;
+  --text:#F4F4F7;
+  --text-soft:#A9A9B2;
+  --border:#2C2C2C;
+  --border-pink:#7D235C;
+  --accent:#D62A96;
+  --accent-lt:#EE6FB8;
+  --lilac:#B886DB;
+  --amber:#E8BE68;
+  --green:#24D165;
+  --blue:#6FA8DC;
+  --grad:linear-gradient(140deg,#B886DB,#D62A96);
+  --btn-grad:linear-gradient(140deg,#A81B75,#D62A96);
+  --accent-ink:#EE6FB8;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
   --r:16px;
 }
 html.dark{
-  --bg:#191122;
-  --surface:#241830;
-  --surface-2:#2E2040;
-  --paper:#211729;
-  --campo:#2A1D36;
-  --text:#F3ECF7;
-  --text-soft:#B5A7C4;
-  --border:#3A2B4C;
-  --accent:#EE8AB4;
-  --accent-ink:#F2A7C6;
-  --lilac:#C4A6E0;
-  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --bg:#0F0F11;
+  --surface:#1C1C1F;
+  --surface-2:#242427;
+  --paper:#1C1C1F;
+  --campo:#242427;
+  --text:#F4F4F7;
+  --text-soft:#A9A9B2;
+  --border:#2C2C2C;
+  --border-pink:#7D235C;
+  --accent:#D62A96;
+  --accent-lt:#EE6FB8;
+  --accent-ink:#EE6FB8;
+  --lilac:#B886DB;
+  --shadow:0 10px 30px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -110,7 +114,7 @@ main{padding:14px 14px 90px;max-width:1240px;margin:0 auto}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:10px 12px}
+.stat{background:var(--surface);border:1px solid var(--border-pink);border-radius:13px;padding:10px 12px}
 .stat b{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.2}
 .stat span{font-size:11px;color:var(--text-soft);font-weight:600;letter-spacing:.02em}
 .stat.hot b{color:var(--accent-ink)}
@@ -120,7 +124,7 @@ main{padding:14px 14px 90px;max-width:1240px;margin:0 auto}
 .seg{display:flex;background:var(--surface-2);border-radius:10px;padding:3px;gap:2px}
 .seg button{padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--text-soft)}
 .seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.07)}
-.nav{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:17px;color:var(--text-soft);border:1px solid var(--border);background:var(--surface)}
+.nav{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:17px;color:var(--text-soft);border:1px solid var(--border-pink);background:var(--surface)}
 .nav.txt{width:auto;padding:0 10px;font-size:12.5px;font-weight:600}
 #agLabel{font-weight:700;font-size:13.5px;margin-right:auto;letter-spacing:-.01em;text-transform:none}
 #agLabel::first-letter{text-transform:uppercase}
@@ -173,7 +177,7 @@ main{padding:14px 14px 90px;max-width:1240px;margin:0 auto}
 .insight{
   display:flex;gap:9px;align-items:flex-start;
   font-size:13px;line-height:1.45;padding:9px 12px;border-radius:12px;
-  border:1px solid var(--border);background:var(--surface);
+  border:1px solid var(--border-pink);background:var(--surface);
 }
 .insight .ii{
   flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
@@ -1850,7 +1854,7 @@ const hora = e => (e.tipo || '') + (e.hora ? ' às ' + e.hora : '') + (e.process
 
 /* ---------- boot ---------- */
 function iniciar(){
-  aplicarTema(store.get(K_TEMA, 'claro'));
+  aplicarTema(store.get(K_TEMA, 'escuro'));
   renderAgenda();
   renderNotas();
   const aba = store.get('agc-aba', 'agenda');

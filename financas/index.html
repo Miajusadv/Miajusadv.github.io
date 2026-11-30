@@ -18,23 +18,20 @@
 <style>
 /* ===================== tema ===================== */
 :root{
-  --bg:#F7F2FC; --surface:#FFFFFF; --surface2:#FBF7FD; --surface3:#F1E8FA;
-  --text:#231A2E; --soft:#6A5C7A; --border:#E7DAF2;
-  --accent:#C2547E; --lilac:#8B5FB0; --azul:#2A6FA8;
-  --green:#3E8560; --red:#C0395A; --amber:#B8860B;
-  --green-bg:#E8F5EC; --red-bg:#FCE9EE; --amber-bg:#FDF3DC; --blue-bg:#E8F1FA;
-  --btn-grad:linear-gradient(140deg,#8160A8,#B84571);
-  --shadow:0 10px 30px rgba(80,50,100,.10);
-  --r:16px;
+  --bg:#0F0F11; --surface:#1C1C1F; --surface2:#242427; --surface3:#2C2C30;
+  --text:#F4F4F7; --soft:#A9A9B2; --border:#2C2C2C;
+  --accent:#D62A96; --lilac:#B886DB; --azul:#6FA8DC;
+  --green:#24D165; --red:#F0768E; --amber:#E8BE68;
+  --green-bg:#123723; --red-bg:#3D1B26; --amber-bg:#3A2F14; --blue-bg:#152A3E;
 }
 html.escuro{
-  --bg:#171021; --surface:#211731; --surface2:#2A1F3C; --surface3:#332546;
-  --text:#F2ECFA; --soft:#B4A6C6; --border:#3A2B4C;
-  --accent:#F0A0C0; --lilac:#C4A6E0; --azul:#8FBEE6;
-  --green:#7FD3A2; --red:#F598AE; --amber:#F0C667;
-  --green-bg:#1E3D2C; --red-bg:#43202C; --amber-bg:#3E3218; --blue-bg:#1D2F44;
-  --btn-grad:linear-gradient(140deg,#8E6BB6,#C2557F);
-  --shadow:0 10px 30px rgba(0,0,0,.4);
+  --bg:#0F0F11; --surface:#1C1C1F; --surface2:#242427; --surface3:#2C2C30;
+  --text:#F4F4F7; --soft:#A9A9B2; --border:#2C2C2C;
+  --accent:#EE6FB8; --lilac:#B886DB; --azul:#6FA8DC;
+  --green:#24D165; --red:#F0768E; --amber:#E8BE68;
+  --green-bg:#123723; --red-bg:#3D1B26; --amber-bg:#3A2F14; --blue-bg:#152A3E;
+  --btn-grad:linear-gradient(140deg,#A81B75,#D62A96);
+  --shadow:0 10px 30px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -370,12 +367,12 @@ function carregar(){
   var d = null;
   try{ d = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){ d = null; }
   if(!d || !d.lanc){
-    d = {cfg:{tema:'claro', saldo0:0, seed:1, ref:isoHoje().slice(0,7)}, lanc: semear()};
+    d = {cfg:{tema:'escuro', saldo0:0, seed:1, ref:isoHoje().slice(0,7)}, lanc: semear()};
     gravar(d);
     return d;
   }
   d.cfg = d.cfg || {}; d.lanc = d.lanc || [];
-  if(!d.cfg.tema) d.cfg.tema = 'claro';
+  if(!d.cfg.tema) d.cfg.tema = 'escuro';
   return d;
 }
 function gravar(db){ try{ localStorage.setItem(K, JSON.stringify(db || DB)); }catch(e){ toast('Não consegui salvar (memória cheia)'); } }
@@ -935,7 +932,7 @@ document.getElementById('mForm').addEventListener('click', function(e){
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape') fecharForm(); });
 
 /* ---------- início ---------- */
-aplicarTema(DB.cfg.tema || 'claro');
+aplicarTema(DB.cfg.tema || 'escuro');
 render();
 </script>
 </body>
