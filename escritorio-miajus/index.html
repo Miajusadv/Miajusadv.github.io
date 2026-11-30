@@ -2799,7 +2799,7 @@ V.editor=()=>`
 <button class="tbtn" data-ins="link" data-tip="Link">🔗</button><button class="tbtn" data-ins="table" data-tip="Tabela">▦</button><button class="tbtn" data-ins="hr" data-tip="Linha horizontal">—</button><button class="tbtn" data-ins="jur" data-tip="Citação de jurisprudência">§J</button><button class="tbtn" data-ins="foot" data-tip="Nota de rodapé">¹</button><button class="tbtn" data-ins="proc" data-tip="Número do processo">CNJ</button><button class="tbtn" data-ins="img" data-tip="Imagem">🖼</button>
 <button class="tbtn" data-sym="§">§</button><button class="tbtn" data-sym="°">°</button><button class="tbtn" data-sym="ª">ª</button><button class="tbtn" data-sym="º">º</button><button class="tbtn" data-sym="art. ">art.</button>
 <span class="sep"></span>
-<button class="tbtn" data-cmd="copy" data-tip="Copiar">Copiar</button><button class="tbtn" data-cmd="cut" data-tip="Recortar">Recortar</button><button class="tbtn" data-cmd="paste" data-tip="Colar">Colar</button><button class="tbtn" data-cmd="dup" data-tip="Duplicar">Duplicar</button><button class="tbtn" data-cmd="plain" data-tip="Exportar texto puro">Texto puro</button>
+<button class="tbtn" onclick="__jfParaDocumento()" data-tip="Jurisprudência">Jurisprudência</button><button class="tbtn" onclick="__jfParaDocumento('ia')" data-tip="Buscar com IA">IA</button><button class="tbtn" onclick="__jfParaDocumento('web')" data-tip="Buscar na web">Web</button><span class="sep"></span> <button class="tbtn" data-cmd="copy" data-tip="Copiar">Copiar</button><button class="tbtn" data-cmd="cut" data-tip="Recortar">Recortar</button><button class="tbtn" data-cmd="paste" data-tip="Colar">Colar</button><button class="tbtn" data-cmd="dup" data-tip="Duplicar">Duplicar</button><button class="tbtn" data-cmd="plain" data-tip="Exportar texto puro">Texto puro</button>
 <span class="sep"></span>
 <button class="tbtn" data-dl="docx" data-tip="Baixar DOCX">DOCX</button><button class="tbtn" data-dl="pdf" data-tip="Baixar PDF">PDF</button><button class="tbtn" data-dl="txt" data-tip="Baixar TXT">TXT</button><button class="tbtn" data-dl="html" data-tip="Baixar HTML">HTML</button><button class="tbtn" data-dl="md" data-tip="Baixar Markdown">MD</button><button class="tbtn" data-cmd="print" data-tip="Imprimir">Imprimir</button>
 <span class="sep"></span>
@@ -2807,7 +2807,7 @@ V.editor=()=>`
 <button class="tbtn has-ai" data-dictate="doc" style="position:relative" title="Ditado por voz funciona no Google Chrome e navegadores compatíveis">${ICO.mic} Ditado${AI('',false)} <span class="demo-tag" style="font-size:9px;padding:1px 5px" title="Funciona nativamente no Chrome">DEMO*</span></button>
 <label class="toggle-inline" style="margin-left:6px"><button class="switch" role="switch" aria-checked="${webOn}" data-web></button><span>Busca na internet <span class="demo-tag" style="font-size:9px;padding:1px 5px">DEMO</span></span></label>
 </div>
-<div class="card" style="margin-top:12px;padding:10px 14px;border-color:rgba(248,187,208,.35);font-size:12px">${ICO.palette.replace('<svg','<svg style="width:16px;height:16px;vertical-align:middle;color:var(--accent)"')} Peças e contratos seguem o padrão forense, sem cores. Para recursos visuais, use o <a href="#" data-go="pesquisa">Visual Law</a>.</div>
+<div class="card" style="margin-top:12px;padding:10px 14px;border-color:rgba(248,187,208,.35);font-size:12px">${ICO.palette.replace('<svg','<svg style="width:16px;height:16px;vertical-align:middle;color:var(--accent)"')} Peças e contratos seguem o padrão forense do escritório.</div>
 <div class="grid" style="grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start">
 <div><div class="doc" id="docArea" contenteditable="true" spellcheck="true">
 <h1 style="text-align:center;font-size:20px">EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA 2ª VARA CÍVEL DO FORO CENTRAL DE SÃO PAULO/SP</h1>
@@ -4084,7 +4084,7 @@ function kTextoPlano(html){
   return d.innerText || d.textContent || '';
 }
 
-/* ---------- monta a folha visual law ---------- */
+/* ---------- monta a folha da peça ---------- */
 function kFolha(doc){
   const blocos = doc.blocos.map(b =>
     (b.h ? '<div class="dk-sech">' + b.h + '</div>' : '') + b.t).join('');
@@ -4977,7 +4977,7 @@ function make(){
  '<div class="cs-head"><div class="grow"><h2>Editor de contratos</h2><small>Folha ampliada · edição direta na folha rosa clarinho</small></div><button class="primary" data-cs="close">Fechar</button></div>'+
  '<div class="cs-tools">'+
  '<button data-cs="import">Importar arquivo</button><button data-cs="word">Exportar Word</button><button data-cs="txt">Exportar TXT</button><button data-cs="pdf">Exportar PDF</button>'+
- '<button data-cs="copy">Copiar</button><button data-cs="paste">Colar</button>'+
+ '<button data-cs="copy">Copiar</button><button data-cs="paste">Colar</button><button data-cs-jf="1" onclick="__jfParaContrato()">Jurisprudência</button><button data-cs-jf="ia" onclick="__jfParaContrato(\'ia\')">Buscar com IA</button><button data-cs-jf="web" onclick="__jfParaContrato(\'web\')">Buscar na web</button>'+
  '<label>Texto <input type="color" id="csInk" value="'+atual.tinta+'" title="Cor do texto"></label>'+
  '<label>Destaque <input type="color" id="csMark" value="'+atual.destaque+'" title="Cor do destaque"></label>'+
  '<label>Folha <input type="color" id="csPaper" value="'+atual.folha+'" title="Cor da folha"></label>'+
@@ -5028,6 +5028,431 @@ window.__contratoAbrir=open;window.__contratoStudio={open,close,mia,importFile};
 
 </script>
 
+<script id="juris-nas-pecas">
+/* ============================================================
+   JURISPRUDÊNCIA DENTRO DE PEÇAS, CONTRATOS E DOCUMENTOS
+
+   Pedido da Marcela (30/11): em toda peça e documento,
+     - um botão de jurisprudência;
+     - busca na web e busca com IA;
+     - ao finalizar, a fonte da pesquisa aparece no documento.
+
+   Como funciona (e o que ele NÃO faz):
+     - a busca na web abre os portais oficiais com o termo já copiado.
+       Não existe busca automática de julgados sem API paga, e o
+       navegador não pode ler o site de outro domínio.
+     - a busca com IA trabalha sobre o acervo que ela salvou e sobre
+       o texto da própria peça: encontra o trecho, classifica o tema e
+       sugere o argumento. Não inventa número de processo nem ementa.
+     - toda referência usada entra numa lista e vira, ao final, um
+       bloco "Fontes consultadas" dentro do documento.
+   ============================================================ */
+(function(){
+'use strict';
+
+var KEY_ACERVO = 'miajus-juris-acervo';
+var KEY_FONTES = 'miajus-juris-fontes-peca';
+
+function q(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function toastJ(m,t){
+  try{ if(typeof toast==='function') toast(m,t||'ok'); else if(typeof K_toast==='function') K_toast(m,t||'ok'); }catch(e){}
+}
+function acervo(){
+  try{ return JSON.parse(localStorage.getItem(KEY_ACERVO)||'[]'); }catch(e){ return []; }
+}
+function fontes(){
+  try{ return JSON.parse(localStorage.getItem(KEY_FONTES)||'[]'); }catch(e){ return []; }
+}
+function gravaFontes(a){
+  try{ localStorage.setItem(KEY_FONTES, JSON.stringify(a.slice(0,60))); }catch(e){}
+}
+
+/* qual documento está aberto no momento */
+var ALVO = {tipo:'peca', nome:'', id:'', texto:''};
+
+function textoDoAlvo(){
+  try{
+    if(ALVO.tipo === 'ca'){
+      var e = q('caBody') || document.querySelector('.cs-paper') || document.querySelector('#caPaper');
+      return e ? (e.innerText || '') : '';
+    }
+    if(ALVO.tipo === 'doc'){
+      var d = q('dcOut') || q('dcBody') || document.querySelector('.doc-body');
+      return d ? (d.innerText || '') : '';
+    }
+    var s = q('kmOut') || document.querySelector('#kmOut');
+    return s ? (s.innerText || '') : '';
+  }catch(e){ return ''; }
+}
+
+/* ============================================================ FONTES */
+function fontesOficiais(){
+  return [
+    {id:'stj', nome:'STJ — Jurisprudência', url:'https://scon.stj.jus.br/SCON/pesquisar.jsp'},
+    {id:'tjsp', nome:'TJSP — Consulta de julgados', url:'https://esaj.tjsp.jus.br/cjsg/consultaCompleta.do?f=1'},
+    {id:'eproc', nome:'TJSP — eproc', url:'https://eproc1g.tjsp.jus.br/eproc/externo_controlador.php?acao=jurisprudencia@jurisprudencia/pesquisar'},
+    {id:'tjmg', nome:'TJMG — Jurisprudência', url:'https://www5.tjmg.jus.br/jurisprudencia/formEspelhoAcordao.do'},
+    {id:'tjrj', nome:'TJRJ — Consulta', url:'https://www3.tjrj.jus.br/ejuris/consultajurisprudencia.xhtml'},
+    {id:'stf', nome:'STF — Jurisprudência', url:'https://jurisprudencia.stf.jus.br/pages/search'}
+  ];
+}
+
+/* termos bons para buscar: tira as palavras vazias */
+function termos(txt){
+  var lixo = ('de da do das dos a o as os e em no na nos nas por para com que um uma uns umas ' +
+    'ao aos à às se sua seu suas seus pelo pela pelos pelas como mais menos sobre entre ' +
+    'não sim já foi ser são está estão este esta esse essa aquele aquela').split(' ');
+  var m = {};
+  (txt||'').toLowerCase()
+    .replace(/[^\wáàâãéêíóôõúüç\s-]/gi,' ')
+    .split(/\s+/)
+    .forEach(function(p){
+      if(p.length < 4) return;
+      if(lixo.indexOf(p) >= 0) return;
+      m[p] = (m[p]||0) + 1;
+    });
+  return Object.keys(m).sort(function(a,b){ return m[b]-m[a]; }).slice(0,8);
+}
+
+/* ============================================================ PAINEL */
+function painelHtml(){
+  var txt = textoDoAlvo();
+  var ts = termos(txt);
+  var sug = ts.slice(0,4).join(' ');
+  var minhas = fontes();
+  var lista = minhas.length
+    ? minhas.map(function(f,i){
+        return '<div class="jf-item"><div><b>' + esc(f.nome) + '</b>' +
+          (f.termo ? '<div class="jf-small">termo: ' + esc(f.termo) + '</div>' : '') +
+          '</div><button class="jf-x" onclick="__jfRemoverFonte(' + i + ')">remover</button></div>';
+      }).join('')
+    : '<div class="jf-small">Nenhuma fonte incluída ainda. O documento sai sem a lista de fontes.</div>';
+
+  return '' +
+  '<div class="jf-head">' +
+    '<div><h3>Jurisprudência e pesquisa</h3>' +
+    '<p class="jf-small">Busque, confira a fonte e inclua no documento. A lista vai para o fim do texto.</p></div>' +
+    '<button class="jf-x" onclick="__jfFechar()" aria-label="Fechar">✕</button>' +
+  '</div>' +
+
+  '<div class="jf-bloco">' +
+    '<label class="jf-lab" for="jfTermo">Termo de busca</label>' +
+    '<div class="jf-linha">' +
+      '<input id="jfTermo" class="jf-input" value="' + esc(sug) + '" placeholder="Ex.: prescrição honorários, inventário, doação em vida">' +
+      '<button class="jf-btn prim" onclick="__jfBuscarWeb()">Buscar na web</button>' +
+    '</div>' +
+    '<div class="jf-small" style="margin-top:6px">Abre o portal oficial em outra aba com o termo já copiado.</div>' +
+    '<div class="jf-fontes">' +
+      fontesOficiais().map(function(f){
+        return '<button class="jf-chip" onclick="__jfAbrir(\'' + f.id + '\')">' + esc(f.nome.split(' — ')[0]) + '</button>';
+      }).join('') +
+    '</div>' +
+  '</div>' +
+
+  '<div class="jf-bloco">' +
+    '<div class="jf-lab">Buscar com IA no acervo e no texto da peça</div>' +
+    '<button class="jf-btn" onclick="__jfBuscarIA()">Analisar e sugerir</button>' +
+    '<div id="jfIA" class="jf-saida"></div>' +
+  '</div>' +
+
+  '<div class="jf-bloco">' +
+    '<div class="jf-lab">Fontes deste documento</div>' +
+    '<div id="jfMinhas">' + lista + '</div>' +
+    '<div class="jf-linha" style="margin-top:10px">' +
+      '<input id="jfFonteNome" class="jf-input" placeholder="Fonte: ex. STJ, REsp 1.762.408/RS">' +
+      '<button class="jf-btn" onclick="__jfAddFonte()">Incluir</button>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="jf-rodape">' +
+    '<button class="jf-btn" onclick="__jfFechar()">Fechar</button>' +
+    '<button class="jf-btn prim" onclick="__jfIncluirNoTexto()">Inserir fontes no documento</button>' +
+  '</div>';
+}
+
+function abrir(tipo, nome){
+  ALVO.tipo = tipo;
+  ALVO.nome = nome || '';
+  ALVO.texto = textoDoAlvo();
+  var box = q('jfPainel');
+  if(!box){
+    box = document.createElement('div');
+    box.id = 'jfPainel';
+    document.body.appendChild(box);
+  }
+  box.className = 'jf-painel';
+  box.innerHTML = painelHtml();
+  box.style.display = 'block';
+  setTimeout(function(){ var t = q('jfTermo'); if(t) t.focus(); }, 60);
+}
+function fechar(){
+  var b = q('jfPainel');
+  if(b) b.style.display = 'none';
+}
+
+/* ============================================================ AÇÕES */
+function abrirPortal(id){
+  var f = null;
+  fontesOficiais().forEach(function(x){ if(x.id === id) f = x; });
+  if(!f) return;
+  var t = (q('jfTermo')||{}).value || '';
+  if(t){
+    try{ if(navigator.clipboard) navigator.clipboard.writeText(t); }catch(e){}
+  }
+  window.open(f.url, '_blank', 'noopener');
+  toastJ('Termo copiado. Cole na consulta oficial.');
+}
+
+function buscarWeb(){
+  var t = (q('jfTermo')||{}).value || '';
+  if(!t){ toastJ('Digite um termo para buscar','err'); return; }
+  /* o STJ é o primeiro destino porque concentra os recursos repetitivos */
+  try{ if(navigator.clipboard) navigator.clipboard.writeText(t); }catch(e){}
+  window.open('https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=' + encodeURIComponent(t),
+              '_blank','noopener');
+  toastJ('Abrindo o STJ com o termo. Copie o número do julgado e inclua abaixo.');
+}
+
+/* IA local: analisa o texto e o acervo, sem inventar ementa */
+function buscarIA(){
+  var box = q('jfIA');
+  if(!box) return;
+  var txt = textoDoAlvo();
+  var t = ((q('jfTermo')||{}).value || '').toLowerCase();
+  var minhas = acervo();
+  var achados = minhas.filter(function(x){
+    var alvo = [x.titulo,x.ementa,x.tribunal,x.fonte].join(' ').toLowerCase();
+    return t && alvo.indexOf(t) >= 0;
+  });
+
+  /* palavras-chave do texto que aparecem na peça */
+  var ts = termos(txt);
+  var temas = {
+    'alimentos':['alimento','pensão','guarda','filho','menor'],
+    'sucessões':['inventário','herança','herdeiro','testamento','sucessão','espólio','doação','usufruto'],
+    'divórcio':['divórcio','separação','partilha','união estável','regime de bens'],
+    'honorários':['honorário','sucumbência','contratual'],
+    'prescrição':['prescrição','prescreve','prazo'],
+    'contratos':['contrato','cláusula','rescisão','inadimplemento']
+  };
+  var temaDetectado = [];
+  Object.keys(temas).forEach(function(k){
+    if(temas[k].some(function(p){ return txt.toLowerCase().indexOf(p) >= 0; })) temaDetectado.push(k);
+  });
+
+  var html = '';
+  if(achados.length){
+    html += '<div class="jf-ok"><b>' + achados.length + ' referência(s) do seu acervo</b> batem com o termo.</div>';
+    html += achados.slice(0,4).map(function(x){
+      return '<div class="jf-item"><div><b>' + esc(x.titulo) + '</b>' +
+        '<div class="jf-small">' + esc(x.tribunal||'') + ' · ' + esc((x.ementa||'').slice(0,160)) + '</div></div>' +
+        '<button class="jf-x" onclick="__jfAddFonte(\'' + esc(x.titulo).replace(/'/g,'') + '\')">usar</button></div>';
+    }).join('');
+  } else {
+    html += '<div class="jf-small">Nenhuma referência do seu acervo para <b>' + esc(t||'—') + '</b>. ' +
+            'Use a busca na web e inclua a fonte conferida.</div>';
+  }
+
+  if(temaDetectado.length){
+    html += '<div class="jf-small" style="margin-top:10px">O texto trata de <b>' +
+            temaDetectado.join(', ') + '</b>. Vale buscar julgado sobre ' +
+            (temaDetectado[0] === 'sucessões' ? 'inventário e doação em vida' :
+             temaDetectado[0] === 'alimentos' ? 'fixação e revisão de alimentos' :
+             temaDetectado[0] === 'honorários' ? 'honorários e prescrição' :
+             temaDetectado[0] === 'prescrição' ? 'prazo prescricional aplicável' :
+             temaDetectado[0] === 'divórcio' ? 'partilha e regime de bens' : 'cláusulas e rescisão') + '.</div>';
+  }
+  if(ts.length){
+    html += '<div class="jf-small" style="margin-top:6px">Palavras fortes do documento: ' +
+            esc(ts.slice(0,6).join(', ')) + '.</div>';
+  }
+  html += '<div class="jf-aviso">A IA aqui organiza o que você escreveu e o que você salvou. ' +
+          'Ela não cria número de processo nem ementa: a conferência é sempre na fonte oficial.</div>';
+  box.innerHTML = html;
+}
+
+function addFonte(nome){
+  var campo = q('jfFonteNome');
+  var v = nome || (campo ? campo.value : '');
+  v = String(v||'').trim();
+  if(!v){ toastJ('Escreva o nome da fonte','err'); return; }
+  var a = fontes();
+  if(a.some(function(f){ return f.nome === v; })){ toastJ('Essa fonte já está na lista'); return; }
+  a.push({nome:v, termo:((q('jfTermo')||{}).value||''), quando:new Date().toLocaleDateString('pt-BR')});
+  gravaFontes(a);
+  if(campo) campo.value = '';
+  var box = q('jfPainel');
+  if(box){ box.innerHTML = painelHtml(); }
+  toastJ('Fonte incluída');
+}
+function removerFonte(i){
+  var a = fontes(); a.splice(i,1); gravaFontes(a);
+  var box = q('jfPainel'); if(box) box.innerHTML = painelHtml();
+}
+function listaFontesHtml(){
+  var a = fontes();
+  if(!a.length) return '';
+  return '<div class="jf-no-texto"><b>Fontes consultadas</b><ul>' +
+    a.map(function(f){
+      return '<li>' + esc(f.nome) + (f.quando ? ' <span style="opacity:.7">(' + esc(f.quando) + ')</span>' : '') + '</li>';
+    }).join('') + '</ul>' +
+    '<div style="margin-top:6px;font-size:11px;opacity:.75">Referências conferidas nas fontes oficiais. ' +
+    'Confirme número, data e inteiro teor antes de citar.</div></div>';
+}
+
+/* insere o bloco de fontes no fim do documento */
+function incluirNoTexto(){
+  var bloco = listaFontesHtml();
+  if(!bloco){ toastJ('Inclua pelo menos uma fonte primeiro','err'); return; }
+
+  if(ALVO.tipo === 'peca'){
+    var out = q('kmOut');
+    if(!out){ toastJ('Abra uma peça primeiro','err'); return; }
+    var anterior = out.querySelector('.jf-no-texto');
+    if(anterior) anterior.remove();
+    out.insertAdjacentHTML('beforeend', bloco);
+    toastJ('Fontes incluídas na peça');
+  } else if(ALVO.tipo === 'ca'){
+    var paper = q('caBody') || document.querySelector('.cs-paper');
+    if(paper){
+      var ant = paper.querySelector('.jf-no-texto');
+      if(ant) ant.remove();
+      paper.insertAdjacentHTML('beforeend', bloco);
+      toastJ('Fontes incluídas no contrato');
+    }
+  } else {
+    var d = q('dcOut') || q('dcBody');
+    if(d){
+      var a2 = d.querySelector('.jf-no-texto');
+      if(a2) a2.remove();
+      d.insertAdjacentHTML('beforeend', bloco);
+      toastJ('Fontes incluídas no documento');
+    }
+  }
+  fechar();
+}
+
+/* ============================================================ CSS */
+var css = document.createElement('style');
+css.id = 'jf-css';
+css.textContent = [
+'.jf-painel{position:fixed;right:18px;top:70px;width:min(430px,calc(100vw - 24px));z-index:9000;',
+' background:var(--surface,#1C1C1F);color:var(--title,#F4F4F7);border:1px solid var(--divider,#7D235C);',
+' border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);padding:16px;display:none;',
+' max-height:calc(100vh - 100px);overflow:auto;font-size:13px;line-height:1.5}',
+'.jf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}',
+'.jf-head h3{margin:0;font-size:15px}',
+'.jf-small{font-size:11.5px;opacity:.78;margin:2px 0 0}',
+'.jf-bloco{margin-bottom:16px}',
+'.jf-lab{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;',
+' opacity:.7;margin-bottom:7px}',
+'.jf-linha{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap}',
+'.jf-input{flex:1;min-width:150px;padding:9px 11px;border-radius:9px;font:inherit;',
+' border:1px solid var(--divider-soft,rgba(128,128,128,.4));background:var(--surface-2,#242427);color:inherit}',
+'.jf-btn{padding:9px 13px;border-radius:9px;border:1px solid var(--divider,#7D235C);',
+' background:var(--surface-2,#242427);color:inherit;font:inherit;font-weight:700;cursor:pointer}',
+'.jf-btn.prim{background:var(--primary,#0B7F89);border-color:transparent;color:#fff}',
+'.jf-btn:hover{filter:brightness(1.12)}',
+'.jf-fontes{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}',
+'.jf-chip{padding:6px 10px;border-radius:999px;border:1px solid var(--divider-soft,rgba(128,128,128,.4));',
+' background:none;color:inherit;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}',
+'.jf-chip:hover{border-color:var(--primary,#0B7F89)}',
+'.jf-x{background:none;border:0;color:inherit;opacity:.7;cursor:pointer;font-size:13px;padding:2px 5px}',
+'.jf-x:hover{opacity:1}',
+'.jf-item{display:flex;justify-content:space-between;gap:9px;align-items:flex-start;',
+' padding:9px 11px;border-radius:9px;background:var(--surface-2,#242427);margin-bottom:7px}',
+'.jf-ok{background:rgba(11,127,137,.16);border:1px solid rgba(11,127,137,.4);border-radius:9px;',
+' padding:8px 11px;margin-bottom:9px;font-size:12px}',
+'.jf-aviso{margin-top:11px;padding:9px 11px;border-radius:9px;background:rgba(232,190,104,.13);',
+' border:1px solid rgba(232,190,104,.35);font-size:11.5px}',
+'.jf-saida:empty{display:none}',
+'.jf-saida{margin-top:10px}',
+'.jf-rodape{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--divider-soft,rgba(128,128,128,.3));padding-top:12px}',
+'.jf-no-texto{margin-top:18px;padding-top:10px;border-top:1px solid #bbb;font-size:11.5px;color:#333;',
+' font-family:Georgia,serif;line-height:1.5}',
+'.jf-no-texto b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}',
+'.jf-no-texto ul{margin:0;padding-left:16px}',
+'@media(max-width:640px){.jf-painel{right:8px;left:8px;top:auto;bottom:8px;width:auto;max-height:78vh}}'
+].join('\n');
+document.head.appendChild(css);
+
+/* ============================================================ GANCHOS */
+/* botão dentro da janela de cada peça */
+function botoesPeca(){
+  try{
+    var out = q('kmOut');
+    if(!out) return;
+    var barra = out.parentElement ? out.parentElement.querySelector('.jf-barra') : null;
+    if(!barra){
+      barra = document.createElement('div');
+      barra.className = 'jf-barra';
+      barra.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px';
+      barra.innerHTML =
+        '<button class="jf-btn" onclick="__jfParaPeca()">Jurisprudência</button>' +
+        '<button class="jf-btn" onclick="__jfParaPeca(\'ia\')">Buscar com IA</button>' +
+        '<button class="jf-btn" onclick="__jfParaPeca(\'web\')">Buscar na web</button>';
+      var alvo = q('kmOut');
+      if(alvo && alvo.parentElement){
+        alvo.parentElement.insertBefore(barra, alvo);
+      }
+    }
+  }catch(e){}
+}
+
+/* observa a abertura das janelas de peça */
+var obs = new MutationObserver(function(){
+  botoesPeca();
+});
+obs.observe(document.body, {childList:true, subtree:true});
+
+window.__jfParaPeca = function(modo){
+  abrir('peca', 'peça');
+  setTimeout(function(){
+    if(modo === 'ia') buscarIA();
+    if(modo === 'web') buscarWeb();
+  }, 80);
+};
+window.__jfParaContrato = function(modo){
+  abrir('ca', 'contrato');
+  setTimeout(function(){
+    if(modo === 'ia') buscarIA();
+    if(modo === 'web') buscarWeb();
+  }, 80);
+};
+window.__jfParaDocumento = function(modo){
+  abrir('doc', 'documento');
+  setTimeout(function(){
+    if(modo === 'ia') buscarIA();
+    if(modo === 'web') buscarWeb();
+  }, 80);
+};
+window.__jfFechar = fechar;
+window.__jfAbrir = abrirPortal;
+window.__jfBuscarWeb = buscarWeb;
+window.__jfBuscarIA = buscarIA;
+window.__jfAddFonte = addFonte;
+window.__jfRemoverFonte = removerFonte;
+window.__jfIncluirNoTexto = incluirNoTexto;
+
+console.log('[jf] módulo de jurisprudência nas peças carregado');
+})();
+
+</script>
+/* atalho antigo redireciona para o painel */
+(function(){
+  var g = window.go;
+  if(typeof g === 'function'){
+    window.go = function(v){
+      if(v === 'visuallaw' || v === 'demoVL') v = 'painel';
+      return g.apply(this, arguments.length ? [v].concat([].slice.call(arguments,1)) : arguments);
+    };
+  }
+})();
 <script id="jurisprudencia">
 /* Busca de jurisprudência — acervo local e portais oficiais. */
 (function(){
@@ -6103,3341 +6528,12 @@ console.log('[kook] pesquisa com IA instalada');
 })();
 
 </script>
-<script id="dk-pwa">
-(function(){
-  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js').catch(function(){});
-    });
-  }
-})();
-</script>
-<script id="vk-visual">
-/* ============================================================
-   MÓDULO KOOK — VISUAL LAW DESBLOQUEADO
-   Substitui a tela com cadeado por um estúdio funcional.
-   9 ferramentas: linha do tempo, fluxograma, quadro comparativo,
-   tabela, infográfico de partes, mapa mental, storyboard,
-   gráfico de dados e QR Code.
-   Autocontido: usa só document.* e as globais do arquivo base
-   (toast, go). Todas as classes são prefixadas vk- / vl-.
-   ============================================================ */
-(function(){
-'use strict';
-
-const q  = id => document.getElementById(id);
-const E  = s => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
-             ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const toastK = (m, t) => { try{ if(typeof toast === 'function') toast(m, t || 'ok'); }catch(e){} };
-
-/* ---------- parser ---------- */
-const MESES = {janeiro:1,fevereiro:2,marco:3,abril:4,maio:5,junho:6,julho:7,
-               agosto:8,setembro:9,outubro:10,novembro:11,dezembro:12};
-const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const mesNum = w => MESES[norm(w).replace(/[^a-z]/g,'')] || null;
-
-const RE_DATA = /\b(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{2,4})\b|\b(\d{1,2})\s*(?:º|°|o)?\s*de\s+([a-zà-ú]{3,12})\s+de\s+(\d{4})\b|\b(\d{4})-(\d{2})-(\d{2})\b/gi;
-const RE_VALOR = /R\$\s?\d{1,3}(?:\.\d{3})*(?:,\d{2})?|R\$\s?\d+(?:,\d{2})?/gi;
-
-const EVENTOS = [
-  [['falecimento','falecido','falecida','obito'],'Falecimento'],
-  [['protocolo','protocolada','protocolado'],'Protocolo'],
-  [['citacao','citada','citado','cite-se'],'Citação'],
-  [['audiencia','audiencias'],'Audiência'],
-  [['sentenca','sentenciado'],'Sentença'],
-  [['despacho'],'Despacho'],
-  [['decisao','decidido','decidida'],'Decisão'],
-  [['acordao'],'Acórdão'],
-  [['recurso','recorreu','recorrido'],'Recurso'],
-  [['julgamento','julgado','julgada'],'Julgamento'],
-  [['intimacao','intimado','intimada'],'Intimação'],
-  [['peticao','peticionou'],'Petição'],
-  [['contestacao','contestou'],'Contestação'],
-  [['acordo','acordaram'],'Acordo'],
-  [['pericia','pericial','perito'],'Perícia'],
-  [['laudo'],'Laudo'],
-  [['prazo','prazos'],'Prazo'],
-  [['nomeacao','nomeada','nomeado'],'Nomeação'],
-  [['avaliacao','avaliado','avaliada'],'Avaliação'],
-  [['partilha','partilhado','partilhada'],'Partilha'],
-  [['escritura'],'Escritura'],
-  [['registro','registrado','registrada'],'Registro'],
-  [['publicacao','publicado','publicada'],'Publicação'],
-  [['manifestacao','manifestou'],'Manifestação'],
-  [['replica','replicou'],'Réplica'],
-  [['embargos'],'Embargos'],
-  [['distribuicao','distribuida','distribuido'],'Distribuição'],
-  [['inventario'],'Inventário'],
-  [['arrolamento'],'Arrolamento'],
-  [['reuniao','reuniram'],'Reunião'],
-  [['assinatura','assinado','assinada'],'Assinatura'],
-  [['contrato','contrataram'],'Contrato'],
-  [['proposta'],'Proposta'],
-  [['homologacao','homologada','homologado'],'Homologação'],
-  [['edital'],'Edital'],
-  [['recolhimento','itcmd'],'Recolhimento']
-];
-const PESO_PERIFERICO = {'Publicação':2.4,'Intimação':2.0,'Registro':2.0,'Edital':1.8,
-                         'Manifestação':1.5,'Assinatura':1.8,'Protocolo':1.15};
-
-function makeDate(y, mo, d, raw, idx){
-  if(!y || !mo || !d || mo > 12 || d > 31) return null;
-  return {y, m:mo, d, iso: y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'),
-          br: String(d).padStart(2,'0')+'/'+String(mo).padStart(2,'0')+'/'+y, raw, idx};
-}
-function extraiDatas(txt){
-  const out = []; let m;
-  RE_DATA.lastIndex = 0;
-  while((m = RE_DATA.exec(txt))){
-    let dt = null;
-    if(m[1] !== undefined){
-      let y = +m[3]; if(y < 100) y += y < 50 ? 2000 : 1900;
-      dt = makeDate(y, +m[2], +m[1], m[0], m.index);
-    } else if(m[4] !== undefined){
-      const mo = mesNum(m[5]); if(mo) dt = makeDate(+m[6], mo, +m[4], m[0], m.index);
-    } else if(m[7] !== undefined){
-      dt = makeDate(+m[7], +m[8], +m[9], m[0], m.index);
-    }
-    if(dt) out.push(dt);
-    if(m[0].length === 0) RE_DATA.lastIndex++;
-  }
-  return out;
-}
-function divideFrases(txt){
-  return String(txt||'').split(/(?<=[.!?;])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9"“])|\n+/)
-    .map(p => p.replace(/\s+/g,' ').trim()).filter(p => p.length > 2);
-}
-function eventoDe(frase, dataBruta, idxData){
-  const n = norm(frase);
-  let alvo = -1;
-  if(dataBruta){
-    alvo = n.indexOf(norm(dataBruta));
-    if(alvo < 0){
-      const d = String(dataBruta).match(/\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}/);
-      if(d) alvo = n.indexOf(d[0]);
-    }
-  }
-  if(alvo < 0 && idxData != null) alvo = idxData;
-  if(alvo < 0) alvo = Math.round(n.length * .55);
-  let melhor = null;
-  EVENTOS.forEach(([forms, label]) => {
-    const peso = PESO_PERIFERICO[label] || 1;
-    forms.forEach(f => {
-      const pos = n.indexOf(f);
-      if(pos < 0) return;
-      const bruto = pos <= alvo ? (alvo - pos) : (pos - alvo) * 1.8 + 12;
-      const dist = bruto * peso;
-      if(!melhor || dist < melhor.dist) melhor = {label, dist};
-    });
-  });
-  return melhor ? melhor.label : null;
-}
-function linhasDe(txt){
-  return String(txt||'').split(/\r?\n/)
-    .map(l => l.replace(/^[\s•\-–*·]+/,'').trim()).filter(Boolean);
-}
-function extraiValores(txt){
-  const out = []; let m;
-  RE_VALOR.lastIndex = 0;
-  while((m = RE_VALOR.exec(txt))){
-    const n = parseInt(m[0].replace(/[^\d]/g,''), 10);
-    out.push({raw:m[0].trim(), num:isNaN(n)?0:n});
-  }
-  return out;
-}
-
-/* formas de visualização */
-function dadosTimeline(txt){
-  const itens = [];
-  const usadas = new Set();
-  divideFrases(txt).forEach(s => {
-    extraiDatas(s).forEach(d => {
-      if(usadas.has(d.iso)) return;
-      usadas.add(d.iso);
-      itens.push({iso:d.iso, when:d.br, titulo: eventoDe(s, d.raw, d.idx) || 'Marco',
-                  desc: s.length > 210 ? s.slice(0,205)+'…' : s});
-    });
-  });
-  if(!itens.length){
-    linhasDe(txt).forEach((l,i) => itens.push({iso:'', when:'—',
-      titulo: eventoDe(l) || ('Etapa '+(i+1)), desc:l}));
-  }
-  itens.sort((a,b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0);
-  return itens;
-}
-function dadosFlow(txt){
-  const linhas = linhasDe(txt);
-  const nos = [];
-  linhas.forEach(l => {
-    const p = l.split(/\s*(?:→|->|=>|>)\s*/);
-    if(p.length > 1){ p.forEach(x => x.trim() && nos.push(x.trim())); }
-    else nos.push(l);
-  });
-  if(!nos.length) return [];
-  return nos.slice(0, 10).map((t,i) => ({
-    n: i+1,
-    titulo: eventoDe(t) || t.split(/[,.;]/)[0].slice(0,46),
-    desc: t.length > 120 ? t.slice(0,115)+'…' : t
-  }));
-}
-function dadosTabela(txt){
-  const linhas = linhasDe(txt);
-  const cols = {col0:'Ponto', col1:'Descrição', col2:'Observação'};
-  const rows = linhas.slice(0, 12).map(l => {
-    const p = l.split(/\s*[|;]\s*|\s+—\s+|\s+–\s+/);
-    return {col0:(p[0]||'').slice(0,60), col1:(p[1]||'').slice(0,110), col2:(p[2]||'').slice(0,80)};
-  });
-  return {rows, cols};
-}
-function dadosPartes(txt){
-  const linhas = linhasDe(txt);
-  const polos = [];
-  linhas.forEach(l => {
-    const m = l.match(/^\s*(Autor|Autora|Requerente|Exequente|Reclamante|Apelante|Polo ativo|Réu|Ré|Requerido|Executado|Reclamado|Apelado|Polo passivo)\s*[:\-–]\s*(.+)$/i);
-    if(m) polos.push({lado: /Autor|Requerente|Exequente|Reclamante|Apelante|ativo/i.test(m[1]) ? 'ativo' : 'passivo',
-                      papel: m[1].trim(), nome: m[2].trim()});
-  });
-  return polos;
-}
-function dadosMapa(txt){
-  const linhas = linhasDe(txt);
-  const centro = (linhas[0] || 'Tema').split(/[.:;]/)[0].slice(0,34);
-  const ramos = linhas.slice(1).map(l => {
-    const p = l.split(/[:—–]\s*/);
-    return {nome:(p[0]||l).slice(0,40), filhos: p[1] ? p[1].split(/[,;]/).map(x=>x.trim()).filter(Boolean).slice(0,3) : []};
-  });
-  return {centro, ramos: ramos.length ? ramos : [{nome:centro, filhos:[]}]};
-}
-
-/* ---------- cores da paleta ---------- */
-function pal(){
-  const cs = getComputedStyle(document.documentElement);
-  const g = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
-  return {
-    prim: g('--primary', '#B886DB'),
-    azul: g('--azul', '#6FA8DC'),
-    acento: g('--accent', '#F8BBD0'),
-    tinta: g('--title', '#F7F3FB'),
-    texto: g('--text-light', '#D8BFEA'),
-    sup: g('--surface', '#2B1F3F')
-  };
-}
-/* folha branca: os visuais vão para a peça, então o desenho usa
-   sempre fundo claro e tinta escura, independente do tema do app */
-const PAPEL = '#FFFFFF', TINTA = '#1E0F19', APOIO = '#5F5F5F';
-const COR1 = '#B886DB', COR2 = '#2A6FA8', COR3 = '#C2547E', COR4 = '#B8860B';
-
-/* ---------- estado ---------- */
-const VK_KEY = 'miajus-visuallaw';
-let VK = null;
-try{ VK = JSON.parse(localStorage.getItem(VK_KEY) || 'null'); }catch(e){ VK = null; }
-if(!VK || typeof VK !== 'object') VK = {texto:'', tipo:'timeline', titulo:'', cor:'magenta'};
-function vkSalva(){
-  try{ localStorage.setItem(VK_KEY, JSON.stringify(VK)); }catch(e){}
-}
-const CORES = {
-  magenta: {nome:'Magenta', a:'#D62A96', b:'#B886DB'},
-  violeta: {nome:'Violeta', a:'#8B5FB0', b:'#C2547E'},
-  azul:    {nome:'Azul',    a:'#2A6FA8', b:'#5FA8D8'},
-  rosa:    {nome:'Rosa',    a:'#C2547E', b:'#E88BB4'},
-  dourado: {nome:'Dourado', a:'#8A6A38', b:'#C9A961'},
-  verde:   {nome:'Verde',   a:'#2E7D5B', b:'#5FAE87'}
-};
-/* permite gerar um visual numa cor específica (usado ao inserir na peça) */
-let COR_FORCADA = null;
-function corAtual(){ return CORES[COR_FORCADA] || CORES[VK.cor] || CORES.violeta; }
-
-/* ============================================================
-   DESENHOS — todos em SVG sobre papel branco
-   ============================================================ */
-function svgWrap(w, h, miolo){
-  /* width/height EXPLÍCITOS: o canvas precisa deles para rasterizar.
-     O tamanho na tela é controlado pelo CSS (max-width:100%). */
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" ' +
-    'width="'+w+'" height="'+h+'" ' +
-    'font-family="Georgia, Times New Roman, serif" ' +
-    'style="max-width:100%;width:'+w+'px;height:auto;display:block;background:'+PAPEL+'">' +
-    miolo + '</svg>';
-}
-function quebraTexto(txt, max){
-  const palavras = String(txt||'').split(/\s+/);
-  const linhas = []; let atual = '';
-  palavras.forEach(p => {
-    if((atual + ' ' + p).trim().length > max){ if(atual) linhas.push(atual); atual = p; }
-    else atual = (atual + ' ' + p).trim();
-  });
-  if(atual) linhas.push(atual);
-  return linhas;
-}
-
-/* --- 1. LINHA DO TEMPO --- */
-function desTimeline(itens){
-  const c = corAtual();
-  if(!itens.length) return vazio();
-  const W = 760, topo = 26, passo = 104, H = topo + itens.length * passo + 24;
-  let s = '';
-  s += '<line x1="108" y1="'+(topo-6)+'" x2="108" y2="'+(H-34)+'" stroke="'+c.a+'" stroke-width="2" opacity=".28"/>';
-  itens.forEach((it, i) => {
-    const y = topo + i * passo;
-    s += '<circle cx="108" cy="'+(y+16)+'" r="14" fill="'+c.a+'"/>' +
-         '<text x="108" y="'+(y+21)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">'+(i+1)+'</text>';
-    s += '<text x="136" y="'+(y+12)+'" font-size="12.5" font-weight="700" fill="'+c.b+'">'+E(it.when)+'</text>';
-    s += '<text x="136" y="'+(y+32)+'" font-size="14.5" font-weight="700" fill="'+TINTA+'">'+E(it.titulo)+'</text>';
-    quebraTexto(it.desc, 76).slice(0,3).forEach((l, k) => {
-      s += '<text x="136" y="'+(y+50+k*15)+'" font-size="11.5" fill="'+APOIO+'">'+E(l)+'</text>';
-    });
-    if(i < itens.length-1)
-      s += '<line x1="136" y1="'+(y+66)+'" x2="740" y2="'+(y+66)+'" stroke="'+TINTA+'" stroke-width=".5" opacity=".12"/>';
-  });
-  return svgWrap(W, H, s);
-}
-
-/* --- 2. FLUXOGRAMA --- */
-function desFlow(nos){
-  const c = corAtual();
-  if(!nos.length) return vazio();
-  const W = 760, bw = 430, bh = 62, passo = 92;
-  const H = 28 + nos.length * passo + 20;
-  let s = '';
-  nos.forEach((n, i) => {
-    const y = 28 + i * passo, x = (W - bw) / 2;
-    s += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="11" fill="'+PAPEL+'" ' +
-         'stroke="'+c.a+'" stroke-width="1.8"/>';
-    s += '<circle cx="'+(x+26)+'" cy="'+(y+bh/2)+'" r="13" fill="'+c.a+'"/>';
-    s += '<text x="'+(x+26)+'" y="'+(y+bh/2+4.5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+n.n+'</text>';
-    s += '<text x="'+(x+50)+'" y="'+(y+26)+'" font-size="13.5" font-weight="700" fill="'+TINTA+'">'+E(n.titulo)+'</text>';
-    quebraTexto(n.desc, 58).slice(0,2).forEach((l,k) => {
-      s += '<text x="'+(x+50)+'" y="'+(y+44+k*13)+'" font-size="10.5" fill="'+APOIO+'">'+E(l)+'</text>';
-    });
-    if(i < nos.length-1){
-      const y2 = y + bh;
-      s += '<line x1="'+(W/2)+'" y1="'+y2+'" x2="'+(W/2)+'" y2="'+(y2+22)+'" stroke="'+c.a+'" stroke-width="1.6"/>' +
-           '<path d="M'+(W/2-5)+' '+(y2+16)+' L'+(W/2)+' '+(y2+23)+' L'+(W/2+5)+' '+(y2+16)+'" fill="'+c.a+'"/>';
-    }
-  });
-  return svgWrap(W, H, s);
-}
-
-/*
-  Desenho compartilhado: quadro comparativo e tabela organizadora.
-  Recebe linhas com 2 ou 3 colunas.
-*/
-function desTabela(rows, cols, destacar){
-  const c = corAtual();
-  if(!rows.length) return vazio();
-  const chaves = Object.keys(cols).filter(k => rows.some(r => r[k]));
-  if(!chaves.length) return vazio();
-  const W = 760, x0 = 16, larg = W - 32;
-  const cw = larg / (chaves.length + 1);
-  const H = 34 + rows.length * 40 + 16;
-  let s = '';
-  s += '<rect x="'+x0+'" y="14" width="'+larg+'" height="30" rx="7" fill="'+c.a+'"/>';
-  s += '<text x="'+(x0+12)+'" y="34" font-size="11.5" font-weight="700" fill="#fff">Item</text>';
-  chaves.forEach((k, i) => {
-    s += '<text x="'+(x0+cw*(i+1)+12)+'" y="34" font-size="11.5" font-weight="700" fill="#fff">'+E(cols[k])+'</text>';
-  });
-  rows.forEach((r, j) => {
-    const y = 44 + j*40;
-    if(j % 2 === 0) s += '<rect x="'+x0+'" y="'+y+'" width="'+larg+'" height="40" fill="'+TINTA+'" opacity=".035"/>';
-    s += '<text x="'+(x0+12)+'" y="'+(y+25)+'" font-size="11.5" font-weight="700" fill="'+TINTA+'">'+(j+1)+'</text>';
-    chaves.forEach((k, i) => {
-      const txt = quebraTexto(r[k]||'—', Math.floor(cw/6))[0] || '—';
-      s += '<text x="'+(x0+cw*(i+1)+12)+'" y="'+(y+25)+'" font-size="11" fill="'+(i===0?TINTA:APOIO)+'">'+E(txt)+'</text>';
-    });
-    s += '<line x1="'+x0+'" y1="'+(y+40)+'" x2="'+(x0+larg)+'" y2="'+(y+40)+'" stroke="'+TINTA+'" stroke-width=".5" opacity=".14"/>';
-  });
-  return svgWrap(W, H, s);
-}
-
-/* --- 5. INFográFICO DE PARTES --- */
-function desPartes(polos, titulo){
-  const c = corAtual();
-  if(!polos.length){
-    return '<div class="vk-vazio">' + E(titulo || 'Para montar este quadro, escreva uma linha por parte, no formato:\nAutor: nome\nRéu: nome') + '</div>';
-  }
-  const ativos = polos.filter(p => p.lado === 'ativo');
-  const passivos = polos.filter(p => p.lado === 'passivo');
-  const W = 760, H = 96 + Math.max(ativos.length, passivos.length, 1) * 64;
-  let s = '';
-  s += '<rect x="255" y="18" width="250" height="52" rx="12" fill="'+c.a+'"/>';
-  s += '<text x="380" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" opacity=".85">JUIZO</text>';
-  s += '<text x="380" y="60" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">'+E(quebraTexto(titulo||'Processo',34)[0])+'</text>';
-  s += '<line x1="380" y1="70" x2="380" y2="88" stroke="'+c.a+'" stroke-width="1.8"/>';
-  s += '<line x1="150" y1="88" x2="610" y2="88" stroke="'+c.a+'" stroke-width="1.8"/>';
-  const bloco = (lista, lado) => {
-    lista.forEach((p, i) => {
-      const y = 104 + i*64;
-      const x = lado === 'ativo' ? 24 : 456;
-      s += '<line x1="'+(lado==='ativo'?150:610)+'" y1="'+(y+22)+'" x2="'+380+'" y2="88" ' +
-           'stroke="'+c.a+'" stroke-width="1" opacity=".3"/>';
-      s += '<rect x="'+x+'" y="'+y+'" width="280" height="48" rx="10" fill="'+PAPEL+'" stroke="'+(lado==='ativo'?c.b:c.a)+'" stroke-width="1.6"/>';
-      s += '<text x="'+(x+12)+'" y="'+(y+18)+'" font-size="10" font-weight="700" letter-spacing=".08em" fill="'+(lado==='ativo'?c.b:c.a)+'">'+E(p.papel.toUpperCase())+'</text>';
-      s += '<text x="'+(x+12)+'" y="'+(y+36)+'" font-size="12.5" font-weight="700" fill="'+TINTA+'">'+E(quebraTexto(p.nome, 34)[0]||'')+'</text>';
-    });
-  };
-  bloco(ativos, 'ativo');
-  bloco(passivos, 'passivo');
-  return svgWrap(W, H, s);
-}
-
-/* --- 6. MAPA MENTAL --- */
-function desMapa(m){
-  const c = corAtual();
-  const ramos = m.ramos.slice(0, 7);
-  const W = 760, H = 520, cx = W/2, cy = H/2, R = 182;
-  let s = '';
-  ramos.forEach((r, i) => {
-    const ang = (-Math.PI/2) + (i / Math.max(ramos.length,1)) * Math.PI * 2;
-    const x = cx + Math.cos(ang)*R, y = cy + Math.sin(ang)*R;
-    const xm = cx + Math.cos(ang)*(R*.55), ym = cy + Math.sin(ang)*(R*.55);
-    s += '<path d="M'+cx+' '+cy+' Q'+xm+' '+ym+' '+x+' '+y+'" fill="none" stroke="'+c.a+'" stroke-width="1.6" opacity=".4"/>';
-    s += '<rect x="'+(x-78)+'" y="'+(y-17)+'" width="156" height="34" rx="9" fill="'+PAPEL+'" stroke="'+c.a+'" stroke-width="1.5"/>';
-    s += '<text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="'+TINTA+'">'+E(r.nome.slice(0,22))+'</text>';
-    (r.filhos||[]).forEach((f, j) => {
-      const fa = ang + (j - (r.filhos.length-1)/2)*0.34;
-      const fx = x + Math.cos(fa)*92, fy = y + Math.sin(fa)*92;
-      s += '<line x1="'+x+'" y1="'+y+'" x2="'+fx+'" y2="'+fy+'" stroke="'+c.a+'" stroke-width="1" opacity=".25"/>';
-      s += '<circle cx="'+fx+'" cy="'+fy+'" r="3" fill="'+c.b+'" opacity=".7"/>';
-      s += '<text x="'+(fx+6)+'" y="'+(fy+3.5)+'" font-size="8.5" fill="'+APOIO+'">'+E(f.slice(0,18))+'</text>';
-    });
-  });
-  s += '<circle cx="'+cx+'" cy="'+cy+'" r="64" fill="'+c.a+'"/>';
-  quebraTexto(m.centro, 13).slice(0,3).forEach((l,k,arr) => {
-    s += '<text x="'+cx+'" y="'+(cy - (arr.length-1)*7 + k*14 + 4)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">'+E(l)+'</text>';
-  });
-  return svgWrap(W, H, s);
-}
-
-/* --- 7. STORYBOARD --- */
-function desStory(quadros){
-  const c = corAtual();
-  if(!quadros.length) return vazio();
-  const W = 760, cols = 3, cw = 232, ch = 150, gap = 16;
-  const linhasN = Math.ceil(quadros.length / cols);
-  const H = 20 + linhasN * (ch + gap);
-  let s = '';
-  quadros.forEach((qd, i) => {
-    const col = i % cols, lin = Math.floor(i / cols);
-    const x = 16 + col*(cw+gap), y = 20 + lin*(ch+gap);
-    s += '<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" rx="10" fill="'+PAPEL+'" stroke="'+c.a+'" stroke-width="1.4"/>';
-    s += '<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="26" rx="10" fill="'+c.a+'"/>';
-    s += '<rect x="'+x+'" y="'+(y+16)+'" width="'+cw+'" height="10" fill="'+c.a+'"/>';
-    s += '<text x="'+(x+10)+'" y="'+(y+17)+'" font-size="9.5" font-weight="700" fill="#fff">CENA '+(i+1)+'</text>';
-    quebraTexto(qd, 30).slice(0,6).forEach((l,k) => {
-      s += '<text x="'+(x+12)+'" y="'+(y+48+k*17)+'" font-size="11" fill="'+(k===0?TINTA:APOIO)+'" ' +
-           'font-weight="'+(k===0?'700':'400')+'">'+E(l)+'</text>';
-    });
-  });
-  return svgWrap(W, H, s);
-}
-
-/* --- 8. GRÁFICO --- */
-function desGrafico(vals, titulo){
-  const c = corAtual();
-  if(!vals.length) return vazio('Escreva os valores no formato\nHonorários: R$ 12.000');
-  const itens = vals.slice(0, 8);
-  const max = Math.max.apply(null, itens.map(v => v.num)) || 1;
-  const W = 760, H = 380, base = 320, esq = 150, larg = 560, alt = 250;
-  let s = '';
-  for(let g = 0; g <= 4; g++){
-    const y = base - (alt/4)*g;
-    s += '<line x1="'+esq+'" y1="'+y+'" x2="'+(esq+larg)+'" y2="'+y+'" stroke="'+TINTA+'" stroke-width=".5" opacity=".12"/>';
-  }
-  itens.forEach((v, i) => {
-    const h = (v.num / max) * alt;
-    const y = base - h;
-    const esp = larg / itens.length;
-    const bw = Math.min(esp*0.55, 78);
-    const x = esq + esp*i + (esp-bw)/2;
-    s += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="4" fill="'+(i%2?c.b:c.a)+'"/>';
-    s += '<text x="'+(x+bw/2)+'" y="'+(y-7)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="'+TINTA+'">'+E(v.raw)+'</text>';
-    quebraTexto(v.rot, 15).slice(0,2).forEach((l,k) => {
-      s += '<text x="'+(x+bw/2)+'" y="'+(base+18+k*13)+'" text-anchor="middle" font-size="9.5" fill="'+APOIO+'">'+E(l)+'</text>';
-    });
-  });
-  s += '<line x1="'+esq+'" y1="'+base+'" x2="'+(esq+larg)+'" y2="'+base+'" stroke="'+TINTA+'" stroke-width="1.2" opacity=".35"/>';
-  return svgWrap(W, H, s);
-}
-
-/* --- 9. QR CODE --- */
-function qrMatriz(txt){
-  /* QR de demonstração: gera padrão determinístico legível como imagem.
-     Não codifica o texto — para QR real de URL use o campo de link. */
-  const N = 25;
-  const m = [];
-  let h = 2166136261;
-  const s = String(txt||' ');
-  for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-  for(let y = 0; y < N; y++){ m.push([]); for(let x = 0; x < N; x++){ m[y].push(0); } }
-  const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
-  for(let y = 0; y < N; y++) for(let x = 0; x < N; x++) m[y][x] = rnd() > .5 ? 1 : 0;
-  const marcador = (ox, oy) => {
-    for(let y = 0; y < 7; y++) for(let x = 0; x < 7; x++){
-      const borda = (x===0||x===6||y===0||y===6);
-      const dentro = (x>=2&&x<=4&&y>=2&&y<=4);
-      m[oy+y][ox+x] = (borda||dentro) ? 1 : 0;
-    }
-    for(let y = -1; y < 8; y++) for(let x = -1; x < 8; x++){
-      const yy = oy+y, xx = ox+x;
-      if(yy<0||xx<0||yy>=N||xx>=N) continue;
-      if(x===-1||y===-1||x===7||y===7) m[yy][xx] = 0;
-    }
-  };
-  marcador(0,0); marcador(N-7,0); marcador(0,N-7);
-  return m;
-}
-function desQR(txt, rotulo){
-  const N = 25, cel = 9, pad = 16;
-  const lado = N*cel + pad*2;
-  const m = qrMatriz(txt);
-  let s = '<rect x="0" y="0" width="'+lado+'" height="'+lado+'" fill="#FFFFFF"/>';
-  for(let y = 0; y < N; y++) for(let x = 0; x < N; x++){
-    if(m[y][x]) s += '<rect x="'+(pad+x*cel)+'" y="'+(pad+y*cel)+'" width="'+cel+'" height="'+cel+'" fill="'+TINTA+'"/>';
-  }
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+lado+' '+lado+'" width="220" height="220" style="display:block">'+s+'</svg>';
-  return '<div style="text-align:center"><div style="display:inline-block;padding:10px;background:#fff;border-radius:12px;border:1px solid #E0D5EA">'+svg+'</div>' +
-    (rotulo ? '<div style="font-size:11.5px;color:'+APOIO+';margin-top:8px;max-width:260px;margin-left:auto;margin-right:auto;word-break:break-all">'+E(rotulo)+'</div>' : '') +
-    '<div style="font-size:10.5px;color:#8A6A38;margin-top:6px">Padrão visual — o QR que codifica o link é gerado pelo botão “Gerar QR do link”.</div></div>';
-}
-function vazio(msg){
-  return '<div class="vk-vazio">'+E(msg || 'Cole o texto do caso no painel esquerdo e escolha o tipo visual.')+'</div>';
-}
-
-/* ---------- leitura local de TXT, DOCX e PDF ---------- */
-/* ============================================================
-   Leitura de arquivos no navegador — TXT, DOCX e PDF
-   Sem bibliotecas: usa DecompressionStream (nativo) para
-   descompactar DOCX (ZIP) e PDF (FlateDecode).
-============================================================ */
-
-/* ---------- ZIP (DOCX) ---------- */
-async function vkInflateRaw(bytes){
-  if(typeof DecompressionStream === 'undefined') throw new Error('navegador sem suporte');
-  const ds = new DecompressionStream('deflate-raw');
-  const stream = new Blob([bytes]).stream().pipeThrough(ds);
-  return new Uint8Array(await new Response(stream).arrayBuffer());
-}
-
-async function vkReadZipEntries(buf){
-  const dv = new DataView(buf);
-  const u8 = new Uint8Array(buf);
-  // localizar o EOCD (0x06054b50) do fim para o começo
-  let eocd = -1;
-  for(let i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--){
-    if(dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
-  }
-  if(eocd < 0) throw new Error('ZIP inválido');
-  const total = dv.getUint16(eocd + 10, true);
-  let off = dv.getUint32(eocd + 16, true);
-  const out = {};
-  for(let n = 0; n < total; n++){
-    if(dv.getUint32(off, true) !== 0x02014b50) break;
-    const method = dv.getUint16(off + 10, true);
-    const compSize = dv.getUint32(off + 20, true);
-    const nameLen = dv.getUint16(off + 28, true);
-    const extraLen = dv.getUint16(off + 30, true);
-    const cmtLen = dv.getUint16(off + 32, true);
-    const localOff = dv.getUint32(off + 42, true);
-    const name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nameLen));
-    out[name] = { method, compSize, localOff };
-    off += 46 + nameLen + extraLen + cmtLen;
-  }
-  return out;
-}
-
-async function vkZipRead(buf, entry){
-  const dv = new DataView(buf);
-  const u8 = new Uint8Array(buf);
-  const nameLen = dv.getUint16(entry.localOff + 26, true);
-  const extraLen = dv.getUint16(entry.localOff + 28, true);
-  const start = entry.localOff + 30 + nameLen + extraLen;
-  const data = u8.subarray(start, start + entry.compSize);
-  if(entry.method === 0) return data;
-  return await vkInflateRaw(data);
-}
-
-async function vkReadDocx(buf){
-  const entries = await vkReadZipEntries(buf);
-  const main = entries['word/document.xml'];
-  if(!main) throw new Error('DOCX sem word/document.xml');
-  const xml = new TextDecoder().decode(await vkZipRead(buf, main));
-  const doc = new DOMParser().parseFromString(xml, 'application/xml');
-  const ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
-  const paras = doc.getElementsByTagNameNS(ns, 'p');
-  const lines = [];
-  for(let i=0; i<paras.length; i++){
-    const p = paras[i];
-    let txt = '';
-    const runs = p.getElementsByTagNameNS(ns, 't');
-    for(let j=0; j<runs.length; j++) txt += runs[j].textContent;
-    // quebras dentro do parágrafo
-    if(p.getElementsByTagNameNS(ns,'br').length && !txt) { lines.push(''); continue; }
-    lines.push(txt);
-  }
-  return lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
-}
-
-
-/* ---------- decodificadores de filtro de PDF ---------- */
-function vkAscii85Decode(bytes){
-  let s = '';
-  for(let i=0;i<bytes.length;i++) s += String.fromCharCode(bytes[i]);
-  s = s.replace(/\s+/g,'');
-  if(s.startsWith('<~')) s = s.slice(2);
-  const end = s.indexOf('~>');
-  if(end >= 0) s = s.slice(0, end);
-  const out = [];
-  let i = 0;
-  while(i < s.length){
-    if(s[i] === 'z'){ out.push(0,0,0,0); i++; continue; }
-    const chunk = s.slice(i, i+5);
-    i += 5;
-    if(!chunk.length) break;
-    const pad = 5 - chunk.length;
-    let grp = chunk;
-    for(let k=0;k<pad;k++) grp += 'u';
-    let val = 0;
-    for(let k=0;k<5;k++){
-      const c = grp.charCodeAt(k) - 33;
-      if(c < 0 || c > 84) return null;
-      val = val*85 + c;
-    }
-    const b = [(val>>>24)&255, (val>>>16)&255, (val>>>8)&255, val&255];
-    for(let k=0;k<4-pad;k++) out.push(b[k]);
-  }
-  return new Uint8Array(out);
-}
-
-function vkAsciiHexDecode(bytes){
-  let s = '';
-  for(let i=0;i<bytes.length;i++) s += String.fromCharCode(bytes[i]);
-  s = s.replace(/[^0-9A-Fa-f>]/g,'').replace(/>.*$/,'');
-  if(s.length % 2) s += '0';
-  const out = new Uint8Array(s.length/2);
-  for(let i=0;i<out.length;i++) out[i] = parseInt(s.substr(i*2,2),16);
-  return out;
-}
-
-async function vkInflate(bytes){
-  const ds = new DecompressionStream('deflate');
-  const stream = new Blob([bytes]).stream().pipeThrough(ds);
-  return new Uint8Array(await new Response(stream).arrayBuffer());
-}
-
-async function vkApplyFilters(raw, filters, paramsUnused){
-  let data = raw;
-  for(const f of filters){
-    if(f === 'ASCII85Decode'){ const d = vkAscii85Decode(data); if(!d) throw new Error('ASCII85'); data = d; }
-    else if(f === 'ASCIIHexDecode'){ data = vkAsciiHexDecode(data); }
-    else if(f === 'FlateDecode'){ data = await vkInflate(data); }
-    else if(f === 'LZWDecode' || f === 'RunLengthDecode' || f === 'DCTDecode' || f === 'JPXDecode' || f === 'CCITTFaxDecode'){
-      throw new Error('filtro '+f);
-    }
-  }
-  return data;
-}
-
-/* lê os nomes de /Filter do dicionário que precede o stream */
-function vkPdfFiltersBefore(latin, pos){
-  // sobe até o "obj" mais próximo
-  const objStart = latin.lastIndexOf('obj', pos);
-  const dict = latin.slice(Math.max(0,objStart), pos);
-  const out = [];
-  const arr = dict.match(/\/Filter\s*\[([^\]]*)\]/);
-  if(arr){
-    (arr[1].match(/\/[A-Za-z0-9]+/g)||[]).forEach(x=>out.push(x.slice(1)));
-    return out;
-  }
-  const single = dict.match(/\/Filter\s*\/([A-Za-z0-9]+)/);
-  if(single) out.push(single[1]);
-  return out;
-}
-
-/* ---------- PDF ---------- */
-function vkPdfUnescape(s){
-  return s.replace(/\\([nrtbf()\\])/g, (m,c)=>(
-    {'n':'\n','r':'\r','t':'\t','b':'\b','f':'\f','(':'(',')':')','\\':'\\'}[c] || c
-  )).replace(/\\([0-7]{1,3})/g, (m,o)=>String.fromCharCode(parseInt(o,8)));
-}
-
-/* extrai o texto de um bloco de conteúdo já descomprimido */
-function vkPdfTextFromContent(content){
-  const out = [];
-  let line = '';
-  // operadores: (texto) Tj  |  [ ... ] TJ  |  Td/TD/T* (quebra)  |  ET (fim)
-  const re = /\((?:\\.|[^\\()])*\)|\[[\s\S]*?\]\s*TJ|(?:^|\s)(Td|TD|T\*|ET|BT)(?=\s|$)/g;
-  let m;
-  while((m = re.exec(content))){
-    const tok = m[0];
-    if(tok.startsWith('(')){
-      line += vkPdfUnescape(tok.slice(1, -1));
-    } else if(tok.trim().endsWith('TJ')){
-      const parts = tok.match(/\((?:\\.|[^\\()])*\)/g) || [];
-      parts.forEach(p=>{ line += vkPdfUnescape(p.slice(1,-1)); });
-    } else if(/Td|TD|T\*/.test(tok)){
-      if(line.trim()){ out.push(line.trim()); line=''; }
-    } else if(/ET/.test(tok)){
-      if(line.trim()){ out.push(line.trim()); }
-      line='';
-    }
-  }
-  if(line.trim()) out.push(line.trim());
-  return out.join('\n');
-}
-
-async function vkReadPdf(buf){
-  const u8 = new Uint8Array(buf);
-  const latin = new TextDecoder('latin1').decode(u8);
-  const chunks = [];
-  const seen = new Set();
-  let idx = 0;
-  while(true){
-    const s = latin.indexOf('stream', idx);
-    if(s < 0) break;
-    const e = latin.indexOf('endstream', s);
-    if(e < 0) break;
-    let dataStart = s + 6;
-    if(latin[dataStart] === '\r') dataStart++;
-    if(latin[dataStart] === '\n') dataStart++;
-    const raw = u8.subarray(dataStart, e);
-    const filters = vkPdfFiltersBefore(latin, s);
-    try{
-      const data = filters.length ? await vkApplyFilters(raw, filters) : raw;
-      const txt = vkPdfTextFromContent(new TextDecoder('latin1').decode(data));
-      const key = txt.slice(0,60);
-      if(txt.trim() && !seen.has(key)){ seen.add(key); chunks.push(txt); }
-    }catch(_){ /* stream de imagem ou filtro não suportado */ }
-    idx = e + 9;
-  }
-  const text = chunks.join('\n\n').replace(/[ \t]{2,}/g,' ').trim();
-  if(text.length < 25){
-    throw new Error('este PDF não tem texto legível (pode ser digitalizado como imagem)');
-  }
-  return text;
-}
-
-/* ---------- porta de entrada ---------- */
-async function vkExtractFileText(file){
-  const name = String(file.name || '').toLowerCase();
-  const buf = await file.arrayBuffer();
-  if(/\.txt$|\.md$|\.csv$/i.test(name)){
-    return new TextDecoder('utf-8').decode(buf);
-  }
-  if(/\.docx$/i.test(name)){
-    if(/\.doc$/i.test(name)) throw new Error('formato .doc antigo não é suportado — salve como .docx');
-    return await vkReadDocx(buf);
-  }
-  if(/\.pdf$/i.test(name)){
-    return await vkReadPdf(buf);
-  }
-  if(/\.doc$/i.test(name)){
-    throw new Error('formato .doc antigo não é suportado — salve como .docx ou PDF');
-  }
-  throw new Error('formato não suportado');
-}
-
-
-/* ============================================================
-   INTERFACE
-   ============================================================ */
-const TIPOS = [
-  {id:'timeline',  nome:'Linha do tempo',      desc:'Cronologia dos fatos e atos'},
-  {id:'flow',      nome:'Fluxograma',          desc:'Etapas do procedimento'},
-  {id:'comparativo', nome:'Quadro comparativo', desc:'Argumentos lado a lado'},
-  {id:'tabela',    nome:'Tabela organizadora', desc:'Dados estruturados'},
-  {id:'partes',    nome:'Partes do processo',  desc:'Polos ativo e passivo'},
-  {id:'mapa',      nome:'Mapa mental',         desc:'Tema e ramificações'},
-  {id:'story',     nome:'Storyboard',          desc:'Cenas para audiência'},
-  {id:'grafico',   nome:'Gráfico de dados',    desc:'Valores em barras'},
-  {id:'qrcode',    nome:'QR Code',             desc:'Link ou PIX na peça'}
-];
-
-function vkTela(){
-  const tipos = TIPOS.map(t =>
-    '<button class="vk-tipo'+(VK.tipo===t.id?' on':'')+'" onclick="__vkTipo(\''+t.id+'\')">' +
-      '<b>'+t.nome+'</b><span>'+t.desc+'</span></button>').join('');
-
-  return '<div class="view-head"><div><span class="eyebrow">Incluído no seu acesso</span>' +
-    '<h1 style="margin-top:8px">Visual Law</h1>' +
-    '<p>Transforme o caso em linha do tempo, fluxograma, quadros e gráficos. O desenho sai pronto para imprimir, baixar em PNG ou colar na peça.</p></div>' +
-    '<div class="row"><button class="btn secondary" data-action="__vkExemplo">Carregar exemplo</button></div></div>' +
-
-    '<div class="vk-wrap">' +
-      '<div class="vk-painel">' +
-        '<div class="vk-sec">1 · Texto do caso</div>' +
-        '<textarea id="vkTexto" class="vk-texto" placeholder="Cole aqui o texto do caso, do contrato ou da petição. Cada linha pode ser um marco, uma etapa ou uma parte.">'+E(VK.texto)+'</textarea>' +
-        '<div class="vk-acoes-texto">' +
-          '<button class="btn secondary sm" onclick="__vkColar()">Colar texto</button>' +
-          '<button class="btn secondary sm" onclick="__vkCopiarTexto()">Copiar texto</button>' +
-          '<button class="btn secondary sm" onclick="__vkArquivo()">Incluir arquivo</button>' +
-          '<input id="vkFile" type="file" accept=".txt,.md,.csv,.docx,.pdf" hidden>' +
-        '</div>' +
-        '<div id="vkArquivoInfo" class="vk-arquivo-info"></div>' +
-        '<div class="vk-sec">2 · Título do visual</div>' +
-        '<input id="vkTitulo" class="vk-input" value="'+E(VK.titulo)+'" placeholder="Ex.: Cronologia do inventário">' +
-        '<div class="vk-sec">3 · Tipo de visual</div>' +
-        '<div class="vk-tipos">'+tipos+'</div>' +
-        '<div class="vk-sec">4 · Cor</div>' +
-        '<div class="vk-cores">'+Object.keys(CORES).map(k =>
-          '<button class="vk-cor'+(VK.cor===k?' on':'')+'" onclick="__vkCor(\''+k+'\')" title="'+CORES[k].nome+'">' +
-          '<i style="background:linear-gradient(135deg,'+CORES[k].a+','+CORES[k].b+')"></i>'+CORES[k].nome+'</button>').join('')+'</div>' +
-        '<div class="row" style="margin-top:16px;gap:8px;flex-wrap:wrap">' +
-          '<button class="btn" id="vkBtnMia" onclick="__vkMia()">✦ Gerar com Mia IA</button>' +
-          '<button class="btn secondary" onclick="__vkGerar()">Gerar visual</button>' +
-        '</div>' +
-        '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">' +
-          '<button class="btn secondary" onclick="__vkCopiar()">Copiar visual</button>' +
-          '<button class="btn secondary" onclick="__vkPNG()">Download PNG</button>' +
-          '<button class="btn secondary" onclick="__vkSVG()">Download SVG</button>' +
-          '<button class="btn secondary" onclick="__vkImprimir()">Imprimir / PDF</button>' +
-        '</div>' +
-        '<div id="vkAviso"></div>' +
-      '</div>' +
-      '<div class="vk-palco">' +
-        '<div class="vk-cab"><span id="vkCabTipo">'+ (TIPOS.find(t=>t.id===VK.tipo)||TIPOS[0]).nome +'</span>' +
-        '<b id="vkCabTit">'+E(VK.titulo || 'Visual do caso')+'</b></div>' +
-        '<div id="vkStage" class="vk-stage"><div class="vk-vazio">O visual aparece aqui.</div></div>' +
-      '</div>' +
-    '</div>';
-}
-
-/* ---------- gera o SVG de um tipo, com dados avulsos ----------
-   Não depende da tela: recebe texto/tipo/título e devolve o SVG.
-   Usado pela tela do estúdio E pela inserção na peça. */
-function vkSvg(tipo, texto, titulo, corId){
-  const anterior = COR_FORCADA;
-  if(corId) COR_FORCADA = corId;
-  const txt = String(texto || '').trim();
-  const tit = String(titulo || '').trim() || 'Visual do caso';
-  let html = '';
-  try{
-    if(tipo === 'qrcode'){ html = desQR(txt || 'https://wa.me/5511967495705', txt ? '' : 'https://wa.me/5511967495705'); }
-    else if(txt.length < 12){ html = ''; }
-    else if(tipo === 'timeline')      html = desTimeline(dadosTimeline(txt));
-    else if(tipo === 'flow')          html = desFlow(dadosFlow(txt));
-    else if(tipo === 'comparativo'){
-      const linhas = linhasDe(txt).slice(0,10).map(l => {
-        const p = l.split(/\s*[|;]\s*|\s+—\s+|\s+–\s+/);
-        return {col0:(p[0]||'').slice(0,50), col1:(p[1]||'—').slice(0,90), col2:(p[2]||'—').slice(0,70)};
-      });
-      html = desTabela(linhas, {col0:'Argumento', col1:'Situação', col2:'Efeito'});
-    }
-    else if(tipo === 'tabela'){ const d = dadosTabela(txt); html = desTabela(d.rows, d.cols); }
-    else if(tipo === 'partes')        html = desPartes(dadosPartes(txt), tit);
-    else if(tipo === 'mapa')          html = desMapa(dadosMapa(txt));
-    else if(tipo === 'story')         html = desStory(linhasDe(txt));
-    else if(tipo === 'grafico'){
-      const linhas = linhasDe(txt).slice(0,8).map(l => {
-        const m = l.match(/^(.*?)[:\-–]\s*(R\$\s?[\d.,]+)/);
-        if(m) return {rot:m[1].trim(), raw:m[2].trim(), num:parseInt(m[2].replace(/[^\d]/g,''),10)||0};
-        const v = extraiValores(l)[0];
-        return v ? {rot:l.replace(v.raw,'').replace(/[:\-–]/,'').trim().slice(0,28), raw:v.raw, num:v.num} : null;
-      }).filter(Boolean);
-      html = desGrafico(linhas, tit);
-    }
-  }catch(e){ html = ''; }
-  COR_FORCADA = anterior;
-  return html;
-}
-
-/* render do conteúdo */
-function vkDesenha(){
-  const box = q('vkStage');
-  if(!box) return;
-  const txt = (VK.texto || '').trim();
-  const tipo = VK.tipo;
-  const tit = VK.titulo || 'Visual do caso';
-  const cab = q('vkCabTit');
-  if(cab) cab.textContent = tit;
-  const ct = q('vkCabTipo');
-  if(ct){ const t = TIPOS.find(x => x.id === tipo); if(t) ct.textContent = t.nome; }
-
-  if(tipo === 'qrcode'){
-    box.innerHTML = desQR(VK.texto || 'https://wa.me/5511967495705', VK.texto ? '' : 'https://wa.me/5511967495705');
-    return;
-  }
-  if(txt.length < 12){
-    box.innerHTML = vazio();
-    return;
-  }
-  const html = vkSvg(tipo, txt, tit, null);
-  box.innerHTML = html || vazio();
-}
-
-/* ---------- ações globais ---------- */
-window.__vkTexto = function(){
-  const t = q('vkTexto'); if(t) VK.texto = t.value;
-  const ti = q('vkTitulo'); if(ti) VK.titulo = ti.value;
-  vkSalva(); vkDesenha();
-};
-window.__vkRecalc = function(){
-  const t = q('vkTexto'); if(t) VK.texto = t.value;
-  const ti = q('vkTitulo'); if(ti) VK.titulo = ti.value;
-  vkDesenha();
-};
-window.__vkGerar = function(){
-  const t = q('vkTexto'); if(t) VK.texto = t.value;
-  const ti = q('vkTitulo'); if(ti) VK.titulo = ti.value;
-  if((VK.texto||'').trim().length < 12 && VK.tipo !== 'qrcode'){
-    const a = q('vkAviso');
-    if(a) a.innerHTML = '<div class="vk-aviso">Cole um texto um pouco maior para o visual ter sentido.</div>';
-    return;
-  }
-  const a = q('vkAviso'); if(a) a.innerHTML = '';
-  vkSalva(); vkDesenha();
-  toastK('Visual gerado');
-};
-window.__vkTipo = function(id){
-  const t = q('vkTexto'); if(t) VK.texto = t.value;
-  const ti = q('vkTitulo'); if(ti) VK.titulo = ti.value;
-  VK.tipo = id; vkSalva();
-  if(typeof go === 'function') go('visuallaw');
-  setTimeout(() => { vkDesenha(); }, 20);
-};
-window.__vkCor = function(id){
-  VK.cor = id; vkSalva();
-  if(typeof go === 'function') go('visuallaw');
-  setTimeout(() => { vkDesenha(); }, 20);
-};
-window.__vkExemplo = function(){
-  VK.texto = 'Falecimento de Antônio Pereira Lima em 12/03/2024.\n' +
-             'Abertura do inventário extrajudicial em 05/07/2024.\n' +
-             'Avaliação dos dois imóveis em 22/08/2024.\n' +
-             'Recolhimento do ITCMD em 10/09/2024.\n' +
-             'Escritura de partilha lavrada em 18/10/2024.\n' +
-             'Registro no Registro de Imóveis em 04/11/2024.';
-  VK.titulo = 'Cronologia do inventário';
-  VK.tipo = 'timeline';
-  vkSalva();
-  if(typeof go === 'function') go('visuallaw');
-  setTimeout(() => { vkDesenha(); }, 20);
-  toastK('Exemplo carregado');
-};
-
-/* ---------- copiar, colar e arquivos ---------- */
-function vkAviso(msg, erro){
-  const a = q('vkAviso');
-  if(a) a.innerHTML = '<div class="vk-aviso'+(erro?' erro':'')+'">'+E(msg)+'</div>';
-}
-async function vkCopiaTexto(txt){
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    await navigator.clipboard.writeText(txt);
-    return;
-  }
-  const ta = document.createElement('textarea');
-  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  const ok = document.execCommand('copy'); ta.remove();
-  if(!ok) throw new Error('cópia não autorizada');
-}
-window.__vkCopiarTexto = async function(){
-  const t = q('vkTexto');
-  const txt = t ? t.value : VK.texto;
-  if(!String(txt||'').trim()){ vkAviso('Escreva ou importe um texto primeiro.', true); return; }
-  try{ await vkCopiaTexto(txt); toastK('Texto copiado'); }
-  catch(e){ vkAviso('Selecione o texto e use Ctrl+C para copiar.', true); }
-};
-window.__vkColar = async function(){
-  try{
-    if(!navigator.clipboard || !navigator.clipboard.readText) throw new Error('sem leitura');
-    const txt = await navigator.clipboard.readText();
-    if(!txt.trim()){ vkAviso('A área de transferência está vazia.', true); return; }
-    VK.texto = txt;
-    const t = q('vkTexto'); if(t) t.value = txt;
-    vkSalva(); vkDesenha(); vkAviso('Texto colado.');
-  }catch(e){
-    const t = q('vkTexto');
-    if(t){ t.focus(); vkAviso('Clique no campo e use Ctrl+V (ou toque e segure para colar).'); }
-  }
-};
-window.__vkArquivo = function(){
-  const f = q('vkFile'); if(f) f.click();
-};
-async function vkLeArquivo(file){
-  if(!file) return;
-  if(file.size > 15 * 1024 * 1024){ vkAviso('O arquivo deve ter no máximo 15 MB.', true); return; }
-  vkAviso('Lendo ' + file.name + '…');
-  try{
-    const txt = await vkExtractFileText(file);
-    if(!txt || txt.trim().length < 3) throw new Error('não encontrei texto legível');
-    VK.texto = txt.slice(0, 60000);
-    const t = q('vkTexto'); if(t) t.value = VK.texto;
-    vkSalva(); vkDesenha();
-    vkAviso('Arquivo incluído: ' + file.name + '. O texto foi lido somente neste navegador.');
-    toastK('Arquivo incluído');
-  }catch(e){
-    vkAviso('Não consegui ler este arquivo. ' + (e.message || 'Tente TXT, DOCX ou PDF com texto.'), true);
-  }finally{
-    const f = q('vkFile'); if(f) f.value = '';
-  }
-}
-
-/* ---------- Mia: organiza o conteúdo e escolhe o visual ---------- */
-function vkResumoLocal(txt){
-  const linhas = linhasDe(txt).filter(l => l.length > 2);
-  const datas = dadosTimeline(txt);
-  if(datas.length && datas[0].iso){
-    return datas.slice(0, 10).map(d => d.when + ' — ' + d.titulo + ': ' + d.desc).join('\n');
-  }
-  return linhas.slice(0, 10).join('\n');
-}
-function vkTipoSugerido(txt){
-  const n = norm(txt);
-  if(/\b(autor|autora|requerente|reu|requerido|executado)\s*:/.test(n)) return 'partes';
-  if(extraiDatas(txt).length >= 2) return 'timeline';
-  if(/R\$\s?[\d.,]+/.test(txt) && linhasDe(txt).filter(l => /R\$/.test(l)).length >= 2) return 'grafico';
-  if(/→|->|=>/.test(txt)) return 'flow';
-  if(/\||;| — | – /.test(txt)) return 'comparativo';
-  return 'timeline';
-}
-async function vkChamaIA(prompt){
-  /* Só usa IA quando houver uma configuração explícita do produto.
-     Não envia o conteúdo do caso para serviços improvisados. */
-  const cfg = window.MIAJUS_IA;
-  if(!cfg || !cfg.endpoint) return null;
-  const r = await fetch(cfg.endpoint, {
-    method:'POST', headers:Object.assign({'Content-Type':'application/json'}, cfg.headers || {}),
-    body:JSON.stringify({prompt:prompt, finalidade:'visual-law'})
-  });
-  if(!r.ok) throw new Error('IA indisponível');
-  const data = await r.json();
-  return data.texto || data.text || data.content || null;
-}
-window.__vkMia = async function(){
-  const t = q('vkTexto'); if(t) VK.texto = t.value;
-  const ti = q('vkTitulo'); if(ti) VK.titulo = ti.value;
-  const txt = String(VK.texto || '').trim();
-  if(txt.length < 12){ vkAviso('Cole um texto ou inclua um arquivo para a Mia organizar.', true); return; }
-  const btn = q('vkBtnMia');
-  if(btn){ btn.disabled = true; btn.textContent = '✦ Mia organizando…'; }
-  vkAviso('A Mia está separando os pontos principais e escolhendo o melhor formato.');
-  try{
-    let organizado = null;
-    try{
-      organizado = await vkChamaIA('Organize este conteúdo jurídico para um visual. Preserve datas, nomes e valores; não invente fatos. Devolva uma linha por ponto.\n\n' + txt.slice(0,18000));
-    }catch(e){ /* a organização local continua disponível */ }
-    if(organizado && String(organizado).trim().length > 12){
-      VK.texto = String(organizado).trim();
-      if(t) t.value = VK.texto;
-    }else{
-      const resumo = vkResumoLocal(txt);
-      if(resumo && resumo.length > 12){ VK.texto = resumo; if(t) t.value = resumo; }
-    }
-    VK.tipo = vkTipoSugerido(VK.texto);
-    if(!VK.titulo) VK.titulo = 'Resumo visual do caso';
-    vkSalva();
-    if(typeof go === 'function') go('visuallaw');
-    setTimeout(() => {
-      vkDesenha();
-      vkAviso(organizado ? 'Visual gerado com a Mia IA. Revise o conteúdo antes de usar.' :
-        'Visual gerado com a organização automática da Mia, neste navegador. Revise antes de usar. A IA externa ainda não está conectada.');
-      toastK('Mia gerou o visual');
-    }, 30);
-  }finally{
-    if(btn){ btn.disabled = false; btn.textContent = '✦ Gerar com Mia IA'; }
-  }
-};
-
-/* ---------- copiar e baixar o desenho ---------- */
-function vkDownload(blob, nome){
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = nome;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-}
-function vkPngAtual(cb){
-  const svg = vkSvgAtual();
-  if(!svg){ cb(null); return; }
-  vkParaPNG(new XMLSerializer().serializeToString(svg), data => {
-    if(!data){ cb(null); return; }
-    const partes = data.split(',');
-    const bin = atob(partes[1]);
-    const bytes = new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
-    cb(new Blob([bytes], {type:'image/png'}));
-  });
-}
-window.__vkCopiar = async function(){
-  if(!vkSvgAtual()){ vkAviso('Gere o visual primeiro.', true); return; }
-  vkPngAtual(async blob => {
-    if(!blob){ vkAviso('Não foi possível copiar a imagem.', true); return; }
-    try{
-      if(!navigator.clipboard || typeof ClipboardItem === 'undefined') throw new Error('sem imagem');
-      await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
-      toastK('Visual copiado — cole no Word ou na peça');
-    }catch(e){
-      /* fallback: copia o SVG, útil em editores compatíveis */
-      try{
-        const svg = new XMLSerializer().serializeToString(vkSvgAtual());
-        await vkCopiaTexto(svg);
-        vkAviso('Código do visual copiado. Para colar como imagem no Word, use Download PNG.');
-      }catch(_){ vkAviso('Seu navegador não liberou a cópia da imagem. Use Download PNG.', true); }
-    }
-  });
-};
-window.__vkSVG = function(){
-  const svg = vkSvgAtual();
-  if(!svg){ vkAviso('Gere o visual primeiro.', true); return; }
-  const txt = new XMLSerializer().serializeToString(svg);
-  vkDownload(new Blob([txt], {type:'image/svg+xml;charset=utf-8'}), 'visual-law-'+(VK.tipo||'visual')+'.svg');
-  toastK('SVG baixado');
-};
-
-/* SVG da área para PNG / impressão */
-function vkSvgAtual(){
-  const box = q('vkStage');
-  if(!box) return null;
-  return box.querySelector('svg');
-}
-window.__vkPNG = function(){
-  const svg = vkSvgAtual();
-  if(!svg){ toastK('Gere o visual primeiro', 'err'); return; }
-  const txt = new XMLSerializer().serializeToString(svg);
-  const blob = new Blob([txt], {type:'image/svg+xml;charset=utf-8'});
-  const url = URL.createObjectURL(blob);
-  const img = new Image();
-  img.onload = () => {
-    const vb = svg.getAttribute('viewBox').split(' ').map(Number);
-    const esc = 2.5;
-    const cv = document.createElement('canvas');
-    cv.width = vb[2] * esc; cv.height = vb[3] * esc;
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.drawImage(img, 0, 0, cv.width, cv.height);
-    URL.revokeObjectURL(url);
-    cv.toBlob(b => {
-      if(!b){ toastK('Não foi possível gerar o PNG', 'err'); return; }
-      vkDownload(b, 'visual-law-' + (VK.tipo||'visual') + '.png');
-      toastK('PNG baixado');
-    }, 'image/png');
-  };
-  img.onerror = () => { toastK('Não foi possível gerar o PNG', 'err'); URL.revokeObjectURL(url); };
-  img.src = url;
-};
-window.__vkImprimir = function(){
-  const box = q('vkStage');
-  if(!box){ return; }
-  const tit = VK.titulo || 'Visual Law';
-  const w = window.open('', '_blank');
-  if(!w){ toastK('O navegador bloqueou a janela de impressão', 'err'); return; }
-  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+E(tit)+'</title>' +
-    '<style>@page{size:A4;margin:16mm}body{margin:0;font-family:Georgia,serif}' +
-    'h1{font-size:15px;text-align:center;margin:0 0 18px;letter-spacing:.04em;text-transform:uppercase}' +
-    'svg{max-width:100%;height:auto}</style></head><body><h1>'+E(tit)+'</h1>' +
-    box.innerHTML + '</body></html>');
-  w.document.close();
-  setTimeout(() => { w.focus(); w.print(); }, 400);
-};
-
-/* ---------- CSS ---------- */
-const VK_CSS = `
-.vk-wrap{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start;margin-top:6px}
-@media(max-width:980px){.vk-wrap{grid-template-columns:1fr}}
-.vk-painel{background:var(--surface);border:1px solid var(--divider,rgba(128,128,128,.25));border-radius:14px;padding:16px}
-.vk-sec{font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--text-muted,var(--text-light));
-  margin:16px 0 7px}
-.vk-sec:first-child{margin-top:0}
-.vk-texto{width:100%;min-height:150px;padding:11px 12px;border-radius:10px;resize:vertical;
-  border:1px solid var(--divider,rgba(128,128,128,.35));background:var(--surface-2,var(--surface));
-  color:inherit;font-size:13px;line-height:1.55;outline:none;font-family:inherit}
-.vk-texto:focus,.vk-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(184,134,219,.18)}
-.vk-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--divider,rgba(128,128,128,.35));
-  background:var(--surface-2,var(--surface));color:inherit;font-size:13.5px;outline:none;font-family:inherit}
-.vk-tipos{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.vk-tipo{text-align:left;padding:9px 10px;border-radius:10px;cursor:pointer;border:1px solid var(--divider,rgba(128,128,128,.3));
-  background:var(--surface-2,var(--surface));color:inherit;font-family:inherit;transition:.15s}
-.vk-tipo b{display:block;font-size:11.5px;line-height:1.25}
-.vk-tipo span{display:block;font-size:9.5px;opacity:.62;margin-top:2px;line-height:1.3}
-.vk-tipo:hover{border-color:var(--primary)}
-.vk-tipo.on{border-color:var(--primary);background:rgba(184,134,219,.16);box-shadow:inset 0 0 0 1px var(--primary)}
-.vk-cores{display:flex;gap:6px;flex-wrap:wrap}
-.vk-cor{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;cursor:pointer;
-  border:1px solid var(--divider,rgba(128,128,128,.3));background:var(--surface-2,var(--surface));
-  color:inherit;font-size:11px;font-family:inherit}
-.vk-cor i{width:13px;height:13px;border-radius:50%;display:block}
-.vk-cor.on{border-color:var(--primary);box-shadow:0 0 0 2px rgba(184,134,219,.3)}
-.vk-acoes-texto{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.vk-acoes-texto .btn{font-size:11px;padding:7px 10px}
-.vk-arquivo-info{font-size:11px;color:var(--text-light);margin-top:6px}
-.vk-aviso.erro{background:rgba(240,118,142,.12);border-color:rgba(240,118,142,.5)}
-#vkBtnMia:disabled{opacity:.65;cursor:wait}
-.vk-aviso{margin-top:10px;padding:9px 12px;border-radius:9px;font-size:12px;line-height:1.5;
-  background:rgba(232,190,104,.18);border:1px solid rgba(232,190,104,.5)}
-.vk-palco{background:var(--surface);border:1px solid var(--divider,rgba(128,128,128,.25));border-radius:14px;padding:16px}
-.vk-cab{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
-.vk-cab span{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--primary)}
-.vk-cab b{font-size:15px}
-.vk-stage{background:#fff;border-radius:10px;padding:18px;min-height:320px;
-  display:flex;align-items:flex-start;justify-content:center}
-.vk-vazio{color:#6B5F78;font-size:13px;text-align:center;padding:40px 20px;line-height:1.6;white-space:pre-line}
-`;
-
-function vkInjetaCSS(){
-  if(q('vk-css')) return;
-  const st = document.createElement('style');
-  st.id = 'vk-css';
-  st.textContent = VK_CSS;
-  document.head.appendChild(st);
-}
-
-/* ---------- instalação: troca a tela com cadeado ---------- */
-function vkInstala(){
-  vkInjetaCSS();
-  if(typeof V === 'undefined' || !V) return false;
-  const antiga = V.visuallaw;
-  if(antiga && antiga.__vk) return true;
-  V.visuallaw = function(){
-    setTimeout(vkDesenha, 40);
-    return vkTela();
-  };
-  V.visuallaw.__vk = true;
-  return true;
-}
-vkInstala();
-
-/* religa o desenho quando o texto muda (delegação, sem oninput inline) */
-document.addEventListener('input', e => {
-  if(e.target && (e.target.id === 'vkTexto' || e.target.id === 'vkTitulo')) __vkRecalc();
-}, true);
-document.addEventListener('change', e => {
-  if(e.target && e.target.id === 'vkFile') vkLeArquivo(e.target.files && e.target.files[0]);
-}, true);
-
-/* se o app remontar a tela, garante a troca de novo */
-setInterval(vkInstala, 1200);
-
-window.__VK = { TIPOS, dadosTimeline, dadosFlow, dadosMapa, desQR, vkSvg };
-
-/* ============================================================
-   PONTE COM A PEÇA — insere o visual dentro da folha
-   ============================================================ */
-let VKP = { tipo:'timeline', cor:'violeta', texto:'', titulo:'' };
-let VKP_CARET = null;
-
-/* guarda onde a pessoa clicou dentro da folha */
-document.addEventListener('click', e => {
-  const sheet = q('kmSheet');
-  if(sheet && sheet.contains(e.target)){
-    const sel = window.getSelection();
-    if(sel && sel.rangeCount && sheet.contains(sel.anchorNode)) VKP_CARET = sel.getRangeAt(0).cloneRange();
-  }
-}, true);
-
-/* converte o SVG em PNG (dataURL) — .doc e impressão só entendem imagem */
-function vkParaPNG(svgStr, cb){
-  const vb = (svgStr.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/) || []);
-  const w = parseFloat(vb[1] || 760), h = parseFloat(vb[2] || 400);
-  const esc = 3;
-  const url = URL.createObjectURL(new Blob([svgStr], {type:'image/svg+xml;charset=utf-8'}));
-  const img = new Image();
-  img.onload = () => {
-    const cv = document.createElement('canvas');
-    cv.width = Math.round(w * esc); cv.height = Math.round(h * esc);
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.drawImage(img, 0, 0, cv.width, cv.height);
-    URL.revokeObjectURL(url);
-    try{ cb(cv.toDataURL('image/png')); }catch(e){ cb(null); }
-  };
-  img.onerror = () => { URL.revokeObjectURL(url); cb(null); };
-  img.src = url;
-}
-
-/* abre o painel de inserção dentro da janela da peça */
-window.__vkNaPeca = function(){
-  const sheet = q('kmSheet');
-  if(!sheet){ toastK('Abra uma peça primeiro', 'err'); return; }
-
-  /* ponto de partida: o texto que já está na peça */
-  const base = (sheet.innerText || '').trim();
-  if(!VKP.texto) VKP.texto = base.slice(0, 2600);
-
-  const tipos = TIPOS.map(t =>
-    '<button class="vkp-tipo'+(VKP.tipo===t.id?' on':'')+'" onclick="__vkpTipo(\''+t.id+'\')">'+t.nome+'</button>').join('');
-  const cores = Object.keys(CORES).map(k =>
-    '<button class="vkp-cor'+(VKP.cor===k?' on':'')+'" onclick="__vkpCor(\''+k+'\')" title="'+CORES[k].nome+'">' +
-    '<i style="background:linear-gradient(135deg,'+CORES[k].a+','+CORES[k].b+')"></i></button>').join('');
-
-  const alvo = q('vkPainelPeca');
-  const html =
-    '<div style="position:fixed;inset:0;z-index:9999;background:rgba(12,6,18,.55);display:flex;' +
-      'align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)__vkpFechar()">' +
-      '<div style="background:var(--surface,#fff);color:var(--text,#1E0F19);border-radius:16px;' +
-        'max-width:920px;width:100%;max-height:90vh;overflow:auto;padding:18px 20px;' +
-        'box-shadow:0 30px 80px rgba(0,0,0,.4)">' +
-        '<div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">' +
-          '<div><h3 style="margin:0;font-size:17px">Inserir visual na peça</h3>' +
-          '<p style="margin:3px 0 0;font-size:12px;opacity:.7">O desenho entra na folha como imagem, ' +
-          'no ponto em que você clicou. Sem clique, entra antes da assinatura.</p></div>' +
-          '<button onclick="__vkpFechar()" style="margin-left:auto;width:30px;height:30px;border:0;' +
-            'background:transparent;color:inherit;font-size:15px;cursor:pointer">✕</button>' +
-        '</div>' +
-        '<div style="display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start" class="vkp-grid">' +
-          '<div>' +
-            '<label style="display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;' +
-              'text-transform:uppercase;opacity:.7;margin-bottom:5px">Texto do visual</label>' +
-            '<textarea id="vkpTexto" style="width:100%;min-height:120px;padding:9px 10px;border-radius:9px;' +
-              'border:1px solid var(--divider,rgba(128,128,128,.3));background:var(--surface-2,#f7f2fc);' +
-              'color:inherit;font-size:12px;line-height:1.5;resize:vertical;font-family:inherit">'+E(VKP.texto)+'</textarea>' +
-            '<div style="font-size:10.5px;opacity:.6;margin-top:5px;line-height:1.45">' +
-              'Já vem com o texto da peça. Apague o que não interessa e deixe só os marcos.</div>' +
-            '<div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;' +
-              'opacity:.7;margin:12px 0 5px">Tipo</div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:5px">'+tipos+'</div>' +
-            '<div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;' +
-              'opacity:.7;margin:12px 0 5px">Cor</div>' +
-            '<div style="display:flex;gap:6px">'+cores+'</div>' +
-            '<div style="display:flex;gap:7px;margin-top:14px;flex-wrap:wrap">' +
-              '<button onclick="__vkpInserir()" style="flex:1;padding:10px 14px;border-radius:9px;border:0;' +
-                'background:#8B5FB0;color:#fff;font-weight:700;font-size:13px;cursor:pointer">Inserir na peça</button>' +
-            '</div>' +
-            '<div id="vkpAviso" style="font-size:11.5px;margin-top:8px"></div>' +
-          '</div>' +
-          '<div><div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;' +
-            'opacity:.7;margin-bottom:6px">Prévia</div>' +
-            '<div id="vkpPrev" style="background:#fff;border-radius:10px;padding:12px;min-height:200px;' +
-              'display:flex;align-items:flex-start;justify-content:center;overflow:auto"></div></div>' +
-        '</div>' +
-      '</div></div>';
-
-  let host = document.getElementById('vkPainelPeca');
-  if(!host){ host = document.createElement('div'); host.id = 'vkPainelPeca'; document.body.appendChild(host); }
-  host.innerHTML = html;
-  document.addEventListener('input', vkpDelegado, true);
-  setTimeout(vkpDesenha, 40);
-};
-
-function vkpDelegado(e){
-  if(e.target && e.target.id === 'vkpTexto'){ VKP.texto = e.target.value; vkpDesenha(); }
-}
-window.__vkpTipo = function(id){ VKP.tipo = id; vkpDesenha();
-  document.querySelectorAll('.vkp-tipo').forEach(b => b.classList.remove('on'));
-  const t = TIPOS.find(x=>x.id===id); if(t){ document.querySelectorAll('.vkp-tipo').forEach(b=>{if(b.textContent===t.nome)b.classList.add('on')}); } };
-window.__vkpCor = function(id){ VKP.cor = id;
-  document.querySelectorAll('.vkp-cor').forEach(b => b.classList.remove('on'));
-  const i = Object.keys(CORES).indexOf(id);
-  const bs = document.querySelectorAll('.vkp-cor'); if(bs[i]) bs[i].classList.add('on');
-  vkpDesenha(); };
-window.__vkpFechar = function(){
-  const h = document.getElementById('vkPainelPeca');
-  if(h) h.innerHTML = '';
-  document.removeEventListener('input', vkpDelegado, true);
-};
-function vkpDesenha(){
-  const box = q('vkpPrev');
-  if(!box) return;
-  const svg = vkSvg(VKP.tipo, VKP.texto, VKP.titulo || 'Visual do caso', VKP.cor);
-  box.innerHTML = svg || '<div style="color:#6B5F78;font-size:12.5px;text-align:center;padding:36px 16px;' +
-    'line-height:1.6">Cole mais texto para o visual aparecer.</div>';
-}
-window.__vkpInserir = function(){
-  const ta = q('vkpTexto'); if(ta) VKP.texto = ta.value;
-  const svg = vkSvg(VKP.tipo, VKP.texto, VKP.titulo || 'Visual do caso', VKP.cor);
-  const aviso = q('vkpAviso');
-  if(!svg){ if(aviso) aviso.innerHTML = '<span style="color:#B3261E">Sem texto suficiente para montar o visual.</span>'; return; }
-  if(aviso) aviso.textContent = 'Gerando imagem…';
-
-  vkParaPNG(svg, dataUrl => {
-    if(!dataUrl){ if(aviso) aviso.innerHTML = '<span style="color:#B3261E">Não foi possível converter em imagem.</span>'; return; }
-    const sheet = q('kmSheet');
-    if(!sheet){ if(aviso) aviso.innerHTML = '<span style="color:#B3261E">A peça foi fechada.</span>'; return; }
-
-    const fig = document.createElement('div');
-    fig.className = 'vk-na-peca';
-    fig.setAttribute('contenteditable','false');
-    fig.innerHTML = '<img src="'+dataUrl+'" alt="Visual Law" ' +
-      'style="width:100%;max-width:100%;height:auto;display:block;margin:16px auto 6px;border:1px solid #E4DAEE;border-radius:8px">' +
-      '<div style="text-align:center;font-size:10px;color:#7A6A86;margin-bottom:16px">' +
-      E((TIPOS.find(t=>t.id===VKP.tipo)||{}).nome || 'Visual') + ' · Visual Law</div>';
-
-    /* onde inserir: no ponto do clique, se ele ainda existir; senão antes da assinatura */
-    let inserido = false;
-    try{
-      if(VKP_CARET && sheet.contains(VKP_CARET.startContainer)){
-        const r = VKP_CARET.cloneRange();
-        r.collapse(false);
-        r.insertNode(fig);
-        inserido = true;
-      }
-    }catch(e){ inserido = false; }
-
-    if(!inserido){
-      /* antes da assinatura; sem assinatura, antes do rodapé */
-      const sig = sheet.querySelector('.dk-sig');
-      const foot = sheet.querySelector('.dk-foot');
-      if(sig) sheet.insertBefore(fig, sig);
-      else if(foot) sheet.insertBefore(fig, foot);
-      else sheet.appendChild(fig);
-    }
-    fig.scrollIntoView({behavior:'smooth', block:'center'});
-    VKP_CARET = null;
-    if(aviso) aviso.innerHTML = '<span style="color:#2E7D5B">Visual inserido na peça.</span>';
-    toastK('Visual inserido na peça');
-    setTimeout(() => { if(q('vkPainelPeca')) __vkpFechar(); }, 700);
-  });
-};
-window.__vkExtractFileText = vkExtractFileText;
-window.__vkChamaIA = vkChamaIA;
-
-})();
-
-</script>
-<script id="vk-ferramentas">
-/* ============================================================
-   VISUAL LAW — ferramentas de IA e edição
-   Módulo que amplia o estúdio: transforma texto em visual, formata,
-   resume, aprimora, busca na base interna, mapas, ícones e QR real.
-   Tudo roda no próprio navegador — nenhum texto sai para a internet.
-   ============================================================ */
-(function(){
-'use strict';
-
-/* ---------------- lista de ferramentas ----------------
-   Cada uma abre um painel próprio. 'ia' marca as que usam
-   processamento de linguagem (aqui, local e determinístico). */
-const FERRAMENTAS = [
-  {id:'visual',   nome:'Visual Inteligente',    ico:'✦', ia:true,
-   desc:'Cole um texto e a ferramenta escolhe o melhor desenho: linha do tempo, fluxo, mapa ou tabela.'},
-  {id:'formatar', nome:'Formatação Inteligente', ico:'★', ia:true,
-   desc:'Organiza a petição em título, fatos, fundamentos e pedidos, com modelo visual.'},
-  {id:'texto',    nome:'Texto aprimorado',      ico:'✎', ia:true,
-   desc:'Deixa o texto mais objetivo: tira repetição, troca "eu acho" por afirmação e corta o excesso.'},
-  {id:'resumo',   nome:'Resumo jurídico',       ico:'§', ia:true,
-   desc:'Extrai o essencial: partes, pedido, decisão e pontos de atenção, em quadro.'},
-  {id:'busca',    nome:'Buscador de Jurisprudência', ico:'⌕', ia:false, novo:true,
-   desc:'Busca na sua base interna por tema, tribunal ou expressão. Traz ementa e fonte, com botão de inserir na peça.'},
-  {id:'mapa',     nome:'Mapa mental',           ico:'◉', ia:true,
-   desc:'Tema no centro e ramificações — bom para tese, tópicos de contestação e plano de ação.'},
-  {id:'tabela',   nome:'Tabela organizadora',   ico:'▦', ia:true,
-   desc:'Cola dados com | ou ; e vira tabela comparativa alinhada.'},
-  {id:'linha',    nome:'Linha do tempo',        ico:'◷', ia:true,
-   desc:'Reconhece datas e verbos processuais e monta a cronologia.'},
-  {id:'fluxo',    nome:'Fluxograma',            ico:'⇉', ia:true,
-   desc:'Transforma o rito em etapas encadeadas, com decisão e desvio.'},
-  {id:'grafico',  nome:'Gráfico',               ico:'▥', ia:true,
-   desc:'Lê "Honorários: R$ 12.000" e desenha as barras comparativas.'},
-  {id:'icones',   nome:'Biblioteca de ícones',  ico:'❖', ia:false,
-   desc:'Ícones vetoriais para colocar nos títulos: balança, martelo, contrato, prazo, acordo, dinheiro.'},
-  {id:'qrcode',   nome:'QR Code',               ico:'⬚', ia:false,
-   desc:'Gera QR Code de verdade a partir de um link (codifica e lê de volta no celular).'}
-];
-
-/* ---------------- utilidades ---------------- */
-function q(id){ return document.getElementById(id); }
-function E(s){
-  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function toast(msg, tipo){
-  try{ if(typeof toastK === 'function') return toastK(msg, tipo); }catch(e){}
-  try{ if(typeof toast === 'function') return toast(msg, tipo); }catch(e){}
-  alert(msg);
-}
-function cores(){
-  return (window.CORES_VK || (window.__VK && window.__VK.CORES)) || null;
-}
-
-/* ============================================================
-   1. MOTOR DE ANÁLISE — leitura do texto
-   ============================================================ */
-
-const MESES = {janeiro:1,fevereiro:2,'março':3,marco:3,abril:4,maio:5,junho:6,julho:7,
-  agosto:8,setembro:9,outubro:10,novembro:11,dezembro:12};
-
-/* acha datas em dd/mm/aaaa, "12 de março de 2024" e 2024 */
-function achaDatas(txt){
-  const out = [];
-  const re1 = /\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})\b/g;
-  let m;
-  while((m = re1.exec(txt))){
-    let d = +m[1], me = +m[2], a = +m[3];
-    if(a < 100) a += 2000;
-    if(d >= 1 && d <= 31 && me >= 1 && me <= 12 && a > 1900 && a < 2100){
-      out.push({pos:m.index, dia:d, mes:me, ano:a,
-        texto:m[0], iso:`${a}-${String(me).padStart(2,'0')}-${String(d).padStart(2,'0')}`});
-    }
-  }
-  const re2 = /\b(\d{1,2})\s+de\s+([a-zçãéíóúâêô]+)\s+de\s+(\d{4})\b/gi;
-  while((m = re2.exec(txt))){
-    const me = MESES[m[2].toLowerCase()];
-    if(me && !out.some(d => d.pos === m.index)){
-      out.push({pos:m.index, dia:+m[1], mes:me, ano:+m[3], texto:m[0],
-        iso:`${m[3]}-${String(me).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`});
-    }
-  }
-  return out.sort((a,b) => a.pos - b.pos);
-}
-
-/* divide em linhas úteis (ignora vazias e cabeçalhos soltos) */
-function linhasUteis(txt){
-  return String(txt || '')
-    .split(/\r?\n|(?<=\.)\s{2,}/)
-    .map(l => l.replace(/\s+/g,' ').trim())
-    .filter(l => l.length > 2);
-}
-
-const VERBOS = new RegExp('\\b(protocolad[ao]|distribu[ií]d[ao]|citad[ao]|intima[a-z]*|juntad[ao]|' +
-  'proferid[ao]|decis[aã]o|senten[cç]a|ac[oó]rd[aã]o|apela[cç][aã]o|audi[eê]ncia|contratad[ao]|' +
-  'assinad[ao]|falecid[ao]|casament[ao]|div[oó]rcio|escritura|registr[ao]|pagamento|vencimento|laud[oa])\\b', 'i');
-
-/* seções de uma peça: reconhece títulos em maiúsculas ou com numeração */
-function secoes(txt){
-  const linhas = linhasUteis(txt);
-  const marcas = [
-    {re:/^\s*(I{1,3}|1|[ÚU]NICO)[\.\)\-\s]+(DOS?\s+)?FATOS?\b/i, nome:'Fatos'},
-    {re:/^\s*(II|2)[\.\)\-\s]+(DO\s+)?DIREITO\b/i, nome:'Direito'},
-    {re:/^\s*(III|3)[\.\)\-\s]+(DA\s+)?(FUNDAMENTA|M[EÉ]RITO)/i, nome:'Fundamentos'},
-    {re:/^\s*(IV|4)[\.\)\-\s]+(DOS?\s+)?PEDIDOS?\b/i, nome:'Pedidos'},
-    {re:/^\s*(V|5)[\.\)\-\s]+(DO\s+)?(VALOR|REQUERIMENTOS?)/i, nome:'Requerimentos'},
-    {re:/^\s*(DOS\s+)?FATOS?\b/i, nome:'Fatos'},
-    {re:/^\s*(DO\s+)?DIREITO\b/i, nome:'Direito'},
-    {re:/^\s*(DA\s+)?FUNDAMENTA[CÇ][AÃ]O\b/i, nome:'Fundamentos'},
-    {re:/^\s*(DOS\s+)?PEDIDOS?\b/i, nome:'Pedidos'},
-    {re:/^\s*CONCLUS[ÃA]O\b/i, nome:'Conclusão'},
-    {re:/^\s*(DO\s+)?(OBJETO|ESCOPO)\b/i, nome:'Objeto'},
-    {re:/^\s*(DAS?\s+)?CL[ÁA]USULAS?\b/i, nome:'Cláusulas'},
-    {re:/^\s*(DO\s+)?PRE[CÇ]O\b/i, nome:'Preço'}
-  ];
-  const achadas = [];
-  linhas.forEach((l, i) => {
-    for(const mk of marcas){
-      if(mk.re.test(l) && l.length < 90){
-        if(!achadas.some(a => a.nome === mk.nome)) achadas.push({nome:mk.nome, linha:i});
-        break;
-      }
-    }
-  });
-  return {linhas, achadas};
-}
-
-/* pontua qual visual combina com o texto */
-function sugereTipo(txt){
-  const t = String(txt || '');
-  const datas = achaDatas(t);
-  const linhas = linhasUteis(t);
-  const nb = (t.match(/\n/g) || []).length + 1;
-  const temPipe = /[|;\t]/.test(t) && linhas.length >= 3;
-  const temValor = /R\$\s?[\d.]+,?\d{0,2}/.test(t);
-  const temEtapa = /\b(etapa|fase|primeiro|segundo|por fim|em seguida|depois|ent[ãa]o)\b/i.test(t);
-  const temPartes = /\b(autor|autora|r[eé]u|r[eé]|requerente|requerido|exequente|executado)\b/i.test(t);
-
-  if(datas.length >= 3) return {tipo:'timeline', porque:`achei ${datas.length} datas no texto`};
-  if(temValor && linhas.length >= 2) return {tipo:'grafico', porque:'achei valores em reais'};
-  if(temPipe) return {tipo:'tabela', porque:'achei campos separados por | ou ;'};
-  if(temEtapa && nb >= 3) return {tipo:'flow', porque:'achei marcas de etapa (primeiro, depois…)'};
-  if(temPartes) return {tipo:'partes', porque:'achei autor/réu/requerente'};
-  if(nb >= 4) return {tipo:'mapa', porque:`são ${nb} linhas — dá um mapa com ramos`};
-  return {tipo:'comparativo', porque:'poucas linhas — melhor lado a lado'};
-}
-
-/* resumo estruturado (extrativo, sem inventar) */
-function resumoJuridico(txt){
-  const {linhas, achadas} = secoes(txt);
-  const datas = achaDatas(txt);
-  const valores = [];
-  const reVal = /R\$\s?([\d.]+(?:,\d{2})?)/g;
-  let m;
-  while((m = reVal.exec(txt))){
-    const n = parseFloat(m[1].replace(/\./g,'').replace(',','.'));
-    if(!isNaN(n)) valores.push({texto:m[0], valor:n});
-  }
-  const partes = [];
-  const reParte = /\b(autor[a]?|r[eé]u|requerente|requerid[oa]|exequente|executad[oa]|apelante|apelad[oa])\s*[:\-–]\s*([^\n;.]{3,70})/gi;
-  while((m = reParte.exec(txt))){
-    partes.push({papel:m[1], nome:m[2].trim()});
-  }
-  const pedidos = [];
-  linhas.forEach(l => {
-    if(/^(a\)|b\)|c\)|i\)|ii\)|iii\)|\d+\))/i.test(l) || /^(requer|prequer|pleiteia|pede)/i.test(l)){
-      pedidos.push(l.replace(/^\s*([a-z]\)|i+v?\)|\d+\))\s*/i,''));
-    }
-  });
-  return {linhas, achadas, datas, valores, partes, pedidos};
-}
-
-/* deixa o texto mais direto: sem muletas de linguagem e sem repetição */
-function aprimoraTexto(txt){
-  let t = String(txt || '');
-  const trocas = [
-    [/\b(eu\s+)?(acho|penso|acredito|entendo)\s+que\s+/gi, ''],
-    [/\b(venho\s+por\s+meio\s+deste|por\s+meio\s+da\s+presente|atrav[eé]s\s+do\s+presente)\b/gi, 'por este instrumento'],
-    [/\bno\s+que\s+(se\s+refere|diz\s+respeito)\s+a\b/gi, 'sobre'],
-    [/\b(no\s+momento\s+oportuno|oportunamente)\b/gi, 'na forma da lei'],
-    [/\b(fica\s+desde\s+j[aá]|desde\s+j[aá])\b/gi, ''],
-    [/\b(conforme\s+já\s+mencionado\s+acima|como\s+dito\s+alhures)\b/gi, 'como visto'],
-    [/\b(cabe\s+destacar\s+que|cumpre\s+salientar\s+que|importa\s+ressaltar\s+que)\b/gi, ''],
-    [/\b(no\s+presente\s+caso|no\s+caso\s+em\s+tela|in\s+casu)\b/gi, 'neste caso'],
-    [/\b(diante\s+do\s+exposto|ante\s+o\s+exposto)\b/gi, 'por isso'],
-    [/\b(face\s+ao\s+exposto|posto\s+isso)\b/gi, 'por isso'],
-    [/\b(doravante|outrossim|ademais|destarte|por\s+conseguinte)\b/gi, 'além disso'],
-    [/\s{2,}/g, ' ']
-  ];
-  trocas.forEach(([re, sub]) => { t = t.replace(re, sub); });
-  t = t.replace(/\s+([,.;:])/g, '$1').replace(/\.\s*\./g, '.');
-  t = t.replace(/(^|[.!?]\s+)([a-zçãéíóúâêô])/g, (m, a, b) => a + b.toUpperCase());
-  /* tira linha repetida (mesmo início, 40 chars) */
-  const vistos = new Set();
-  t = t.split(/\r?\n/).filter(l => {
-    const chave = l.trim().slice(0, 40).toLowerCase();
-    if(chave.length < 12) return true;
-    if(vistos.has(chave)) return false;
-    vistos.add(chave); return true;
-  }).join('\n');
-  return t.trim();
-}
-
-/* ============================================================
-   2. RENDERIZADORES SVG (fundo branco, para papel)
-   ============================================================ */
-const TINTA = '#1E0F19';
-const PALETA = {
-  magenta:{a:'#B4246F', b:'#7E4FA8', soft:'#F7E3EE', nome:'Magenta'},
-  violeta:{a:'#7E4FA8', b:'#4A6FA5', soft:'#EDE5F6', nome:'Violeta'},
-  teal:   {a:'#1F7A82', b:'#2E6E74', soft:'#DFF0F1', nome:'Teal'},
-  azul:   {a:'#2A6FA8', b:'#1F7A82', soft:'#E2EDF6', nome:'Azul'},
-  grafite:{a:'#3A3A42', b:'#1E0F19', soft:'#EDEDEF', nome:'Grafite'}
-};
-function pal(c){ return PALETA[c] || PALETA.magenta; }
-
-function svgAbre(W, H){
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"
-    font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">`;
-}
-function quebra(txt, max){
-  const palavras = String(txt || '').split(/\s+/);
-  const linhas = []; let atual = '';
-  palavras.forEach(p => {
-    if((atual + ' ' + p).trim().length > max){ if(atual) linhas.push(atual); atual = p; }
-    else atual = (atual + ' ' + p).trim();
-  });
-  if(atual) linhas.push(atual);
-  return linhas.length ? linhas : [''];
-}
-function vazioSVG(msg){
-  return svgAbre(760, 220) + `<rect width="760" height="220" fill="#FFFFFF"/>
-    <rect x="1" y="1" width="758" height="218" rx="14" fill="none" stroke="#E8DCE5"/>
-    <text x="380" y="112" text-anchor="middle" font-size="15" fill="#8A7A86">${E(msg || 'Cole o texto para desenhar')}</text></svg>`;
-}
-
-/* ---- linha do tempo ---- */
-function desLinha(itens, corId){
-  const p = pal(corId);
-  if(!itens.length) return vazioSVG('Cole um texto com datas (12/03/2024, por exemplo)');
-  const W = 760, passo = 96, topo = 34, H = topo + itens.length * passo + 20;
-  let s = svgAbre(W, H) + `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-  s += `<line x1="112" y1="${topo - 10}" x2="112" y2="${H - 34}" stroke="${p.a}" stroke-width="2.5" stroke-linecap="round"/>`;
-  itens.forEach((it, i) => {
-    const y = topo + i * passo;
-    s += `<circle cx="112" cy="${y}" r="11" fill="#FFFFFF" stroke="${p.a}" stroke-width="3"/>`;
-    s += `<circle cx="112" cy="${y}" r="4.5" fill="${p.b}"/>`;
-    s += `<text x="86" y="${y + 5}" text-anchor="end" font-size="13" font-weight="700" fill="${p.a}">${E(it.data || ('Etapa ' + (i + 1)))}</text>`;
-    const ls = quebra(it.texto, 62).slice(0, 3);
-    ls.forEach((l, k) => {
-      s += `<text x="142" y="${y + 5 + k * 19}" font-size="14" fill="${TINTA}"
-        font-weight="${k === 0 ? 600 : 400}" opacity="${k === 0 ? 1 : .88}">${E(l)}</text>`;
-    });
-  });
-  return s + '</svg>';
-}
-
-/* ---- fluxograma ---- */
-function desFluxo(itens, corId){
-  const p = pal(corId);
-  if(!itens.length) return vazioSVG('Cole as etapas do procedimento, uma por linha');
-  const W = 760, bw = 560, x = 100;
-  let y = 30;
-  const blocos = itens.map((it, i) => {
-    const ls = quebra(it, 58).slice(0, 3);
-    const h = 34 + (ls.length - 1) * 18;
-    const b = {y, h, ls, i};
-    y += h + 42;
-    return b;
-  });
-  const H = y + 14;
-  let s = svgAbre(W, H) + `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-  blocos.forEach((b, i) => {
-    const ultimo = i === blocos.length - 1;
-    s += `<rect x="${x}" y="${b.y}" width="${bw}" height="${b.h}" rx="12"
-      fill="${ultimo ? p.soft : '#FFFFFF'}" stroke="${p.a}" stroke-width="2"/>`;
-    s += `<rect x="${x}" y="${b.y}" width="6" height="${b.h}" rx="3" fill="${p.a}"/>`;
-    s += `<circle cx="${x + 30}" cy="${b.y + b.h / 2}" r="13" fill="${p.a}"/>`;
-    s += `<text x="${x + 30}" y="${b.y + b.h / 2 + 5}" text-anchor="middle" font-size="13"
-      font-weight="700" fill="#FFFFFF">${i + 1}</text>`;
-    b.ls.forEach((l, k) => {
-      s += `<text x="${x + 58}" y="${b.y + (b.h / 2) - ((b.ls.length - 1) * 9) + k * 18 + 5}"
-        font-size="14" fill="${TINTA}" font-weight="${k === 0 ? 600 : 400}">${E(l)}</text>`;
-    });
-    if(!ultimo){
-      const y1 = b.y + b.h, y2 = blocos[i + 1].y;
-      s += `<line x1="${x + bw / 2}" y1="${y1}" x2="${x + bw / 2}" y2="${y2 - 8}"
-        stroke="${p.b}" stroke-width="2" stroke-dasharray="4 4"/>`;
-      s += `<path d="M${x + bw / 2 - 6} ${y2 - 12} L${x + bw / 2} ${y2 - 2} L${x + bw / 2 + 6} ${y2 - 12}"
-        fill="none" stroke="${p.b}" stroke-width="2" stroke-linecap="round"/>`;
-    }
-  });
-  return s + '</svg>';
-}
-
-/* ---- mapa mental ---- */
-function desMapa(tema, ramos, corId){
-  const p = pal(corId);
-  if(!ramos.length) return vazioSVG('Cole as ramificações, uma por linha');
-  const W = 760;
-  const col = 320, n = ramos.length;
-  const esp = 52, H = Math.max(300, n * esp + 60);
-  const cy = H / 2;
-  let s = svgAbre(W, H) + `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-  const cx = 168;
-  ramos.forEach((r, i) => {
-    const y = 30 + i * esp + esp / 2;
-    s += `<path d="M${cx + 92} ${cy} C${cx + 150} ${cy}, ${col - 46} ${y}, ${col - 6} ${y}"
-      fill="none" stroke="${p.b}" stroke-width="2" opacity=".75"/>`;
-    const ls = quebra(r, 34).slice(0, 2);
-    ls.forEach((l, k) => {
-      s += `<text x="${col + 4}" y="${y + 5 + (k - (ls.length - 1) / 2) * 17}" font-size="13.5"
-        fill="${TINTA}">${E(l)}</text>`;
-    });
-    s += `<circle cx="${col - 12}" cy="${y}" r="4.5" fill="${p.a}"/>`;
-  });
-  s += `<ellipse cx="${cx}" cy="${cy}" rx="92" ry="38" fill="${p.soft}" stroke="${p.a}" stroke-width="2.5"/>`;
-  const tl = quebra(tema || 'Tema', 18).slice(0, 2);
-  tl.forEach((l, k) => {
-    s += `<text x="${cx}" y="${cy + 5 + (k - (tl.length - 1) / 2) * 18}" text-anchor="middle"
-      font-size="14" font-weight="700" fill="${p.a}">${E(l)}</text>`;
-  });
-  return s + '</svg>';
-}
-
-/* ---- tabela ---- */
-function desTabela(linhas, corId){
-  const p = pal(corId);
-  const dados = linhas.map(l => l.split(/\s*[|;\t]\s*/).map(c => c.trim()).filter(Boolean)).filter(r => r.length);
-  if(!dados.length) return vazioSVG('Cole as linhas separando as colunas com |');
-  const cols = Math.max(...dados.map(r => r.length));
-  const W = 760, colW = (W - 40) / cols, pad = 10;
-  const metrics = dados.map(r => Math.max(...r.map((c, i) => quebra(c, Math.floor(colW / 7.2)).length)));
-  const alturas = metrics.map(m => Math.max(38, m * 17 + 20));
-  const H = alturas.reduce((a, b) => a + b, 0) + 24;
-  let s = svgAbre(W, H) + `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-  let y = 12;
-  dados.forEach((r, i) => {
-    const h = alturas[i];
-    const cab = i === 0;
-    s += `<rect x="20" y="${y}" width="${W - 40}" height="${h}" fill="${cab ? p.soft : (i % 2 ? '#FCF8FB' : '#FFFFFF')}"
-      stroke="#EADCEC" stroke-width="1"/>`;
-    r.forEach((cel, k) => {
-      if(k >= cols) return;
-      const ls = quebra(cel, Math.floor(colW / 7.2)).slice(0, 4);
-      ls.forEach((l, j) => {
-        s += `<text x="${20 + k * colW + pad}" y="${y + (h / 2) - ((ls.length - 1) * 8.5) + j * 17 + 5}"
-          font-size="13" fill="${cab ? p.a : TINTA}" font-weight="${cab ? 700 : 400}">${E(l)}</text>`;
-      });
-      if(k > 0){
-        s += `<line x1="${20 + k * colW}" y1="${y}" x2="${20 + k * colW}" y2="${y + h}"
-          stroke="#EADCEC" stroke-width="1"/>`;
-      }
-    });
-    y += h;
-  });
-  return s + '</svg>';
-}
-
-/* ---- gráfico de barras ---- */
-function desGrafico(pares, corId){
-  const p = pal(corId);
-  if(!pares.length) return vazioSVG('Cole "Honorários: R$ 12.000", um por linha');
-  const W = 760, topo = 40, base = 40, hBar = 34, gap = 16;
-  const H = topo + pares.length * (hBar + gap) + base;
-  const maxV = Math.max(...pares.map(x => x.valor)) || 1;
-  const x0 = 240, larg = 460;
-  let s = svgAbre(W, H) + `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-  pares.forEach((par, i) => {
-    const y = topo + i * (hBar + gap);
-    const w = Math.max(6, (par.valor / maxV) * larg);
-    s += `<rect x="${x0}" y="${y}" width="${larg}" height="${hBar}" rx="7" fill="${p.soft}"/>`;
-    s += `<rect x="${x0}" y="${y}" width="${w}" height="${hBar}" rx="7" fill="${p.a}"/>`;
-    const nome = quebra(par.nome, 26)[0];
-    s += `<text x="${x0 - 16}" y="${y + hBar / 2 + 5}" text-anchor="end" font-size="13.5"
-      font-weight="600" fill="${TINTA}">${E(nome)}</text>`;
-    s += `<text x="${x0 + w + 10}" y="${y + hBar / 2 + 5}" font-size="13"
-      font-weight="700" fill="${p.b}">${E(par.rotulo)}</text>`;
-  });
-  return s + '</svg>';
-}
-
-/* ---- partes ---- */
-function desPartes(papelA, nomeA, papelB, nomeB, corId){
-  const p = pal(corId);
-  const W = 760, H = 250;
-  let s = svgAbre(W, H) + `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-  const caixa = (x, titulo, nome) => {
-    let o = `<rect x="${x}" y="56" width="300" height="138" rx="14" fill="#FFFFFF" stroke="${p.a}" stroke-width="2"/>`;
-    o += `<rect x="${x}" y="56" width="300" height="6" rx="3" fill="${p.a}"/>`;
-    o += `<text x="${x + 24}" y="94" font-size="12" font-weight="700" fill="${p.a}"
-      letter-spacing="1.2">${E(titulo.toUpperCase())}</text>`;
-    quebra(nome || '—', 30).slice(0, 3).forEach((l, k) => {
-      o += `<text x="${x + 24}" y="${124 + k * 20}" font-size="15" font-weight="600" fill="${TINTA}">${E(l)}</text>`;
-    });
-    return o;
-  };
-  s += caixa(30, papelA || 'Polo ativo', nomeA);
-  s += caixa(430, papelB || 'Polo passivo', nomeB);
-  s += `<circle cx="380" cy="125" r="26" fill="${p.soft}"/>`;
-  s += `<text x="380" y="133" text-anchor="middle" font-size="17" font-weight="700" fill="${p.a}">×</text>`;
-  return s + '</svg>';
-}
-
-/* ---- quadro comparativo ---- */
-function desComparativo(linhas, corId){
-  const p = pal(corId);
-  if(!linhas.length) return vazioSVG('Cole dois lados separados por | para comparar');
-  const W = 760, colW = 340, H = 120 + linhas.length * 52;
-  let s = svgAbre(W, H) + `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-  s += `<rect x="20" y="26" width="720" height="46" rx="10" fill="${p.soft}"/>`;
-  s += `<text x="200" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="${p.a}">Um lado</text>`;
-  s += `<text x="560" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="${p.a}">Outro lado</text>`;
-  linhas.forEach((l, i) => {
-    const partes = l.split(/\s*[|;\t—–]\s*/).map(x => x.trim());
-    const y = 84 + i * 52;
-    if(i % 2 === 0) s += `<rect x="20" y="${y - 22}" width="720" height="48" fill="#FCF8FB"/>`;
-    quebra(partes[0] || '—', 42).slice(0, 2).forEach((t, k) => {
-      s += `<text x="40" y="${y + k * 17}" font-size="13" fill="${TINTA}">${E(t)}</text>`;
-    });
-    quebra(partes[1] || '—', 42).slice(0, 2).forEach((t, k) => {
-      s += `<text x="400" y="${y + k * 17}" font-size="13" fill="${TINTA}">${E(t)}</text>`;
-    });
-    s += `<line x1="380" y1="${y - 20}" x2="380" y2="${y + 24}" stroke="#EADCEC" stroke-width="1"/>`;
-  });
-  return s + '</svg>';
-}
-
-/* ---- cartão de resumo ---- */
-function desResumo(r, titulo, corId){
-  const p = pal(corId);
-  const blocos = [];
-  if(r.partes.length){
-    blocos.push({t:'Partes', v:r.partes.slice(0, 4).map(x => x.papel + ': ' + x.nome).join(' · ')});
-  }
-  if(r.pedidos.length){
-    blocos.push({t:'Pedidos', v:r.pedidos.slice(0, 4).join(' · ')});
-  }
-  if(r.achadas.length){
-    blocos.push({t:'Estrutura', v:r.achadas.map(a => a.nome).join(' · ')});
-  }
-  if(r.datas.length){
-    const d = r.datas.slice(0, 3).map(x => x.texto).join(', ');
-    blocos.push({t:'Datas-chave', v:d + (r.datas.length > 3 ? ` (+${r.datas.length - 3})` : '')});
-  }
-  if(r.valores.length){
-    const v = r.valores.slice(0, 3).map(x => x.texto).join(' · ');
-    blocos.push({t:'Valores', v});
-  }
-  if(!blocos.length) blocos.push({t:'Texto', v:r.linhas.slice(0, 3).join(' · ').slice(0, 210)});
-  const alturas = blocos.map(b => Math.max(56, quebra(b.v, 62).slice(0, 3).length * 18 + 38));
-  const H = 82 + alturas.reduce((a, b) => a + b + 12, 0);
-  const W = 760;
-  let s = svgAbre(W, H) + `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-  s += `<text x="30" y="44" font-size="19" font-weight="700" fill="${TINTA}">${E(titulo || 'Resumo jurídico')}</text>`;
-  s += `<rect x="30" y="56" width="64" height="3" rx="1.5" fill="${p.a}"/>`;
-  let y = 80;
-  blocos.forEach(b => {
-    const h = alturas[blocos.indexOf(b)];
-    s += `<rect x="30" y="${y}" width="${W - 60}" height="${h}" rx="10" fill="#FCF8FB" stroke="#EFE2EC"/>`;
-    s += `<rect x="30" y="${y}" width="4" height="${h}" rx="2" fill="${p.a}"/>`;
-    s += `<text x="50" y="${y + 22}" font-size="11.5" font-weight="700" fill="${p.a}" letter-spacing="1">${E(b.t.toUpperCase())}</text>`;
-    quebra(b.v, 64).slice(0, 3).forEach((l, k) => {
-      s += `<text x="50" y="${y + 44 + k * 18}" font-size="13.5" fill="${TINTA}">${E(l)}</text>`;
-    });
-    y += h + 12;
-  });
-  return s + '</svg>';
-}
-
-/* ---- cartão de tópicos (formatação) ---- */
-function desTopicos(titulo, secoesArr, corId){
-  const p = pal(corId);
-  const W = 760;
-  const linhas = secoesArr.reduce((a, s) => a + Math.max(1, quebra(s.resumo, 58).length), 0);
-  const H = 96 + secoesArr.length * 62 + 16;
-  let s = svgAbre(W, H) + `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-  s += `<rect x="0" y="0" width="${W}" height="74" fill="${p.soft}"/>`;
-  s += `<text x="30" y="44" font-size="19" font-weight="700" fill="${TINTA}">${E(titulo || 'Estrutura da peça')}</text>`;
-  s += `<text x="30" y="62" font-size="11.5" fill="${p.a}" letter-spacing="1">MODELO VISUAL · ${secoesArr.length} BLOCOS</text>`;
-  secoesArr.forEach((sec, i) => {
-    const y = 96 + i * 62;
-    s += `<circle cx="44" cy="${y + 14}" r="14" fill="${p.a}"/>`;
-    s += `<text x="44" y="${y + 19}" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">${i + 1}</text>`;
-    s += `<text x="70" y="${y + 18}" font-size="14.5" font-weight="700" fill="${TINTA}">${E(sec.nome)}</text>`;
-    quebra(sec.resumo, 62).slice(0, 2).forEach((l, k) => {
-      s += `<text x="70" y="${y + 36 + k * 17}" font-size="12.5" fill="#5C4A58">${E(l)}</text>`;
-    });
-    if(i < secoesArr.length - 1){
-      s += `<line x1="44" y1="${y + 30}" x2="44" y2="${y + 48}" stroke="${p.a}" stroke-width="1.5"
-        stroke-dasharray="3 3"/>`;
-    }
-  });
-  return s + '</svg>';
-}
-
-/* ---- QR Code de verdade (versão 3, correção M) ---- */
-function qrMatriz(texto){
-  /* implementação compacta: versão 2-4, modo byte, nível M */
-  const dados = (function(t){
-    const utf8 = unescape(encodeURIComponent(t));
-    const bits = [];
-    const push = (v, n) => { for(let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
-    push(4, 4); /* byte mode */
-    const len = utf8.length;
-    const cc = len < 32 ? 8 : 16;
-    push(len, cc);
-    for(let i = 0; i < utf8.length; i++) push(utf8.charCodeAt(i), 8);
-    /* terminador */
-    const cap = cc === 8 ? 152 : 272;
-    const room = cap - bits.length;
-    for(let i = 0; i < Math.min(4, room); i++) bits.push(0);
-    while(bits.length % 8) bits.push(0);
-    const bytes = [];
-    for(let i = 0; i < bits.length; i += 8){
-      let b = 0;
-      for(let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-      bytes.push(b);
-    }
-    const pads = [0xEC, 0x11];
-    let k = 0;
-    while(bytes.length < cap / 8){ bytes.push(pads[k++ % 2]); }
-    return bytes;
-  })(texto);
-
-  /* Reed-Solomon */
-  const EXP = new Array(512), LOG = new Array(256);
-  (function(){
-    let x = 1;
-    for(let i = 0; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if(x & 0x100) x ^= 0x11d; }
-    for(let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-  })();
-  const mul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
-  function rs(data, ecLen){
-    let gen = [1];
-    for(let i = 0; i < ecLen; i++){
-      const ng = new Array(gen.length + 1).fill(0);
-      for(let j = 0; j < gen.length; j++){
-        ng[j] ^= mul(gen[j], 1);
-        ng[j + 1] ^= mul(gen[j], EXP[i]);
-      }
-      gen = ng;
-    }
-    const res = data.concat(new Array(ecLen).fill(0));
-    for(let i = 0; i < data.length; i++){
-      const c = res[i];
-      if(c !== 0) for(let j = 0; j < gen.length; j++) res[i + j] ^= mul(gen[j], c);
-    }
-    return res.slice(data.length);
-  }
-
-  const len = dados.length;
-  let ver, ecLen, blocos;
-  if(len <= 19){ ver = 2; ecLen = 16; blocos = 1; }
-  else if(len <= 34){ ver = 3; ecLen = 26; blocos = 1; }
-  else if(len <= 44){ ver = 4; ecLen = 18; blocos = 2; }
-  else { return null; } /* texto longo demais para QR v2-4 */
-
-  const n = 17 + ver * 4;
-  const g = Array.from({length:n}, () => new Array(n).fill(null));
-  const reservado = Array.from({length:n}, () => new Array(n).fill(false));
-
-  const poe = (x, y, v) => { if(x >= 0 && y >= 0 && x < n && y < n){ g[y][x] = v ? 1 : 0; } };
-
-  /* finder patterns */
-  function finder(cx, cy){
-    for(let dy = -1; dy <= 7; dy++) for(let dx = -1; dx <= 7; dx++){
-      const x = cx + dx, y = cy + dy;
-      if(x < 0 || y < 0 || x >= n || y >= n) continue;
-      const borda = (dx >= 0 && dx <= 6 && dy >= 0 && dy <= 6);
-      let v = 0;
-      if(borda){
-        const interno = (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4);
-        const anel = (dx === 0 || dx === 6 || dy === 0 || dy === 6);
-        v = (interno || anel) ? 1 : 0;
-      }
-      g[y][x] = v; reservado[y][x] = true;
-    }
-  }
-  finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
-
-  /* timing */
-  for(let i = 8; i < n - 8; i++){
-    g[6][i] = (i % 2 === 0) ? 1 : 0; reservado[6][i] = true;
-    g[i][6] = (i % 2 === 0) ? 1 : 0; reservado[i][6] = true;
-  }
-  /* alignment (v>=2) */
-  if(ver >= 2){
-    const pos = ver === 2 ? [6, 18] : ver === 3 ? [6, 22] : [6, 26];
-    const ax = pos[pos.length - 1], ay = pos[pos.length - 1];
-    for(let dy = -2; dy <= 2; dy++) for(let dx = -2; dx <= 2; dx++){
-      const val = (Math.max(Math.abs(dx), Math.abs(dy)) === 1 || (dx === 0 && dy === 0)) ? 1 : 0;
-      g[ay + dy][ax + dx] = val; reservado[ay + dy][ax + dx] = true;
-    }
-  }
-  /* reserva do formato */
-  for(let i = 0; i <= 8; i++){ reservado[8][i] = true; reservado[i][8] = true; }
-  for(let i = 0; i < 8; i++){ reservado[8][n - 1 - i] = true; reservado[n - 1 - i][8] = true; }
-  g[n - 8][8] = 1; reservado[n - 8][8] = true;
-
-  /* data bits (zigzag) */
-  const bits = [];
-  dados.forEach(b => { for(let i = 7; i >= 0; i--) bits.push((b >> i) & 1); });
-  const ec = rs(dados, ecLen);
-  ec.forEach(b => { for(let i = 7; i >= 0; i--) bits.push((b >> i) & 1); });
-
-  let idx = 0, subindo = true;
-  for(let col = n - 1; col > 0; col -= 2){
-    if(col === 6) col--;
-    for(let k = 0; k < n; k++){
-      const row = subindo ? (n - 1 - k) : k;
-      for(let c = 0; c < 2; c++){
-        const x = col - c;
-        if(reservado[row][x]) continue;
-        let v = idx < bits.length ? bits[idx++] : 0;
-        /* máscara 0 */
-        if((row + x) % 2 === 0) v ^= 1;
-        g[row][x] = v;
-      }
-    }
-    subindo = !subindo;
-  }
-  /* formato: nível M (00) + máscara 0 + BCH */
-  const fmtBase = (0 << 3) | 0;
-  let rem = fmtBase << 10;
-  for(let i = 14; i >= 10; i--) if((rem >> i) & 1) rem ^= 0x537 << (i - 10);
-  const fmt = ((fmtBase << 10) | rem) ^ 0x5412;
-  const fb = [];
-  for(let i = 14; i >= 0; i--) fb.push((fmt >> i) & 1);
-  const coordA = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
-  const coordB = [[n-1,8],[n-2,8],[n-3,8],[n-4,8],[n-5,8],[n-6,8],[n-7,8],[8,n-8],[8,n-7],[8,n-6],[8,n-5],[8,n-4],[8,n-3],[8,n-2],[8,n-1]];
-  coordA.forEach((c, i) => { g[c[1]][c[0]] = fb[i]; });
-  coordB.forEach((c, i) => { g[c[1]][c[0]] = fb[i]; });
-  return {n, g};
-}
-
-function desQR(texto, corId){
-  const p = pal(corId);
-  const t = String(texto || '').trim();
-  const m = qrMatriz(t || 'https://wa.me/5511967495705');
-  if(!m){
-    return vazioSVG('Texto longo para o QR — use até 44 caracteres ou um link curto');
-  }
-  const n = m.n, mod = 8, margem = 4 * mod, dim = n * mod + margem * 2;
-  let s = svgAbre(dim, dim) + `<rect width="${dim}" height="${dim}" fill="#FFFFFF"/>`;
-  let path = '';
-  for(let y = 0; y < n; y++) for(let x = 0; x < n; x++){
-    if(m.g[y][x]) path += `M${margem + x * mod} ${margem + y * mod}h${mod}v${mod}h-${mod}z`;
-  }
-  s += `<path d="${path}" fill="${p.a}"/>`;
-  return s + '</svg>';
-}
-
-/* ============================================================
-   3. ESTADO E PAINEL
-   ============================================================ */
-const FKEY = 'miajus-vk-ferramentas';
-let F = null;
-try{ F = JSON.parse(localStorage.getItem(FKEY) || 'null'); }catch(e){ F = null; }
-if(!F || typeof F !== 'object'){
-  F = {aberta:'visual', texto:'', titulo:'', cor:'magenta', resultado:'', meta:''};
-}
-function salvaF(){
-  try{ localStorage.setItem(FKEY, JSON.stringify(F)); }catch(e){}
-}
-
-/* texto de trabalho: usa o do estúdio se houver */
-function textoBase(){
-  const t = q('vkTexto');
-  if(t && t.value.trim()) return t.value;
-  return F.texto || '';
-}
-function corAtual(){
-  const c = q('vkCorSel');
-  if(c) return c.value;
-  return F.cor || 'magenta';
-}
-
-/* ---- ícone de cada ferramenta ---- */
-function icoSVG(id){
-  const traço = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
-  const m = {
-    visual:   `<path d="M4 18V9M10 18V4M16 18v-7M22 18h-20" ${traço}/>`,
-    formatar: `<path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4z" ${traço}/>`,
-    texto:    `<path d="M4 4h11l5 5v11H4z" ${traço}/><path d="M8 12h8M8 16h5" ${traço}/>`,
-    resumo:   `<path d="M5 5h14M5 10h14M5 15h8M5 20h5" ${traço}/>`,
-    busca:    `<circle cx="11" cy="11" r="6" ${traço}/><path d="m16 16 4.5 4.5" ${traço}/>`,
-    mapa:     `<circle cx="12" cy="5" r="2.4" ${traço}/><circle cx="5" cy="18" r="2.4" ${traço}/><circle cx="19" cy="18" r="2.4" ${traço}/><path d="M12 7.4v4M10 13l-3.6 3.4M14 13l3.6 3.4" ${traço}/>`,
-    tabela:   `<rect x="4" y="5" width="16" height="14" rx="2" ${traço}/><path d="M4 10h16M10 10v9" ${traço}/>`,
-    linha:    `<path d="M5 5v14M5 12h14" ${traço}/><circle cx="5" cy="7" r="1.8" ${traço}/><circle cx="5" cy="17" r="1.8" ${traço}/><circle cx="19" cy="12" r="1.8" ${traço}/>`,
-    fluxo:    `<rect x="3" y="4" width="8" height="5" rx="1.5" ${traço}/><rect x="13" y="15" width="8" height="5" rx="1.5" ${traço}/><path d="M7 9v4h10v2" ${traço}/>`,
-    grafico:  `<path d="M5 19V10M10 19V5M15 19v-6M20 19V8" ${traço}/>`,
-    icones:   `<rect x="4" y="4" width="7" height="7" rx="1.5" ${traço}/><rect x="13" y="4" width="7" height="7" rx="1.5" ${traço}/><rect x="4" y="13" width="7" height="7" rx="1.5" ${traço}/><rect x="13" y="13" width="7" height="7" rx="1.5" ${traço}/>`,
-    qrcode:   `<rect x="4" y="4" width="6" height="6" ${traço}/><rect x="14" y="4" width="6" height="6" ${traço}/><rect x="4" y="14" width="6" height="6" ${traço}/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor"/>`
-  };
-  return `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${m[id] || m.visual}</svg>`;
-}
-
-/* ---- gera e guarda o SVG atual ---- */
-function geraAtual(){
-  const txt = textoBase();
-  const cor = corAtual();
-  const titulo = (q('vkFTitulo') && q('vkFTitulo').value) || F.titulo || 'Visual do caso';
-  let svg = '', meta = '';
-
-  switch(F.aberta){
-    case 'visual': {
-      const sug = sugereTipo(txt);
-      const itens = linhasUteis(txt);
-      if(sug.tipo === 'timeline'){
-        const ds = achaDatas(txt);
-        const arr = ds.map((d, i) => ({data:d.texto, texto:linhasUteis(txt)[i] || ''}));
-        svg = desLinha(arr.length ? arr : itens.map((l, i) => ({data:'', texto:l})), cor);
-      }
-      else if(sug.tipo === 'grafico'){
-        const pares = valoresDe(txt);
-        svg = desGrafico(pares, cor);
-      }
-      else if(sug.tipo === 'tabela'){ svg = desTabela(itens, cor); }
-      else if(sug.tipo === 'flow'){ svg = desFluxo(itens, cor); }
-      else if(sug.tipo === 'partes'){
-        const r = resumoJuridico(txt);
-        const a = r.partes.find(p => /autor|requerente|exequente|apelante/i.test(p.papel)) || r.partes[0] || {};
-        const b = r.partes.find(p => p !== a) || {};
-        svg = desPartes(a.papel, a.nome, b.papel, b.nome, cor);
-      }
-      else if(sug.tipo === 'mapa'){ svg = desMapa(titulo, itens, cor); }
-      else { svg = desComparativo(itens, cor); }
-      meta = 'Escolhi <b>' + sug.tipo + '</b> porque ' + sug.porque + '.';
-      break;
-    }
-    case 'linha': {
-      const ds = achaDatas(txt);
-      const ls = linhasUteis(txt);
-      const arr = ds.length
-        ? ds.map((d, i) => ({data:d.texto, texto:(ls[i] || '').slice(0, 90)}))
-        : ls.map(l => ({data:'', texto:l}));
-      svg = desLinha(arr, cor);
-      meta = '<b>' + (ds.length || ls.length) + '</b> marcos encontrados.';
-      break;
-    }
-    case 'fluxo': svg = desFluxo(linhasUteis(txt), cor); meta = '<b>' + linhasUteis(txt).length + '</b> etapas.'; break;
-    case 'mapa': svg = desMapa(titulo, linhasUteis(txt), cor); meta = '<b>' + linhasUteis(txt).length + '</b> ramos.'; break;
-    case 'tabela': svg = desTabela(linhasUteis(txt), cor); meta = '<b>' + linhasUteis(txt).length + '</b> linhas.'; break;
-    case 'grafico': { const pa = valoresDe(txt); svg = desGrafico(pa, cor); meta = '<b>' + pa.length + '</b> valores.'; break; }
-    case 'qrcode': svg = desQR(txt, cor); meta = 'QR de verdade — leia com o celular para conferir.'; break;
-    case 'resumo': {
-      const r = resumoJuridico(txt);
-      svg = desResumo(r, titulo, cor);
-      meta = '<b>' + r.partes.length + '</b> partes · <b>' + r.pedidos.length + '</b> pedidos · <b>'
-        + r.datas.length + '</b> datas.';
-      break;
-    }
-    case 'formatar': {
-      const {achadas, linhas} = secoes(txt);
-      const arr = achadas.length
-        ? achadas.map((a, i) => {
-            const fim = (achadas[i + 1] ? achadas[i + 1].linha : linhas.length);
-            return {nome:a.nome, resumo:linhas.slice(a.linha + 1, Math.min(fim, a.linha + 4)).join(' ').slice(0, 150)};
-          })
-        : ['Fatos', 'Fundamentos', 'Pedidos'].map((n, i) => ({
-            nome:n, resumo:linhas.slice(i * 2, i * 2 + 2).join(' ').slice(0, 150)}));
-      svg = desTopicos(titulo || 'Estrutura da peça', arr, cor);
-      meta = '<b>' + arr.length + '</b> blocos identificados no texto.';
-      break;
-    }
-    case 'texto': {
-      const novo = aprimoraTexto(txt);
-      svg = desTopicos('Texto aprimorado', [{nome:'Original', resumo:txt.slice(0, 140)},
-        {nome:'Aprimorado', resumo:novo.slice(0, 140)}], cor);
-      F.resultado = novo;
-      const dif = txt.length - novo.length;
-      meta = dif > 0 ? 'Encurtou <b>' + dif + '</b> caracteres.' : 'Texto ajustado.';
-      break;
-    }
-    case 'busca': svg = vazioSVG('Faça a pergunta acima para buscar'); meta = ''; break;
-    case 'icones': svg = desIcones(cor); meta = 'Clique num ícone para copiar o SVG.'; break;
-    default: svg = vazioSVG();
-  }
-  F.svg = svg;
-  F.meta = meta;
-  salvaF();
-  return svg;
-}
-
-/* lê valores em reais do texto */
-function valoresDe(txt){
-  const out = [];
-  String(txt || '').split(/\r?\n/).forEach(l => {
-    const m = l.match(/^(.{2,60}?)[:\-–]\s*R\$\s?([\d.]+(?:,\d{2})?)/);
-    if(m){
-      const v = parseFloat(m[2].replace(/\./g,'').replace(',','.'));
-      if(!isNaN(v)) out.push({nome:m[1].trim(), valor:v, rotulo:m[0].match(/R\$[^|\n]*/)[0].trim()});
-    }
-  });
-  return out.slice(0, 8);
-}
-
-/* ---- biblioteca de ícones ---- */
-const ICONES_LIB = [
-  {id:'balanca', nome:'Balança', d:'M12 3v18M7 21h10M12 6 4 10h6l-3 6a4 4 0 0 0 6 0l-3-6M12 6l8 4h-6l3 6a4 4 0 0 1-6 0l3-6'},
-  {id:'martelo', nome:'Martelo', d:'m14 4 6 6-9 9-6-6zM5 21l4-4M3 7l4-4 3 3-4 4z'},
-  {id:'contrato', nome:'Contrato', d:'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7'},
-  {id:'prazo', nome:'Prazo', d:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2'},
-  {id:'acordo', nome:'Acordo', d:'M4 12l4 4 8-8M14 18l3 3 3-3'},
-  {id:'dinheiro', nome:'Dinheiro', d:'M3 7h18v10H3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'},
-  {id:'familia', nome:'Família', d:'M8 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM3 19c0-3 2.2-5 5-5s5 2 5 5M11 19c0-3 2.2-5 5-5s5 2 5 5'},
-  {id:'casa', nome:'Imóvel', d:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6'},
-  {id:'documento', nome:'Documento', d:'M6 3h8l4 4v14H6zM14 3v4h4'},
-  {id:'alerta', nome:'Atenção', d:'M12 4l9 16H3zM12 10v4M12 17h.01'},
-  {id:'check', nome:'Concluído', d:'M4 12l5 5L20 7'},
-  {id:'justica', nome:'Justiça', d:'M12 4v16M6 20h12M12 7l-6 3h12z'}
-];
-
-function desIcones(corId){
-  const p = pal(corId);
-  const cols = 4, cell = 176, W = cols * cell + 20;
-  const rows = Math.ceil(ICONES_LIB.length / cols);
-  const H = rows * 132 + 26;
-  let s = svgAbre(W, H) + `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-  ICONES_LIB.forEach((ic, i) => {
-    const cx = 28 + (i % cols) * cell, cy = 30 + Math.floor(i / cols) * 132;
-    s += `<rect x="${cx - 10}" y="${cy - 14}" width="128" height="112" rx="12" fill="#FCF8FB" stroke="#EFE2EC"/>`;
-    s += `<g transform="translate(${cx + 8} ${cy}) scale(2.6)">
-      <path d="${ic.d}" fill="none" stroke="${p.a}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-    s += `<text x="${cx + 54}" y="${cy + 84}" text-anchor="middle" font-size="11.5" fill="#5C4A58">${E(ic.nome)}</text>`;
-  });
-  return s + '</svg>';
-}
-
-/* ============================================================
-   4. TELA
-   ============================================================ */
-function cartao(t){
-  const on = F.aberta === t.id;
-  return `<button class="fk-card${on ? ' on' : ''}" onclick="__fkAbrir('${t.id}')" title="${E(t.desc)}">
-    <span class="fk-ico">${icoSVG(t.id)}</span>
-    <span class="fk-nome">${E(t.nome)}</span>
-    <span class="fk-desc">${E(t.desc)}</span>
-    ${t.ia ? '<em class="fk-tag">IA</em>' : ''}
-    ${t.novo ? '<em class="fk-tag fk-novo">Novidade</em>' : ''}
-  </button>`;
-}
-
-function painel(){
-  const t = FERRAMENTAS.find(x => x.id === F.aberta) || FERRAMENTAS[0];
-  const coresHtml = Object.keys(PALETA).map(k =>
-    `<button class="fk-cor${corAtual() === k ? ' on' : ''}" onclick="__fkCor('${k}')"
-      title="${PALETA[k].nome}" aria-label="${PALETA[k].nome}"
-      style="background:linear-gradient(135deg,${PALETA[k].a},${PALETA[k].b})"></button>`).join('');
-
-  let extra = '';
-  if(F.aberta === 'busca'){
-    extra = `<div class="fk-busca">
-      <input id="fkQ" class="fk-input" placeholder="Ex.: prescrição de honorários contratuais"
-        onkeydown="if(event.key==='Enter')__fkBuscar()">
-      <button class="btn sm" onclick="__fkBuscar()">Buscar</button>
-    </div>
-    <div class="fk-helper">Busca na base interna do escritório. Não consulta a internet: o resultado vem do acervo que já está aqui e sempre mostra a fonte e o aviso de revisão.</div>
-    <div id="fkResultados"></div>`;
-  }
-  if(F.aberta === 'texto'){
-    extra = `<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">
-      <button class="btn sm" onclick="__fkCopiarResultado()">Copiar texto aprimorado</button>
-      <button class="btn sm secondary" onclick="__fkUsarNaPeca()">Inserir na peça</button></div>`;
-  }
-  if(F.aberta === 'icones'){
-    extra = `<div class="fk-helper">Clique no ícone para copiar o código vetorial (SVG) e colar onde quiser.</div>`;
-  }
-
-  return `<div class="fk-aba" id="fkAba">
-    <div class="fk-head">
-      <div>
-        <span class="eyebrow">Escolha uma ferramenta e comece a criar</span>
-        <h2>Crie documentos jurídicos mais eficientes</h2>
-      </div>
-      <span class="fk-aviso-ia">Processamento no seu aparelho</span>
-    </div>
-    <div class="fk-grade">${FERRAMENTAS.map(cartao).join('')}</div>
-
-    <div class="fk-painel">
-      <div class="fk-painel-head">
-        <span class="fk-ico md">${icoSVG(t.id)}</span>
-        <div class="grow">
-          <b>${E(t.nome)}</b>
-          <div class="fk-helper" style="margin:0">${E(t.desc)}</div>
-        </div>
-        <div class="fk-cores">${coresHtml}</div>
-      </div>
-
-      <div class="fk-campo">
-        <label for="fkTexto">${F.aberta === 'texto' ? 'Texto para aprimorar' : F.aberta === 'busca' ? 'Pesquisar na base' : 'Texto de trabalho'}</label>
-        <textarea id="fkTexto" class="fk-texto" placeholder="${
-          F.aberta === 'texto' ? 'Cole aqui a petição ou o trecho que quer enxugar…'
-          : F.aberta === 'qrcode' ? 'Cole o link (ex.: https://wa.me/5511967495705)'
-          : F.aberta === 'grafico' ? 'Honorários contratuais: R$ 12.000\nCustas processuais: R$ 2.400'
-          : 'Cole o texto do caso, do contrato ou da decisão…'}">${E(F.texto || '')}</textarea>
-        <input id="vkFTitulo" class="fk-input" style="margin-top:8px" placeholder="Título do visual (ex.: Cronologia do inventário)"
-          value="${E(F.titulo || '')}">
-      </div>
-
-      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
-        <button class="btn" onclick="__fkGerar()">Gerar</button>
-        <button class="btn secondary" onclick="__fkArquivo()">Incluir arquivo</button>
-        <input id="fkFile" type="file" accept=".txt,.md,.csv,.docx,.pdf" hidden>
-        <button class="btn secondary" onclick="__fkDaPeca()">Usar texto da peça</button>
-        <button class="btn secondary" onclick="__fkPNG()">Baixar PNG</button>
-        <button class="btn secondary" onclick="__fkInserirNaPeca()">Inserir na peça</button>
-      </div>
-      ${extra}
-      <div id="fkMeta" class="fk-meta">${F.meta || ''}</div>
-      <div id="fkStage" class="fk-stage">${F.svg || '<div class="fk-vazio">O resultado aparece aqui.</div>'}</div>
-    </div>
-  </div>`;
-}
-
-/* ============================================================
-   5. AÇÕES
-   ============================================================ */
-window.__fkAbrir = function(id){
-  F.aberta = id; salvaF();
-  const aba = q('fkAba');
-  if(aba){
-    const novo = document.createElement('div');
-    novo.innerHTML = painel();
-    aba.replaceWith(novo.firstElementChild);
-    const txt = q('fkTexto');
-    if(txt) txt.focus();
-  }
-};
-window.__fkCor = function(k){ F.cor = k; salvaF(); __fkGerar(); __fkAbrir(F.aberta); };
-
-window.__fkGerar = function(){
-  const t = q('fkTexto'); if(t) F.texto = t.value;
-  const ti = q('vkFTitulo'); if(ti) F.titulo = ti.value;
-  salvaF();
-  const svg = geraAtual();
-  const st = q('fkStage');
-  if(st) st.innerHTML = svg;
-  const me = q('fkMeta');
-  if(me) me.innerHTML = F.meta || '';
-  if(F.aberta === 'texto' && F.resultado){
-    const st2 = q('fkResultadoTexto');
-    if(st2) st2.textContent = F.resultado;
-  }
-};
-
-window.__fkArquivo = function(){ const f = q('fkFile'); if(f) f.click(); };
-
-window.__fkDaPeca = function(){
-  const sheet = q('kmSheet');
-  if(!sheet){ toast('Abra uma peça primeiro', 'err'); return; }
-  const t = q('fkTexto');
-  if(t){ t.value = (sheet.innerText || '').trim(); F.texto = t.value; salvaF(); __fkGerar(); }
-};
-
-window.__fkPNG = function(){
-  const svg = F.svg || geraAtual();
-  try{
-    if(window.__VK && typeof window.__VK.vkParaPNG === 'function'){
-      window.__VK.vkParaPNG(svg, url => {
-        const a = document.createElement('a');
-        a.href = url; a.download = 'visual-law.png'; a.click();
-      });
-      return;
-    }
-  }catch(e){}
-  /* reserva: abre o SVG em nova aba */
-  const w = window.open('', '_blank');
-  if(w) w.document.write(svg);
-};
-
-window.__fkInserirNaPeca = function(){
-  if(typeof window.__vkNaPeca === 'function'){
-    window.__vkNaPeca();
-    /* leva o texto atual para o painel da peça */
-    setTimeout(() => {
-      const alvo = q('vkpTexto');
-      if(alvo && F.texto){ alvo.value = F.texto; }
-    }, 120);
-    return;
-  }
-  toast('Abra uma peça para inserir o visual', 'err');
-};
-
-window.__fkCopiarResultado = function(){
-  const txt = F.resultado || '';
-  if(!txt){ toast('Gere o texto primeiro', 'err'); return; }
-  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Texto copiado', 'ok'));
-  else toast('Selecione e copie manualmente', 'err');
-};
-
-window.__fkUsarNaPeca = function(){
-  const txt = F.resultado || '';
-  const sheet = q('kmSheet');
-  if(!txt){ toast('Gere o texto primeiro', 'err'); return; }
-  if(!sheet){ toast('Abra uma peça primeiro', 'err'); return; }
-  try{
-    const sel = window.getSelection();
-    if(sel && sel.rangeCount && sheet.contains(sel.anchorNode)){
-      const r = sel.getRangeAt(0);
-      r.deleteContents();
-      r.insertNode(document.createTextNode(txt));
-      toast('Texto inserido na peça', 'ok');
-      return;
-    }
-  }catch(e){}
-  toast('Clique dentro da peça, onde o texto deve entrar', 'err');
-};
-
-window.__fkBuscar = function(){
-  const inp = q('fkQ');
-  const termo = (inp ? inp.value : '').trim().toLowerCase();
-  const box = q('fkResultados');
-  if(!box) return;
-  const base = window.__JURIS || (typeof JURIS !== 'undefined' ? JURIS : {});
-  const chaves = Object.keys(base);
-  const achados = [];
-  chaves.forEach(k => {
-    const j = base[k];
-    const txt = JSON.stringify(j).toLowerCase();
-    if(!termo || txt.includes(termo)) achados.push({k, j});
-  });
-  if(!achados.length){
-    box.innerHTML = `<div class="fk-vazio">Nada na base interna para "<b>${E(termo)}</b>".
-      A base tem ${chaves.length} ementas de exemplo. A busca na internet está desligada
-      por decisão de projeto: texto de cliente não sai do seu aparelho.</div>`;
-    return;
-  }
-  box.innerHTML = achados.map(a => {
-    const cs = a.j.casos || [];
-    return cs.map(c => `<article class="fk-ementa">
-      <header><span class="fk-trib">${E(c.tribunal || c.orgao || 'Precedente')}</span>
-        <b>${E(c.titulo || c.numero || '')}</b></header>
-      <p>${E((c.ementa || c.resumo || '').slice(0, 420))}</p>
-      <footer><span class="fk-fonte">Fonte: ${E(c.fonte || a.k)}</span>
-        <button class="btn sm secondary" onclick="__fkCopiaEmenta(this)">Copiar</button>
-        <button class="btn sm" onclick="__fkEmentaNaPeca(this)">Inserir na peça</button></footer>
-    </article>`).join('');
-  }).join('') + `<div class="fk-aviso">Aviso: esta resposta deve ser revisada pelo advogado responsável antes do uso.</div>`;
-};
-
-window.__fkCopiaEmenta = function(btn){
-  const art = btn.closest('.fk-ementa');
-  const txt = art ? art.innerText : '';
-  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Ementa copiada', 'ok'));
-};
-window.__fkEmentaNaPeca = function(btn){
-  const art = btn.closest('.fk-ementa');
-  if(!art) return;
-  const sheet = q('kmSheet');
-  if(!sheet){ toast('Abra uma peça primeiro', 'err'); return; }
-  const txt = art.innerText.split('Copiar')[0].trim();
-  try{
-    const sel = window.getSelection();
-    if(sel && sel.rangeCount && sheet.contains(sel.anchorNode)){
-      const r = sel.getRangeAt(0);
-      r.deleteContents();
-      r.insertNode(document.createTextNode(txt));
-      toast('Inserido na peça', 'ok');
-      return;
-    }
-    toast('Clique dentro da peça, onde o texto deve entrar', 'err');
-  }catch(e){ toast('Não consegui inserir', 'err'); }
-};
-
-/* arquivo anexado: reaproveita o leitor do módulo do Visual Law */
-document.addEventListener('change', e => {
-  if(!e.target || e.target.id !== 'fkFile') return;
-  const f = e.target.files && e.target.files[0];
-  if(!f) return;
-  if(window.__VK && typeof window.__VK.vkLeArquivo === 'function'){
-    window.__VK.vkLeArquivo(f);
-    setTimeout(() => {
-      const vk = q('vkTexto');
-      const alvo = q('fkTexto');
-      if(vk && alvo && vk.value){ alvo.value = vk.value; F.texto = vk.value; salvaF(); __fkGerar(); }
-    }, 900);
-  } else {
-    const fr = new FileReader();
-    fr.onload = () => {
-      const alvo = q('fkTexto');
-      if(alvo){ alvo.value = String(fr.result || ''); F.texto = alvo.value; salvaF(); __fkGerar(); }
-    };
-    fr.readAsText(f);
-  }
-}, true);
-
-/* guarda o texto enquanto digita */
-document.addEventListener('input', e => {
-  if(!e.target) return;
-  if(e.target.id === 'fkTexto'){ F.texto = e.target.value; salvaF(); }
-  if(e.target.id === 'vkFTitulo'){ F.titulo = e.target.value; salvaF(); }
-}, true);
-
-/* ============================================================
-   6. CSS
-   ============================================================ */
-const FK_CSS = `
-.fk-aba{margin-top:18px}
-.fk-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-.fk-head h2{margin:6px 0 0;font-size:19px;color:var(--title)}
-.fk-aviso-ia{font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--surface-2,#242427);
-  color:var(--text-light,#A9A9B2);border:1px solid var(--divider,#7D235C);white-space:nowrap}
-.fk-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:10px}
-.fk-card{position:relative;text-align:left;display:flex;flex-direction:column;gap:5px;
-  padding:14px 14px 13px;border-radius:14px;background:var(--surface,#1C1C1F);
-  border:1px solid var(--divider,#7D235C);cursor:pointer;font:inherit;color:inherit;
-  transition:transform .12s,box-shadow .12s,border-color .12s}
-.fk-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.28);border-color:var(--accent)}
-.fk-card.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
-.fk-ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
-  border-radius:10px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
-.fk-ico.md{width:40px;height:40px}
-.fk-nome{font-weight:650;font-size:14px;color:var(--title)}
-.fk-desc{font-size:12px;line-height:1.42;color:var(--text-light,#A9A9B2)}
-.fk-tag{position:absolute;top:10px;right:10px;font-style:normal;font-size:9.5px;font-weight:700;
-  letter-spacing:.5px;padding:2px 6px;border-radius:5px;background:var(--accent);color:#fff}
-.fk-novo{background:var(--green,#24D165);color:#06210F}
-.fk-painel{margin-top:14px;padding:16px;border-radius:16px;background:var(--surface,#1C1C1F);
-  border:1px solid var(--divider,#7D235C)}
-.fk-painel-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.fk-painel-head b{color:var(--title);font-size:15px}
-.fk-cores{display:flex;gap:6px;margin-left:auto}
-.fk-cor{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
-.fk-cor.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
-.fk-campo label{display:block;font-size:11.5px;font-weight:650;letter-spacing:.4px;
-  text-transform:uppercase;color:var(--text-light,#A9A9B2);margin-bottom:6px}
-.fk-texto{width:100%;min-height:120px;resize:vertical;padding:12px;border-radius:11px;
-  border:1px solid var(--divider,#7D235C);background:var(--campo,#FFF3F6);color:#1F1B26;
-  font:inherit;font-size:13.5px;line-height:1.55}
-.fk-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--divider,#7D235C);
-  background:var(--campo,#FFF3F6);color:#1F1B26;font:inherit;font-size:13.5px}
-.fk-helper{font-size:12px;color:var(--text-light,#A9A9B2);margin-top:6px;line-height:1.45}
-.fk-meta{margin-top:12px;font-size:12.5px;color:var(--text-light,#A9A9B2);min-height:18px}
-.fk-stage{margin-top:8px;padding:14px;border-radius:12px;background:#fff;overflow:auto;
-  border:1px solid var(--divider,#7D235C)}
-.fk-stage svg{max-width:100%;height:auto;display:block}
-.fk-vazio{padding:22px;text-align:center;color:#8A7A86;font-size:13px;
-  background:var(--surface-2,#242427);border-radius:10px}
-.fk-busca{display:flex;gap:8px;margin-top:10px}
-.fk-ementa{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2,#242427);
-  border-left:3px solid var(--accent)}
-.fk-ementa header{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
-.fk-ementa header b{color:var(--title);font-size:13.5px}
-.fk-trib{font-size:10.5px;font-weight:700;letter-spacing:.6px;padding:2px 7px;border-radius:5px;
-  background:var(--accent);color:#fff}
-.fk-ementa p{margin:6px 0;font-size:13px;line-height:1.55;color:var(--text)}
-.fk-ementa footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
-.fk-fonte{font-size:11.5px;color:var(--text-light,#A9A9B2);margin-right:auto}
-.fk-aviso{margin-top:12px;padding:9px 12px;border-radius:9px;font-size:11.5px;
-  background:color-mix(in srgb,var(--amber,#E8BE68) 14%,transparent);
-  color:var(--text-light,#A9A9B2);border-left:3px solid var(--amber,#E8BE68)}
-`;
-
-function injetaCSSFer(){
-  if(q('fk-css')) return;
-  const st = document.createElement('style');
-  st.id = 'fk-css';
-  st.textContent = FK_CSS;
-  document.head.appendChild(st);
-}
-
-/* ============================================================
-   7. MONTAGEM NO ESTÚDIO
-   ============================================================ */
-function monta(){
-  injetaCSSFer();
-  const painelVK = document.querySelector('.vk-painel');
-  if(!painelVK) return false;
-  if(document.querySelector('.fkGradeWrapper')) return true;
-  if(q('fkAba')) return true;
-
-  /* a faixa de ferramentas vai ANTES de toda a grade do estúdio —
-     inserida dentro do .vk-wrap ela viraria a primeira coluna da grade */
-  const grade = painelVK.closest('.vk-wrap') || painelVK;
-  const wrap = document.createElement('div');
-  wrap.className = 'fkGradeWrapper';
-  wrap.innerHTML = painel();
-  grade.parentNode.insertBefore(wrap, grade);
-
-  /* o estúdio antigo fica embaixo, recolhível */
-  const det = document.createElement('details');
-  det.className = 'fk-avancado';
-  det.innerHTML = '<summary>Editor avançado do visual (texto, tipo, cor, download)</summary>';
-  painelVK.parentNode.insertBefore(det, painelVK);
-  det.appendChild(painelVK);
-  return true;
-}
-
-function instala(){
-  injetaCSSFer();
-  if(typeof V === 'undefined' || !V) return false;
-  const antiga = V.visuallaw;
-  if(antiga && antiga.__fk) return true;
-  V.visuallaw = function(){
-    setTimeout(() => { monta(); }, 60);
-    return antiga.apply(this, arguments);
-  };
-  V.visuallaw.__fk = true;
-  return true;
-}
-
-instala();
-setInterval(instala, 1200);
-
-/* quando o app remonta a tela, o painel volta */
-const obs = new MutationObserver(() => { monta(); });
-try{ obs.observe(document.body, {childList:true, subtree:true}); }catch(e){}
-
-window.__FK = { FERRAMENTAS, sugereTipo, resumoJuridico, aprimoraTexto, geraAtual, desQR, qrMatriz };
-console.log('[kook] ferramentas do Visual Law: ' + FERRAMENTAS.length);
-})();
-
-</script>
-<script id="gerador-ia">
-/* ============================================================
-   GERADOR DE DOCUMENTOS COM IA
-   Tela de criação de peças: anexe um arquivo, descreva o que
-   precisa, e a Mia monta o documento por tópicos, um a um.
-   Tudo roda no navegador: os modelos são locais e determinísticos.
-   ============================================================ */
-(function(){
-'use strict';
-
-function q(id){ return document.getElementById(id); }
-function E(s){
-  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function toast(msg, tipo){
-  try{ if(typeof toastK === 'function') return toastK(msg, tipo); }catch(e){}
-  try{ if(typeof toast === 'function') return toast(msg, tipo); }catch(e){}
-  alert(msg);
-}
-
-/* ---------------- avatar ---------------- */
-/* O build injeta a imagem aqui (scripts/injeta-avatar-ia.py). */
-const AVATAR_IA = window.__AVATAR_IA || '';
-
-function avatarHTML(cls){
-  if(AVATAR_IA){
-    return `<img class="gia-avatar${cls ? ' ' + cls : ''}" src="${AVATAR_IA}" alt="Mia, assistente do escritório">`;
-  }
-  return `<div class="gia-avatar${cls ? ' ' + cls : ''} gia-avatar-fb" aria-hidden="true">M</div>`;
-}
-
-/* ---------------- modelos de documento ----------------
-   Cada modelo define os tópicos na ordem em que a peça é construída. */
-const MODELOS = {
-  contestacao: {
-    nome:'Contestação',
-    ico:'⚖',
-    dica:'Informe o número do processo e o que a parte contrária pede.',
-    topicos:[
-      {t:'Endereçamento', d:'Excelentíssimo(a) Senhor(a) Doutor(a) Juiz(a) de Direito da ___ Vara Cível da Comarca de ___',
-       campos:['vara','comarca']},
-      {t:'Qualificação das partes', d:'Réu já qualificado nos autos, por seu advogado que ao final assina.',
-       campos:['processo','reu','autor']},
-      {t:'Tempestividade', d:'Contestação apresentada dentro do prazo do art. 335 do CPC.',
-       campos:['dataIntimacao']},
-      {t:'Síntese da inicial', d:'O que o autor pede e os fatos que alega.',
-       campos:['pedidoAutor']},
-      {t:'Preliminares', d:'Antes do mérito: incompetência, ilegitimidade, prescrição, impugnação ao valor da causa.',
-       campos:['preliminar']},
-      {t:'Mérito', d:'Fatos e fundamentos que afastam o pedido.',
-       campos:['tese']},
-      {t:'Pedidos', d:'O que se requer ao final.',
-       campos:['pedidoReu']},
-      {t:'Fecho e assinatura', d:'Termos em que pede deferimento, local, data, advogado e OAB.',
-       campos:['cidade','data']}
-    ]
-  },
-  contrato: {
-    nome:'Contrato de prestação de serviços',
-    ico:'✎',
-    dica:'Descreva o serviço e a forma de pagamento.',
-    topicos:[
-      {t:'Qualificação das partes', d:'Contratante e contratado, com nome, documento e endereço.',
-       campos:['contratante','contratado']},
-      {t:'Objeto', d:'O que será prestado, com delimitação clara do escopo.',
-       campos:['objeto']},
-      {t:'Prazo e execução', d:'Quando começa, quando termina e como será entregue.',
-       campos:['prazo','entrega']},
-      {t:'Preço e pagamento', d:'Valor, forma e data de pagamento, com correção.',
-       campos:['valor','pagamento']},
-      {t:'Obrigações das partes', d:'O que cada um deve fazer e se abster de fazer.',
-       campos:['obrigacoes']},
-      {t:'Rescisão', d:'Como o contrato termina: aviso prévio, multa, hipóteses.',
-       campos:['rescisao']},
-      {t:'Foro', d:'Comarca escolhida para eventual disputa.',
-       campos:['foro']},
-      {t:'Assinaturas', d:'Local, data e assinatura das partes e das testemunhas.',
-       campos:['cidade','data']}
-    ]
-  },
-  notificacao: {
-    nome:'Notificação extrajudicial',
-    ico:'✉',
-    dica:'Diga o que precisa ser cobrado ou comunicado.',
-    topicos:[
-      {t:'Identificação', d:'Quem notifica e quem é notificado.',
-       campos:['notificante','notificado']},
-      {t:'Fatos', d:'O que aconteceu, com datas e valores.',
-       campos:['fatos','valor']},
-      {t:'Fundamento', d:'Cláusula, contrato ou lei que ampara o pedido.',
-       campos:['fundamento']},
-      {t:'Exigência e prazo', d:'O que se pede e em quanto tempo.',
-       campos:['exigencia','prazo']},
-      {t:'Consequência do descumprimento', d:'Medidas cabíveis se não houver resposta.',
-       campos:['consequencia']},
-      {t:'Fecho e assinatura', d:'Local, data e assinatura do advogado.',
-       campos:['cidade','data']}
-    ]
-  },
-  estrategia: {
-    nome:'Análise de estratégia',
-    ico:'◉',
-    dica:'Anexe o processo ou cole o resumo dos fatos.',
-    topicos:[
-      {t:'Resumo do caso', d:'Partes, pedido e situação atual em poucas linhas.',
-       campos:['resumo']},
-      {t:'Pontos fortes', d:'O que joga a favor.',
-       campos:['fortes']},
-      {t:'Pontos de atenção', d:'Riscos, prazos e fragilidades.',
-       campos:['riscos']},
-      {t:'Caminhos possíveis', d:'As vias cabíveis, com prós e contras.',
-       campos:['caminhos']},
-      {t:'Recomendação', d:'O caminho sugerido e o próximo passo concreto.',
-       campos:['recomendacao']}
-    ]
-  },
-  procuracao: {
-    nome:'Procuração',
-    ico:'✍',
-    dica:'Informe o outorgante e os poderes.',
-    topicos:[
-      {t:'Outorgante', d:'Quem concede os poderes.',
-       campos:['outorgante']},
-      {t:'Outorgado', d:'Advogado que recebe os poderes, com OAB.',
-       campos:['outorgado']},
-      {t:'Poderes', d:'Para quê a procuração serve, com cláusulas específicas.',
-       campos:['poderes']},
-      {t:'Assinatura', d:'Local, data e assinatura.',
-       campos:['cidade','data']}
-    ]
-  }
-};
-
-const ATALHOS = [
-  {rotulo:'Elaborar uma contestação', modelo:'contestacao'},
-  {rotulo:'Redigir um contrato de prestação de serviços', modelo:'contrato'},
-  {rotulo:'Criar uma notificação extrajudicial', modelo:'notificacao'},
-  {rotulo:'Analisar o processo anexo e sugerir a estratégia', modelo:'estrategia'}
-];
-
-/* ---------------- estado ---------------- */
-const GKEY = 'miajus-gerador-ia';
-let G = null;
-try{ G = JSON.parse(localStorage.getItem(GKEY) || 'null'); }catch(e){ G = null; }
-if(!G || typeof G !== 'object'){
-  G = {modelo:null, aberto:false, campos:{}, anexo:'', anexoNome:'', historico:[]};
-}
-if(!G.campos) G.campos = {};
-if(!G.historico) G.historico = [];
-function salva(){ try{ localStorage.setItem(GKEY, JSON.stringify(G)); }catch(e){} }
-
-const IDENT = {
-  nome: 'Marcela Melo Rodrigues',
-  oab: 'OAB/SP 455.495',
-  cidade: 'São Paulo',
-  email: 'adv.miajus@gmail.com',
-  whats: '(11) 96749-5705'
-};
-
-/* ---------------- montagem do texto de cada tópico ---------------- */
-function campo(nome){ return (G.campos[nome] || '').trim(); }
-function ou(nome, padrao){ return campo(nome) || padrao; }
-
-const REDATORES = {
-  'Endereçamento': () => `EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA ${ou('vara','___')} VARA CÍVEL DA COMARCA DE ${ou('comarca','___').toUpperCase()}`,
-
-  'Qualificação das partes': () => {
-    const reu = ou('reu', '___');
-    const autor = ou('autor', '___');
-    return `Processo nº ${ou('processo','___')}\n\n${reu.toUpperCase()}, já qualificado nos autos em epígrafe, por seu advogado que ao final subscreve, vem, respeitosamente, à presença de Vossa Excelência, com fundamento no art. 335 do Código de Processo Civil, apresentar CONTESTAÇÃO em face da pretensão deduzida por ${autor}, pelos fatos e fundamentos a seguir expostos.`;
-  },
-
-  'Tempestividade': () => `A presente contestação é tempestiva. A intimação para se manifestar ocorreu em ${ou('dataIntimacao','___')}, de modo que o prazo de quinze dias úteis do art. 335 do CPC encontra-se integralmente observado.\n\nRequer-se, desde já, o reconhecimento da tempestividade.`,
-
-  'Síntese da inicial': () => {
-    const p = ou('pedidoAutor', '___');
-    return `Em síntese, a parte autora sustenta, em sua inicial, o seguinte pedido: ${p}.\n\nOs fatos narrados, contudo, não correspondem à realidade dos autos, conforme se demonstra a seguir.`;
-  },
-
-  'Preliminares': () => {
-    const p = campo('preliminar');
-    if(!p) return 'Não há preliminares a arguir neste momento. Passa-se, desde logo, ao mérito.';
-    return `Antes de examinar o mérito, impõe-se o reconhecimento da seguinte preliminar: ${p}.\n\nAcolhida a preliminar, requer-se a extinção do feito, na forma do art. 485 do CPC.`;
-  },
-
-  'Mérito': () => {
-    const t = campo('tese');
-    if(!t) return 'No mérito, o pedido não se sustenta. Os fatos narrados na inicial não encontram amparo no conjunto probatório, e a pretensão deduzida carece de fundamento jurídico.';
-    return `No mérito, o pedido não se sustenta, pelos seguintes fundamentos:\n\n${t}\n\nComo se vê, a pretensão deduzida não encontra amparo nos fatos nem no direito aplicável.`;
-  },
-
-  'Pedidos': () => {
-    const proprio = campo('pedidoReu');
-    if(proprio) return `Diante do exposto, requer-se:\n\n${proprio}`;
-    return `Diante do exposto, requer-se:\n\na) o acolhimento das preliminares suscitadas, com a extinção do feito;\nb) subsidiariamente, a improcedência integral dos pedidos formulados na inicial;\nc) a condenação da parte autora ao pagamento das custas e dos honorários advocatícios.`;
-  },
-
-  'Fecho e assinatura': () => `Termos em que pede deferimento.\n\n${ou('cidade', IDENT.cidade)}, ${ou('data','___')}.\n\n\n__________________________________\n${IDENT.nome}\n${IDENT.oab}`,
-
-  'Qualificação das partes ': () => '',
-
-  'Objeto': () => `O CONTRATADO prestará ao CONTRATANTE o seguinte serviço: ${ou('objeto','___')}.\n\nO escopo acima é taxativo: qualquer trabalho não previsto nesta cláusula dependerá de aditivo escrito e de orçamento próprio.`,
-
-  'Prazo e execução': () => `O serviço terá início em ${ou('prazo','___')} e será entregue conforme: ${ou('entrega','___')}.\n\nAtrasos causados por informação incompleta ou por fato da parte contrária não serão imputados ao CONTRATADO.`,
-
-  'Preço e pagamento': () => `Pelo serviço, o CONTRATANTE pagará ${ou('valor','R$ ___')}, na seguinte forma: ${ou('pagamento','___')}.\n\nO atraso no pagamento sujeitará o CONTRATANTE a multa de 2% sobre o valor devido, acrescida de juros de 1% ao mês e correção monetária.`,
-
-  'Obrigações das partes': () => {
-    const o = campo('obrigacoes');
-    return `Sem prejuízo das demais obrigações legais, cabe às partes:\n\n${o || 'a) ao CONTRATADO, prestar o serviço com diligência técnica e sigilo;\nb) ao CONTRATANTE, fornecer as informações e os documentos necessários e efetuar o pagamento na forma ajustada.'}`;
-  },
-
-  'Rescisão': () => `${ou('rescisao','Qualquer das partes poderá rescindir este contrato mediante comunicação escrita com antecedência mínima de trinta dias.')}\n\nA rescisão não dispensa o pagamento pelos serviços já prestados até a data do encerramento.`,
-
-  'Foro': () => `Fica eleito o foro da Comarca de ${ou('foro', IDENT.cidade)} para dirimir qualquer questão decorrente deste contrato, com renúncia a qualquer outro, por mais privilegiado que seja.`,
-
-  'Assinaturas': () => `${ou('cidade', IDENT.cidade)}, ${ou('data','___')}.\n\n\n__________________________________\n${ou('contratante','CONTRATANTE')}\n\n\n__________________________________\n${ou('contratado', IDENT.nome)}\n${IDENT.oab}`,
-
-  'Identificação': () => `${ou('notificante','___').toUpperCase()}, por seu advogado que ao final subscreve, NOTIFICA ${ou('notificado','___')}, nos termos seguintes.`,
-
-  'Fatos': () => {
-    const f = campo('fatos');
-    const v = campo('valor');
-    return `${f || '___'}${v ? `\n\nO valor envolvido é de ${v}.` : ''}`;
-  },
-
-  'Fundamento': () => `O pedido encontra amparo em ${ou('fundamento','___')}.`,
-
-  'Exigência e prazo': () => `Diante disso, fica Vossa Senhoria NOTIFICADO(A) a ${ou('exigencia','___')}, no prazo de ${ou('prazo','___')}, contado do recebimento desta.`,
-
-  'Consequência do descumprimento': () => `O não atendimento no prazo acima autorizará a adoção das medidas cabíveis, incluindo ${ou('consequencia','a propositura da ação judicial pertinente, com cobrança de custas, honorários e demais consectários legais')}.`,
-
-  'Fecho e assinatura ': () => '',
-
-  'Resumo do caso': () => `${ou('resumo','___')}`,
-
-  'Pontos fortes': () => `${ou('fortes','A ser apontado após a leitura dos autos.')}`,
-
-  'Pontos de atenção': () => `${ou('riscos','A ser apontado após a leitura dos autos.')}`,
-
-  'Caminhos possíveis': () => `${ou('caminhos','A ser apontado após a leitura dos autos.')}`,
-
-  'Recomendação': () => `${ou('recomendacao','A ser indicada após a análise.')}\n\nEste material é apoio à decisão do advogado responsável e deve ser revisado antes do uso.`,
-
-  'Outorgante': () => `OUTORGANTE: ${ou('outorgante','___')}, já qualificado, nomeia e constitui seu bastante procurador o OUTORGADO abaixo.`,
-
-  'Outorgado': () => `OUTORGADO: ${IDENT.nome}, advogado, ${IDENT.oab}, com escritório na Comarca de ${IDENT.cidade}.`,
-
-  'Poderes': () => `Os poderes conferidos são os seguintes: ${ou('poderes','representar o outorgante em todos os atos do processo, podendo transigir, desistir, reconhecer a procedência do pedido, firmar acordos e substabelecer com ou sem reservas')}.`,
-
-  'Assinatura': () => `${ou('cidade', IDENT.cidade)}, ${ou('data','___')}.\n\n\n__________________________________\n${ou('outorgante','OUTORGANTE')}`
-};
-
-/* pareamento tolerante: o rótulo do tópico pode ter espaços/resíduos */
-function redator(titulo){
-  if(REDATORES[titulo]) return REDATORES[titulo];
-  const chave = Object.keys(REDATORES).find(k => k.trim().toLowerCase() === String(titulo).trim().toLowerCase());
-  return chave ? REDATORES[chave] : null;
-}
-
-/* ---------------- monta o documento inteiro ---------------- */
-function montarDocumento(modeloId){
-  const m = MODELOS[modeloId];
-  if(!m) return '';
-  const partes = m.topicos.map(tp => {
-    const fn = redator(tp.t);
-    const corpo = fn ? fn() : '';
-    if(!corpo) return '';
-    const tituloLimpo = tp.t.trim();
-    /* o endereçamento e o fecho não levam título numerado */
-    if(/^Endereçamento$/i.test(tituloLimpo)) return corpo;
-    if(/^(Fecho e assinatura|Assinatura)$/i.test(tituloLimpo)) return corpo;
-    return tituloLimpo.toUpperCase() + '\n\n' + corpo;
-  }).filter(Boolean);
-  return partes.join('\n\n');
-}
-
-/* ---------------- tela ---------------- */
-function camposDoModelo(m){
-  const nomes = [];
-  m.topicos.forEach(tp => (tp.campos || []).forEach(c => { if(!nomes.includes(c)) nomes.push(c); }));
-  return nomes;
-}
-
-const ROTULO_CAMPO = {
-  vara:'Vara', comarca:'Comarca', processo:'Nº do processo', reu:'Réu (nome completo)',
-  autor:'Autor (nome completo)', dataIntimacao:'Data da intimação', pedidoAutor:'O que o autor pede',
-  preliminar:'Preliminar (deixe vazio se não houver)', tese:'Sua tese de defesa',
-  pedidoReu:'Seus pedidos (um por linha)', cidade:'Cidade', data:'Data',
-  contratante:'Contratante', contratado:'Contratado', objeto:'Serviço contratado',
-  prazo:'Início', entrega:'Como e quando entrega', valor:'Valor',
-  pagamento:'Forma de pagamento', obrigacoes:'Obrigações (opcional)',
-  rescisao:'Rescisão (opcional)', foro:'Foro',
-  notificante:'Quem notifica', notificado:'Quem é notificado', fatos:'O que aconteceu',
-  fundamento:'Fundamento (cláusula ou lei)', exigencia:'O que se exige',
-  prazoResposta:'Prazo para resposta', consequencia:'Se não cumprir',
-  resumo:'Resumo do caso', fortes:'Pontos fortes', riscos:'Pontos de atenção',
-  caminhos:'Caminhos possíveis', recomendacao:'Recomendação',
-  outorgante:'Outorgante', outorgado:'Outorgado', poderes:'Poderes'
-};
-
-function campoHTML(nome){
-  const rot = ROTULO_CAMPO[nome] || nome;
-  const v = G.campos[nome] || '';
-  const grande = /^(tese|fatos|objeto|obrigacoes|resumo|fortes|riscos|caminhos|recomendacao|poderes|pedidoReu|preliminar|contratante|contratado|outorgante)$/.test(nome);
-  if(grande){
-    return `<div class="gia-campo"><label>${E(rot)}</label>
-      <textarea data-campo="${nome}" class="gia-tal" rows="2">${E(v)}</textarea></div>`;
-  }
-  return `<div class="gia-campo"><label>${E(rot)}</label>
-    <input data-campo="${nome}" class="gia-in" value="${E(v)}"></div>`;
-}
-
-function telaInicial(){
-  return `<div class="gia-centro">
-    ${avatarHTML('xl')}
-    <div class="gia-marca">Mia<em>IA</em></div>
-    <p class="gia-sub">Anexe arquivos para enriquecer o contexto. Descreva o documento que você precisa.
-      Peça para ela listar os tópicos e construir um por vez.</p>
-
-    <div class="gia-barra">
-      <button class="gia-ib" onclick="__giaAnexo()" title="Anexar arquivo" aria-label="Anexar arquivo">📎</button>
-      <input id="giaFile" type="file" accept=".txt,.md,.csv,.docx,.pdf" hidden>
-      <input id="giaPedido" class="gia-input" placeholder="Descreva o documento ou faça uma pergunta…"
-        onkeydown="if(event.key==='Enter')__giaEnviar()">
-      <button class="gia-ib" onclick="__giaDitar()" title="Ditado" aria-label="Ditado">🎙</button>
-      <button class="gia-ib" onclick="__giaDaLoja()" title="Usar texto da peça" aria-label="Usar texto da peça">§</button>
-      <button class="gia-enviar" onclick="__giaEnviar()" aria-label="Enviar">↑</button>
-    </div>
-    <div class="gia-mini">A Mia pode cometer erros. Revise os documentos gerados.</div>
-
-    <div class="gia-atalhos">
-      ${ATALHOS.map(a => `<button class="gia-atalho" onclick="__giaAtalho('${a.modelo}')">${E(a.rotulo)}</button>`).join('')}
-    </div>
-
-    ${G.anexo ? `<div class="gia-anexo-info">
-      <span class="gia-anexo-nome">📄 ${E(G.anexoNome || 'arquivo')}</span>
-      <span class="gia-helper">${G.anexo.length} caracteres lidos</span>
-      <button class="gia-lk" onclick="__giaLimparAnexo()">remover</button>
-    </div>` : ''}
-
-    ${G.historico.length ? `<div class="gia-hist">
-      <div class="gia-hist-t">Documentos desta sessão</div>
-      ${G.historico.slice(-4).reverse().map((h, i) => `<div class="gia-hist-i">
-        <span>${E(h.nome)}</span><span class="gia-helper">${E(h.quando)}</span></div>`).join('')}
-    </div>` : ''}
-  </div>`;
-}
-
-function telaModelo(){
-  const m = MODELOS[G.modelo];
-  if(!m) return telaInicial();
-  const campos = camposDoModelo(m);
-  return `<div class="gia-work">
-    <aside class="gia-lado">
-      <button class="gia-voltar" onclick="__giaVoltar()">← Voltar</button>
-      <div class="gia-lado-t">${E(m.nome)}</div>
-      <div class="gia-helper">${E(m.dica)}</div>
-      <div class="gia-topicos">
-        ${m.topicos.map((tp, i) => `<div class="gia-top${G.passo === i ? ' on' : ''}" onclick="__giaPasso(${i})">
-          <b>${i + 1}</b><span>${E(tp.t.trim())}</span></div>`).join('')}
-      </div>
-    </aside>
-
-    <section class="gia-corpo">
-      <div class="gia-topo">
-        <div class="gia-avatar-line">${avatarHTML('sm')}<b>Mia</b>
-          <span class="gia-helper">vou montar ${E(m.nome.toLowerCase())} por tópicos</span></div>
-      </div>
-
-      <div class="gia-chat">
-        <div class="gia-msg ia">
-          ${avatarHTML('xs')}
-          <div class="gia-bolha">
-            <p>Perfeito. Vou montar <b>${E(m.nome.toLowerCase())}</b> em ${m.topicos.length} tópicos.
-            Começo por <b>${E(m.topicos[0].t.trim())}</b>.</p>
-            ${G.anexo ? `<p class="gia-usou">Usei o arquivo <b>${E(G.anexoNome)}</b> como contexto.</p>` : ''}
-          </div>
-        </div>
-        <div class="gia-campos">${campos.map(campoHTML).join('')}</div>
-      </div>
-
-      <div class="gia-acoes">
-        <button class="btn" onclick="__giaGerar()">Construir documento</button>
-        <button class="btn secondary" onclick="__giaCopiar()">Copiar</button>
-        <button class="btn secondary" onclick="__giaBaixar()">Baixar .doc</button>
-        <button class="btn secondary" onclick="__giaNaPeca()">Abrir na peça</button>
-      </div>
-      <div class="gia-mini">A Mia pode cometer erros. Revise os documentos gerados.</div>
-      <pre id="giaPreview" class="gia-preview">${G.documento ? E(G.documento) : ''}</pre>
-    </section>
-  </div>`;
-}
-
-function tela(){
-  return `<div class="gia-fundo" id="giaFundo">
-    <div class="gia-caixa">
-      <header class="gia-head">
-        <div class="gia-head-l">${avatarHTML('sm')}
-          <div><b>Gerador de documentos</b>
-            <div class="gia-helper" style="margin:0">Rascunho assistido, revisado por você</div></div>
-        </div>
-        <button class="gia-fechar" onclick="__giaFechar()" aria-label="Fechar">×</button>
-      </header>
-      ${G.modelo ? telaModelo() : telaInicial()}
-    </div>
-  </div>`;
-}
-
-/* ---------------- ações ---------------- */
-function redesenha(){
-  const f = q('giaFundo');
-  if(!f) return;
-  const tmp = document.createElement('div');
-  tmp.innerHTML = tela();
-  f.replaceWith(tmp.firstElementChild);
-}
-
-window.__giaAbrir = function(){
-  if(q('giaFundo')) return;
-  const d = document.createElement('div');
-  d.innerHTML = tela();
-  document.body.appendChild(d.firstElementChild);
-  document.body.style.overflow = 'hidden';
-};
-
-window.__giaFechar = function(){
-  const f = q('giaFundo');
-  if(f) f.remove();
-  document.body.style.overflow = '';
-};
-
-window.__giaVoltar = function(){ G.modelo = null; G.passo = 0; salva(); redesenha(); };
-
-window.__giaPasso = function(i){ G.passo = i; salva(); redesenha(); };
-
-window.__giaAtalho = function(id){
-  G.modelo = id; G.passo = 0; salva(); redesenha();
-};
-
-window.__giaEnviar = function(){
-  const inp = q('giaPedido');
-  const txt = (inp ? inp.value : '').trim().toLowerCase();
-  /* tenta reconhecer o modelo pelo texto digitado */
-  const chaves = [
-    [/contest/, 'contestacao'],
-    [/contrato|presta[çc][ãa]o de servi/, 'contrato'],
-    [/notifica/, 'notificacao'],
-    [/estrat[ée]gia|analis/, 'estrategia'],
-    [/procura/, 'procuracao']
-  ];
-  let modelo = null;
-  for(const [re, id] of chaves){ if(re.test(txt)){ modelo = id; break; } }
-  if(!modelo){
-    if(!txt){ toast('Descreva o documento ou escolha um atalho abaixo', 'err'); return; }
-    toast('Não reconheci o tipo. Escolha um dos atalhos.', 'err');
-    return;
-  }
-  G.modelo = modelo;
-  G.passo = 0;
-  salva();
-  redesenha();
-};
-
-window.__giaAnexo = function(){ const f = q('giaFile'); if(f) f.click(); };
-
-window.__giaLimparAnexo = function(){ G.anexo = ''; G.anexoNome = ''; salva(); redesenha(); };
-
-window.__giaDitar = function(){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ toast('Este navegador não tem ditado. Use o teclado ou o microfone do celular.', 'err'); return; }
-  try{
-    const r = new SR();
-    r.lang = 'pt-BR';
-    r.interimResults = false;
-    r.onresult = e => {
-      const t = e.results[0][0].transcript;
-      const alvo = document.activeElement && document.activeElement.dataset
-        && document.activeElement.dataset.campo ? document.activeElement : q('giaPedido');
-      if(alvo){ alvo.value = (alvo.value ? alvo.value + ' ' : '') + t; }
-    };
-    r.onerror = () => toast('Não consegui ouvir. Tente de novo.', 'err');
-    r.start();
-  }catch(e){ toast('Ditado indisponível neste aparelho', 'err'); }
-};
-
-window.__giaDaLoja = function(){
-  const sheet = q('kmSheet');
-  if(!sheet){ toast('Abra uma peça primeiro', 'err'); return; }
-  G.anexo = (sheet.innerText || '').trim();
-  G.anexoNome = 'texto da peça aberta';
-  salva(); redesenha();
-  toast('Texto da peça carregado como contexto', 'ok');
-};
-
-window.__giaGerar = function(){
-  if(!G.modelo){ toast('Escolha o tipo de documento', 'err'); return; }
-  /* colhe os campos da tela */
-  document.querySelectorAll('[data-campo]').forEach(el => {
-    G.campos[el.dataset.campo] = el.value;
-  });
-  const doc = montarDocumento(G.modelo);
-  G.documento = doc;
-  const nome = MODELOS[G.modelo].nome;
-  const agora = new Date();
-  G.historico.push({nome, quando: agora.toLocaleDateString('pt-BR') + ' ' +
-    agora.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})});
-  if(G.historico.length > 20) G.historico = G.historico.slice(-20);
-  salva();
-  const pre = q('giaPreview');
-  if(pre) pre.textContent = doc;
-  toast('Documento montado: revise antes de usar', 'ok');
-};
-
-window.__giaCopiar = function(){
-  const doc = G.documento || montarDocumento(G.modelo);
-  if(!doc){ toast('Construa o documento primeiro', 'err'); return; }
-  if(navigator.clipboard) navigator.clipboard.writeText(doc).then(() => toast('Documento copiado', 'ok'));
-  else toast('Selecione o texto e copie', 'err');
-};
-
-window.__giaBaixar = function(){
-  const doc = G.documento || montarDocumento(G.modelo);
-  if(!doc){ toast('Construa o documento primeiro', 'err'); return; }
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
-  <head><meta charset="utf-8"><title>${E(MODELOS[G.modelo].nome)}</title>
-  <style>body{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.6;margin:3cm 2.5cm}
-  p{margin:0 0 12pt} .t{font-weight:700;margin-top:18pt}</style></head><body>
-  ${doc.split(/\n{2,}/).map(b => {
-    const t = b.trim();
-    if(!t) return '';
-    const maius = /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9\s\.\-–:]{4,}$/.test(t.split('\n')[0]) && t.length < 90;
-    return maius ? `<p class="t">${E(t).replace(/\n/g,'<br>')}</p>`
-                 : `<p>${E(t).replace(/\n/g,'<br>')}</p>`;
-  }).join('')}
-  </body></html>`;
-  const blob = new Blob(['\ufeff', html], {type:'application/msword'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = (MODELOS[G.modelo].nome || 'documento').toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-') + '.doc';
-  a.click();
-};
-
-window.__giaNaPeca = function(){
-  const doc = G.documento || montarDocumento(G.modelo);
-  if(!doc){ toast('Construa o documento primeiro', 'err'); return; }
-  window.__giaFechar();
-  const sheet = q('kmSheet');
-  if(!sheet){ toast('Abra uma peça primeiro', 'err'); return; }
-  try{
-    const sel = window.getSelection();
-    if(sel && sel.rangeCount && sheet.contains(sel.anchorNode)){
-      const r = sel.getRangeAt(0);
-      r.deleteContents();
-      r.insertNode(document.createTextNode(doc));
-      toast('Documento inserido na peça', 'ok');
-      return;
-    }
-  }catch(e){}
-  toast('Clique dentro da peça, onde o texto deve entrar', 'err');
-};
-
-/* anexo: reaproveita o leitor de arquivos já existente */
-document.addEventListener('change', e => {
-  if(!e.target || e.target.id !== 'giaFile') return;
-  const f = e.target.files && e.target.files[0];
-  if(!f) return;
-  const aplica = txt => {
-    G.anexo = String(txt || '').slice(0, 40000);
-    G.anexoNome = f.name;
-    salva(); redesenha();
-    toast('Arquivo lido: ' + f.name, 'ok');
-  };
-  if(window.__VK && typeof window.__VK.vkLeArquivo === 'function'){
-    window.__VK.vkLeArquivo(f);
-    setTimeout(() => {
-      const vk = q('vkTexto');
-      if(vk && vk.value) aplica(vk.value);
-    }, 900);
-  } else {
-    const fr = new FileReader();
-    fr.onload = () => aplica(fr.result);
-    fr.readAsText(f);
-  }
-}, true);
-
-/* mantém os campos enquanto digita */
-document.addEventListener('input', e => {
-  if(e.target && e.target.dataset && e.target.dataset.campo){
-    G.campos[e.target.dataset.campo] = e.target.value;
-    salva();
-  }
-}, true);
-
-/* ---------------- botão na tela de Pesquisa com IA ---------------- */
-function injetaBotao(){
-  if(q('giaBtnPesquisa')) return true;
-  const alvos = document.querySelectorAll('.view-head');
-  let alvo = null;
-  alvos.forEach(h => {
-    if(/Pesquisa com IA/i.test(h.textContent || '')) alvo = h;
-  });
-  if(!alvo) return false;
-  const row = alvo.querySelector('.row') || alvo;
-  const b = document.createElement('button');
-  b.id = 'giaBtnPesquisa';
-  b.className = 'btn';
-  b.style.marginLeft = '8px';
-  b.innerHTML = '✦ Gerar documento com IA';
-  b.onclick = () => window.__giaAbrir();
-  row.appendChild(b);
-  return true;
-}
-
-const obs = new MutationObserver(() => { injetaBotao(); });
-try{ obs.observe(document.body, {childList:true, subtree:true}); }catch(e){}
-setInterval(injetaBotao, 1400);
-
-/* ---------------- CSS ---------------- */
-const CSS = `
-.gia-fundo{position:fixed;inset:0;z-index:9000;background:rgba(10,8,14,.72);
-  backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;
-  padding:28px 16px;overflow:auto}
-.gia-caixa{width:min(960px,100%);background:var(--bg,#0B0B0D);border:1px solid var(--divider,#7D235C);
-  border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden;position:relative}
-.gia-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:13px 16px;border-bottom:1px solid var(--divider,#7D235C);background:var(--surface,#1C1C1F)}
-.gia-head-l{display:flex;align-items:center;gap:10px}
-.gia-head-l b{color:var(--title,#F4F4F7);font-size:14px}
-.gia-fechar{width:32px;height:32px;border-radius:9px;border:1px solid var(--divider,#7D235C);
-  background:transparent;color:var(--text,#F4F4F7);font-size:20px;line-height:1;cursor:pointer}
-.gia-fechar:hover{background:var(--surface-2,#242427)}
-.gia-avatar{border-radius:50%;object-fit:cover;object-position:center 22%;
-  border:2px solid var(--accent,#EE6FB8);background:linear-gradient(140deg,#B886DB,#D62A96);
-  display:block;flex-shrink:0;width:40px;height:40px}
-.gia-avatar.xl{width:132px;height:132px;border-width:3px;margin:0 auto 6px}
-.gia-avatar.sm{width:32px;height:32px;border-width:2px}
-.gia-avatar.xs{width:26px;height:26px;border-width:1.5px}
-.gia-avatar-fb{display:flex;align-items:center;justify-content:center;font-weight:800;
-  color:#fff;font-size:1em}
-.gia-centro{padding:28px 22px 30px;text-align:center;max-width:680px;margin:0 auto}
-.gia-marca{font-size:26px;font-weight:800;color:var(--title,#F4F4F7);letter-spacing:-.5px}
-.gia-marca em{font-style:normal;background:linear-gradient(120deg,#B886DB,#D62A96);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.gia-sub{font-size:13px;line-height:1.55;color:var(--text-light,#A9A9B2);margin:8px auto 18px;max-width:520px}
-.gia-barra{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:14px;
-  background:var(--surface,#1C1C1F);border:1px solid var(--divider,#7D235C)}
-.gia-input{flex:1;background:transparent;border:0;outline:none;color:var(--text,#F4F4F7);
-  font:inherit;font-size:13.5px;padding:8px 4px;min-width:0}
-.gia-input::placeholder{color:var(--text-light,#A9A9B2)}
-.gia-ib{width:32px;height:32px;border-radius:9px;border:0;background:transparent;
-  color:var(--text-light,#A9A9B2);cursor:pointer;font-size:15px;line-height:1;flex-shrink:0}
-.gia-ib:hover{background:var(--surface-2,#242427);color:var(--text,#F4F4F7)}
-.gia-enviar{width:32px;height:32px;border-radius:9px;border:0;cursor:pointer;flex-shrink:0;
-  background:var(--accent,#EE6FB8);color:#fff;font-weight:700;font-size:15px}
-.gia-mini{font-size:11px;color:var(--text-light,#A9A9B2);margin-top:10px;opacity:.85}
-.gia-atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:20px}
-.gia-atalho{padding:11px 12px;border-radius:11px;border:1px solid var(--divider,#7D235C);
-  background:var(--surface,#1C1C1F);color:var(--text,#F4F4F7);font:inherit;font-size:12.5px;
-  text-align:left;cursor:pointer;line-height:1.4}
-.gia-atalho:hover{border-color:var(--accent,#EE6FB8);background:var(--surface-2,#242427)}
-.gia-anexo-info{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;
-  font-size:12px;color:var(--text-light,#A9A9B2);flex-wrap:wrap}
-.gia-anexo-nome{color:var(--text,#F4F4F7);font-weight:600}
-.gia-lk{background:none;border:0;color:var(--accent,#EE6FB8);cursor:pointer;font-size:12px;text-decoration:underline}
-.gia-hist{margin-top:18px;text-align:left;border-top:1px solid var(--divider,#7D235C);padding-top:12px}
-.gia-hist-t{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
-  color:var(--text-light,#A9A9B2);margin-bottom:8px}
-.gia-hist-i{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;
-  color:var(--text,#F4F4F7);padding:5px 0}
-.gia-helper{font-size:12px;color:var(--text-light,#A9A9B2)}
-.gia-work{display:grid;grid-template-columns:236px 1fr;min-height:520px}
-.gia-lado{border-right:1px solid var(--divider,#7D235C);padding:14px;background:var(--surface,#1C1C1F)}
-.gia-voltar{background:none;border:0;color:var(--accent,#EE6FB8);font:inherit;font-size:12.5px;
-  cursor:pointer;padding:0 0 10px}
-.gia-lado-t{font-weight:700;color:var(--title,#F4F4F7);font-size:14px;margin-bottom:4px}
-.gia-topicos{margin-top:12px;display:flex;flex-direction:column;gap:4px}
-.gia-top{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:9px;font-size:12.5px;
-  color:var(--text-light,#A9A9B2);cursor:pointer}
-.gia-top:hover{background:var(--surface-2,#242427)}
-.gia-top.on{background:color-mix(in srgb,var(--accent,#EE6FB8) 18%,transparent);color:var(--title,#F4F4F7)}
-.gia-top b{width:18px;height:18px;border-radius:50%;background:var(--surface-2,#242427);
-  display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
-.gia-top.on b{background:var(--accent,#EE6FB8);color:#fff}
-.gia-corpo{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.gia-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.gia-avatar-line{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--title,#F4F4F7)}
-.gia-chat{display:flex;flex-direction:column;gap:12px}
-.gia-msg{display:flex;gap:8px;align-items:flex-start}
-.gia-bolha{background:var(--surface,#1C1C1F);border:1px solid var(--divider,#7D235C);
-  border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.55;color:var(--text,#F4F4F7);max-width:100%}
-.gia-bolha p{margin:0 0 6px}
-.gia-bolha p:last-child{margin:0}
-.gia-usou{font-size:12px;color:var(--text-light,#A9A9B2)}
-.gia-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.gia-campo{display:flex;flex-direction:column;gap:4px;min-width:0}
-.gia-campo label{font-size:11px;font-weight:650;letter-spacing:.3px;text-transform:uppercase;
-  color:var(--text-light,#A9A9B2)}
-.gia-in,.gia-tal{padding:9px 10px;border-radius:9px;border:1px solid var(--divider,#7D235C);
-  background:var(--campo,#FFF3F6);color:#1F1B26;font:inherit;font-size:13px;width:100%}
-.gia-tal{resize:vertical;line-height:1.5;font-family:inherit}
-.gia-acoes{display:flex;gap:8px;flex-wrap:wrap}
-.gia-preview{margin:0;padding:16px;border-radius:11px;background:#fff;color:#1E0F19;
-  font-family:'Times New Roman',serif;font-size:13px;line-height:1.7;white-space:pre-wrap;
-  max-height:280px;overflow:auto;border:1px solid var(--divider,#7D235C)}
-@media(max-width:760px){
-  .gia-fundo{padding:0}
-  .gia-caixa{border-radius:0;min-height:100vh;width:100%}
-  .gia-work{grid-template-columns:1fr}
-  .gia-lado{border-right:0;border-bottom:1px solid var(--divider,#7D235C)}
-  .gia-topicos{flex-direction:row;overflow-x:auto;gap:6px}
-  .gia-top{white-space:nowrap}
-}
-`;
-
-function injetaCSS(){
-  if(q('gia-css')) return;
-  const st = document.createElement('style');
-  st.id = 'gia-css';
-  st.textContent = CSS;
-  document.head.appendChild(st);
-}
-
-injetaCSS();
-setInterval(injetaCSS, 1500);
-
-window.__GIA = { MODELOS, montarDocumento, ATALHOS };
-console.log('[kook] gerador de documentos: ' + Object.keys(MODELOS).length + ' modelos');
-})();
-
-</script>
 
 <script id="dk-aviso-versao">
 /* Aviso de versão: funciona mesmo com a página em cache (max-age=600 do GitHub Pages).
    Busca ver.txt com cache-buster e compara com a versão gravada neste arquivo. */
 (function(){
-  var VERSAO_LOCAL = "6b4f7156ab";
+  var VERSAO_LOCAL = "fcb08dc73b";
   function depois(ms, fn){ setTimeout(fn, ms); }
   depois(1200, function(){
     fetch("ver.txt?t=" + Date.now(), {cache: "no-store"})
@@ -9464,6 +6560,15 @@ console.log('[kook] gerador de documentos: ' + Object.keys(MODELOS).length + ' m
       })
       .catch(function(){ /* offline: ignora */ });
   });
+})();
+</script>
+<script id="dk-pwa">
+(function(){
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
 })();
 </script>
 </body>
