@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legendas Shopee — Marcela Melo</title>
+<style>
+:root{
+  --bg:#0F0F11; --card:#1C1C1F; --card2:#242427; --txt:#F4F4F7; --soft:#A9A9B2;
+  --rosa:#D62A96; --rosa-cl:#EE6FB8; --azul:#6FA8DC; --lil:#B886DB; --borda:#7D235C;
+  --verde:#24D165;
+}
+html.light{
+  --bg:#FBF7FD; --card:#FFFFFF; --card2:#F1E8FA; --txt:#1A141C; --soft:#5C5062;
+  --rosa:#C0247F; --rosa-cl:#A81E6C; --azul:#2A6FA8; --lil:#8B5FB0; --borda:#D9C4E8;
+  --verde:#0E8A46;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;padding:0 0 80px}
+header{padding:18px 18px 10px;display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--card2);position:sticky;top:0;background:var(--bg);z-index:10}
+h1{font-size:17px;margin:0;flex:1;font-weight:700}
+h1 small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.ico{width:38px;height:38px;border-radius:12px;border:1px solid var(--borda);
+  background:var(--card);color:var(--txt);font-size:17px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--card2);border-radius:16px;
+  padding:16px;margin-bottom:14px}
+label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--soft);margin:12px 0 5px;font-weight:600}
+input,select,textarea{width:100%;padding:12px;border-radius:11px;
+  border:1px solid var(--card2);background:var(--card2);color:var(--txt);
+  font-family:inherit;font-size:15px}
+textarea{resize:vertical;min-height:60px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rosa);outline-offset:1px}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.prim{width:100%;margin-top:16px;padding:15px;border:0;border-radius:13px;
+  background:linear-gradient(140deg,#B01E7A,#7D235C);color:#fff;font-size:16px;
+  font-weight:700;cursor:pointer}
+button.prim:active{transform:scale(.99)}
+.topo-saida{display:flex;align-items:center;gap:8px;margin:22px 0 10px}
+.topo-saida h2{font-size:15px;margin:0;flex:1;color:var(--txt)}
+.tag{font-size:11px;padding:4px 9px;border-radius:20px;background:var(--card2);
+  color:var(--soft);border:1px solid var(--card2)}
+.item{background:var(--card);border:1px solid var(--card2);border-left:3px solid var(--rosa);
+  border-radius:12px;padding:13px 14px;margin-bottom:9px;position:relative}
+.item.pre{white-space:pre-wrap;border-left-color:var(--azul)}
+.item .txt{font-size:15px;padding-right:64px}
+.item .num{font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;
+  margin-bottom:6px;font-weight:600}
+.copiar{position:absolute;top:10px;right:10px;border:1px solid var(--borda);
+  background:transparent;color:var(--rosa-cl);border-radius:9px;padding:6px 10px;
+  font-size:12px;cursor:pointer;font-weight:600}
+.copiar.ok{border-color:var(--verde);color:var(--verde)}
+.cont{font-size:11px;color:var(--soft);text-align:right;margin-top:5px}
+.alerta{background:var(--card2);border-left:3px solid var(--lil);border-radius:10px;
+  padding:11px 13px;font-size:13px;color:var(--soft);margin-bottom:14px}
+.alerta b{color:var(--txt)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tab{border:1px solid var(--card2);background:var(--card);color:var(--soft);
+  padding:9px 14px;border-radius:10px;font-size:13px;white-space:nowrap;cursor:pointer;font-weight:600}
+.tab.on{background:var(--card2);color:var(--txt);border-color:var(--borda)}
+.oculto{display:none}
+.vazio{color:var(--soft);font-size:14px;padding:30px 10px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div style="flex:1">
+    <h1>Legendas Shopee<small>gerador de gancho, legenda e descrição</small></h1>
+  </div>
+  <button class="ico" id="btnTema" title="Trocar tema">☾</button>
+</header>
+
+<main>
+<div class="alerta">
+  <b>Antes de gerar:</b> o texto que sai aqui não promete resultado, não fala em "garantido" e já vem com <b>#publicidade</b>. É o que o Programa de Afiliados exige.
+</div>
+
+<div class="card">
+  <label>Produto</label>
+  <input id="produto" placeholder="Ex.: organizador de gaveta divisória">
+
+  <div class="linha2">
+    <div>
+      <label>Preço</label>
+      <input id="preco" placeholder="R$ 39,90">
+    </div>
+    <div>
+      <label>Nicho</label>
+      <select id="nicho">
+        <option value="casa">Casa e organização</option>
+        <option value="beleza">Beleza e autocuidado</option>
+        <option value="eletro">Eletrônicos e utilidades</option>
+        <option value="cozinha">Cozinha</option>
+        <option value="pet">Pet</option>
+        <option value="geral">Achadinhos em geral</option>
+      </select>
+    </div>
+  </div>
+
+  <label>Problema que resolve</label>
+  <input id="problema" placeholder="Ex.: gaveta que não fecha e tudo misturado">
+
+  <label>Benefício em uma frase (opcional)</label>
+  <input id="beneficio" placeholder="Ex.: separa tudo por compartimento">
+
+  <button class="prim" id="gerar">Gerar textos</button>
+</div>
+
+<div id="saida" class="oculto">
+  <div class="tabs">
+    <button class="tab on" data-aba="ganchos">Ganchos (3s)</button>
+    <button class="tab" data-aba="legendas">Legendas</button>
+    <button class="tab" data-aba="descricao">Descrição</button>
+    <button class="tab" data-aba="roteiro">Roteiro 60s</button>
+  </div>
+
+  <div id="aba-ganchos" class="aba"></div>
+  <div id="aba-legendas" class="aba oculto"></div>
+  <div id="aba-descricao" class="aba oculto"></div>
+  <div id="aba-roteiro" class="aba oculto"></div>
+
+  <button class="prim" id="outra" style="background:var(--card2);color:var(--txt);border:1px solid var(--borda)">↻ Outra versão</button>
+</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let base = null;
+
+function ler(){
+  return {
+    produto: $('produto').value.trim() || 'o produto',
+    preco: $('preco').value.trim() || '',
+    problema: $('problema').value.trim() || '',
+    beneficio: $('beneficio').value.trim() || '',
+    nicho: $('nicho').value,
+  };
+}
+
+const PUB = '#publicidade';
+const HASHTAGS = {
+  casa: ['#achadinhosdecasa','#organizacao','#casaeorganizacao','#utilidades'],
+  beleza: ['#achadinhosdebeleza','#autocuidado','#skincare','#beleza'],
+  eletro: ['#achadinhos','#tecnologia','#utilidades','#gadgets'],
+  cozinha: ['#cozinha','#achadinhosdecinha','#receitas','#utilidades'], // fix below
+  pet: ['#pet','#achadinhospet','#cachorro','#gato'],
+  geral: ['#achadinhos','#ofertas','#shopee','#promocao'],
+};
+HASHTAGS.cozinha = ['#cozinha','#achadinhos','#utilidades','#donadecasa'];
+
+function pct(preco){ return preco ? preco : 'esse preço'; }
+
+function bancos(d){
+  const p = d.produto, pr = pct(d.preco);
+  const prob = d.problema || 'esse problema';
+  const ben = d.beneficio || 'resolve direto';
+  const Ben = ben[0].toUpperCase() + ben.slice(1);
+
+  const Prob = prob[0].toUpperCase() + prob.slice(1);
+  const ganchos = [
+    `${Prob}. Tem solução por ${pr}.`,
+    `Isso aqui acabou com ${prob} na minha casa.`,
+    `Por ${pr} dá para acabar com isso.`,
+    `${Prob} não precisa continuar assim.`,
+    `Olha o tamanho disso por ${pr}.`,
+    `Ninguém mostra o que esse ${p} faz de verdade.`,
+    `Demorei para achar um que ${ben}.`,
+    `Testei três e esse foi o que ${ben}.`,
+    `Custa ${pr} e resolve o problema.`,
+    `Se isso te incomoda, olha esse achado.`,
+  ];
+
+  const legendas = [
+    `Serve para ${ben}.`,
+    `Por ${pr}, resolve o problema.`,
+    `${p[0].toUpperCase()+p.slice(1)} que faz o que promete.`,
+    `Simples, barato e faz diferença no dia a dia.`,
+    `Não é grande, não é caro, mas muda a rotina.`,
+    `Fica bom em qualquer casa.`,
+    `O tipo de compra que você usa todo dia.`,
+    `Achado de ${pr} que vale a pena mostrar.`,
+    `Pequeno, barato, útil.`,
+    `Resolve e não ocupa espaço.`,
+  ];
+
+  const descricoes = [
+`${d.problema ? d.problema[0].toUpperCase()+d.problema.slice(1)+' virou isso.' : 'Achado do dia.'}
+🛍️ ${p[0].toUpperCase()+p.slice(1)}
+${d.preco ? '💸 ' + d.preco : ''}
+${d.beneficio ? Ben + '.' : 'Resolve sem complicação.'}
+
+${PUB} Conteúdo de afiliada — posso receber comissão pela compra.`,
+`${p[0].toUpperCase()+p.slice(1)} por ${pr}.
+${d.beneficio ? d.beneficio[0].toUpperCase()+d.beneficio.slice(1)+'.' : 'Uso diário, custo baixo.'}
+${d.problema ? 'Resolve: ' + d.problema + '.' : ''}
+
+${PUB} Conteúdo de afiliada — posso receber comissão pela compra.`,
+`${Prob} não precisa ser assim.
+${p[0].toUpperCase()+p.slice(1)}${d.preco ? ' — ' + d.preco : ''}
+
+${PUB} Conteúdo de afiliada — posso receber comissão pela compra.`,
+  ];
+
+  const roteiro = [
+    { t: '0s a 3s', o: 'Mostre o problema de perto', d: d.problema ? `Filme ${d.problema}. É o gancho.` : 'Filme a situação que incomoda, bem de perto.' },
+    { t: '3s a 8s', o: 'Apareça o produto', d: `Coloque ${p} na tela, ainda embalado ou na mão.` },
+    { t: '8s a 18s', o: 'Use de verdade', d: `${d.beneficio ? 'Mostre o resultado: ' + d.beneficio + '.' : 'Mostre usando, sem corte escondido. Não vale foto parada.'}` },
+    { t: '18s a 25s', o: 'Detalhe que convence', d: 'Aproxime a câmera num detalhe: material, encaixe, tamanho.' },
+    { t: '25s a 30s', o: 'Fechamento', d: `Mostre o resultado final e o preço${d.preco ? ' (' + d.preco + ')' : ''}.` },
+  ];
+
+  return { ganchos, legendas, descricoes, roteiro };
+}
+
+function embaralhar(a){
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+function bloco(lista, opts = {}){
+  return lista.map((t, i) => `
+    <div class="item ${opts.pre ? 'pre' : ''}">
+      <div class="num">${opts.rotulo || 'opção'} ${i + 1}</div>
+      <div class="txt">${escapar(t)}</div>
+      <button class="copiar" data-copiar="${escapar(t).replace(/"/g,'&quot;')}">copiar</button>
+      ${opts.contador ? `<div class="cont">${t.length} caracteres</div>` : ''}
+    </div>`).join('');
+}
+
+function escapar(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function render(){
+  const d = ler();
+  if (!d.problema || d.produto === 'o produto'){
+    alert('Preencha o produto e o problema que ele resolve. É daí que sai o gancho.');
+    return;
+  }
+  base = bancos(d);
+  const tags = (HASHTAGS[d.nicho] || HASHTAGS.geral).join(' ');
+
+  $('aba-ganchos').innerHTML = bloco(embaralhar(base.ganchos).slice(0, 5), {rotulo:'gancho', contador:true});
+  $('aba-legendas').innerHTML = bloco(embaralhar(base.legendas).slice(0, 5), {rotulo:'legenda', contador:true});
+
+  const descs = embaralhar(base.descricoes).slice(0, 2).map(x => x + '\n\n' + tags);
+  $('aba-descricao').innerHTML = bloco(descs, {rotulo:'descrição', pre:true, contador:true});
+
+  $('aba-roteiro').innerHTML = base.roteiro.map((r, i) => `
+    <div class="item">
+      <div class="num">${r.t}</div>
+      <div class="txt" style="padding-right:0"><b>${escapar(r.o)}</b><br>${escapar(r.d)}</div>
+    </div>`).join('') + `
+    <div class="alerta" style="margin-top:12px">
+      <b>Lembre:</b> filme na vertical, com o produto de verdade. Vídeo parado, foto com música ou print do anúncio pode derrubar o vídeo e a conta.
+    </div>`;
+
+  $('saida').classList.remove('oculto');
+  ligarCopiar();
+}
+
+function ligarCopiar(){
+  document.querySelectorAll('.copiar').forEach(b => {
+    b.onclick = async () => {
+      const t = b.dataset.copiar;
+      try {
+        await navigator.clipboard.writeText(t);
+      } catch(e) {
+        const ta = document.createElement('textarea');
+        ta.value = t; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      const antes = b.textContent;
+      b.textContent = 'copiado'; b.classList.add('ok');
+      setTimeout(() => { b.textContent = antes; b.classList.remove('ok'); }, 1400);
+    };
+  });
+}
+
+document.querySelectorAll('.tab').forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('.aba').forEach(x => x.classList.add('oculto'));
+    t.classList.add('on');
+    $('aba-' + t.dataset.aba).classList.remove('oculto');
+  };
+});
+
+$('gerar').onclick = render;
+$('outra').onclick = render;
+
+// tema
+const wp = document.documentElement;
+const salvo = localStorage.getItem('leg-tema');
+if (salvo === 'claro'){ wp.classList.add('light'); $('btnTema').textContent = '☀'; }
+$('btnTema').onclick = () => {
+  wp.classList.toggle('light');
+  const claro = wp.classList.contains('light');
+  $('btnTema').textContent = claro ? '☀' : '☾';
+  localStorage.setItem('leg-tema', claro ? 'claro' : 'escuro');
+};
+
+// exemplo preenchido sempre que o campo estiver vazio
+if (!$('produto').value) $('produto').value = 'organizador de gaveta divisória';
+if (!$('preco').value) $('preco').value = 'R$ 39,90';
+if (!$('problema').value) $('problema').value = 'gaveta que não fecha e tudo misturado';
+if (!$('beneficio').value) $('beneficio').value = 'separa tudo por compartimento';
+</script>
+</body>
+</html>
