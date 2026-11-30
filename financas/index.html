@@ -26,6 +26,9 @@
   --green-bg:#E2F3E8; --red-bg:#FBE4E9; --amber-bg:#FAF0D6; --blue-bg:#E1EFF1;
   --shadow:0 10px 30px rgba(80,50,100,.12);
 }
+
+html.claro body{background:var(--bg) !important;color:var(--text) !important}
+html.escuro body{background:var(--bg) !important;color:var(--text) !important}
 html.escuro{
   --bg:#0B0B0D; --surface:#1C1C1F; --surface2:#242427; --surface3:#2C2C30;
   --text:#F4F4F7; --soft:#A9A9B2; --border:#2C2C2C;
@@ -937,5 +940,13 @@ document.addEventListener('keydown', function(e){ if(e.key === 'Escape') fecharF
 aplicarTema(DB.cfg.tema || 'escuro');
 render();
 </script>
+<style id="fin-tema-fix">
+html.claro, html.claro body{background:#FBF1F6 !important;color:#1E0F19 !important}
+html.escuro, html.escuro body{background:#0B0B0D !important;color:#F4F4F7 !important}
+html.claro .card,html.claro .kpi,html.claro .box,html.claro section,html.claro .panel{background:#FFFAFC !important;color:#1E0F19 !important}
+html.escuro .card,html.escuro .kpi,html.escuro .box,html.escuro section,html.escuro .panel{background:#1C1C1F !important;color:#F4F4F7 !important}
+html.claro .soft,html.claro .muted,html.claro small{color:#5C4A58 !important}
+html.escuro .soft,html.escuro .muted,html.escuro small{color:#A9A9B2 !important}
+</style>
 </body>
 </html>
