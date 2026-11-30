@@ -32,7 +32,7 @@
   --green:#7FB88A; --danger:#C4546B;
   --shadow:0 4px 20px rgba(213,96,144,.08);
   --shadow-lg:0 18px 44px -22px rgba(80,60,110,.32);
-  --grad:linear-gradient(90deg,var(--lilac) 0%,#E86FA3 45%,var(--accent) 65%,var(--amber) 100%);
+  --grad:linear-gradient(90deg,var(--lilac) 0%,var(--accent) 58%,var(--amber) 100%);
   --serif:Georgia,'Times New Roman',serif;
   --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   color-scheme:light;
@@ -5430,7 +5430,7 @@ function pfAplicar(){
   r.setProperty('--lilac', primTexto);                  // o "primário" ocupa o papel do lilás
   r.setProperty('--lilac-soft', pfMix(prim, base.surface, .88));
   r.setProperty('--amber', base.amber);
-  r.setProperty('--grad', 'linear-gradient(90deg,' + prim + ' 0%,' + pfMix(prim,accent,.55) + ' 45%,' + accent + ' 70%,' + base.amber + ' 100%)');
+  r.setProperty('--grad', 'linear-gradient(90deg,' + prim + ' 0%,' + accent + ' 58%,' + base.amber + ' 100%)');
   // botões: do primário ao rosa, sempre escurecendo até o branco passar
   let b1 = prim, b2 = accentBotao;
   for(let i = 1; i <= 14 && pfContraste(b1,'#ffffff') < 4.5; i++) b1 = pfDarken(prim, i*0.05);
