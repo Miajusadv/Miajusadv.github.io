@@ -1,4 +1,4 @@
-const CACHE = 'escritorio-pesquisa-ia-v4';
+const CACHE = 'escritorio-pesquisa-ia-v3';
 const BASE = './';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll([BASE, BASE+'index.html', BASE+'manifest.webmanifest'])).then(() => self.skipWaiting()));

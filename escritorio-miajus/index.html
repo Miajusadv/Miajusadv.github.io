@@ -5031,7 +5031,7 @@ window.__contratoAbrir=open;window.__contratoStudio={open,close,mia,importFile};
 /* Aviso de versão: funciona mesmo com a página em cache (max-age=600 do GitHub Pages).
    Busca ver.txt com cache-buster e compara com a versão gravada neste arquivo. */
 (function(){
-  var VERSAO_LOCAL = "cc95438465";
+  var VERSAO_LOCAL = "7079c70fc2";
   function depois(ms, fn){ setTimeout(fn, ms); }
   depois(1200, function(){
     fetch("ver.txt?t=" + Date.now(), {cache: "no-store"})
@@ -5058,6 +5058,15 @@ window.__contratoAbrir=open;window.__contratoStudio={open,close,mia,importFile};
       })
       .catch(function(){ /* offline: ignora */ });
   });
+})();
+</script>
+<script id="dk-pwa">
+(function(){
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
 })();
 </script>
 <script id="jurisprudencia">
@@ -5294,6 +5303,51 @@ if(typeof window.go === 'function' && !window.__dkPapelGo){
 }
 document.addEventListener('DOMContentLoaded', iniciar);
 window.__DKPAPEL = {PAPEIS, aplicar};
+})();
+
+</script>
+<script id="selo-ia">
+/* Selo de IA dentro de badges.
+   O problema: .ai-badge é position:absolute (feito para enfeitar o canto de
+   um card grande). Dentro de um selo pequeno ele caía EM CIMA do texto e
+   sobrava "Sugestão de" + estrela + "zo".
+   Aqui a estrela vira item de linha, ao lado do texto. */
+(function(){
+'use strict';
+
+function q(id){ return document.getElementById(id); }
+
+const CSS = `
+.badge .has-ai{position:static;display:inline-flex;align-items:center;gap:5px}
+.badge .ai-badge{position:static;top:auto;right:auto;flex-shrink:0;
+  width:14px;height:14px;min-width:14px;box-shadow:none;animation:none}
+.badge .ai-badge svg{width:9px;height:9px}
+.badge .ai-badge::after{display:none}
+.badge .demo-tag{flex-shrink:0}
+/* o mesmo cuidado em botões, chips e tabelas que embutem a estrela */
+.btn .has-ai,.chip .has-ai,.tbtn .has-ai{position:static;display:inline-flex;align-items:center;gap:5px}
+.btn .ai-badge,.chip .ai-badge,.tbtn .ai-badge{position:static;top:auto;right:auto;flex-shrink:0;
+  width:15px;height:15px;min-width:15px;box-shadow:none;animation:none}
+.btn .ai-badge svg,.chip .ai-badge svg,.tbtn .ai-badge svg{width:10px;height:10px}
+.btn .ai-badge::after,.chip .ai-badge::after,.tbtn .ai-badge::after{display:none}
+`;
+
+function injeta(){
+  if(q('selo-ia-css')) return;
+  const st = document.createElement('style');
+  st.id = 'selo-ia-css';
+  st.textContent = CSS;
+  document.head.appendChild(st);
+}
+
+injeta();
+setInterval(injeta, 1500);
+/* o conteúdo das telas é remontado a cada go(): o CSS é global, mas garante */
+if(typeof window.go === 'function' && !window.__seloIaGo){
+  window.__seloIaGo = true;
+  const antigo = window.go;
+  window.go = function(){ const r = antigo.apply(this, arguments); injeta(); return r; };
+}
 })();
 
 </script>
@@ -5760,15 +5814,6 @@ setInterval(injetaCSS, 1500);
 console.log('[kook] pesquisa com IA instalada');
 })();
 
-</script>
-<script id="dk-pwa">
-(function(){
-  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js').catch(function(){});
-    });
-  }
-})();
 </script>
 </body>
 </html>
