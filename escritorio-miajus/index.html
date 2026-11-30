@@ -2902,7 +2902,7 @@ V.editor=()=>`
 <button class="tbtn" data-ins="link" data-tip="Link">🔗</button><button class="tbtn" data-ins="table" data-tip="Tabela">▦</button><button class="tbtn" data-ins="hr" data-tip="Linha horizontal">—</button><button class="tbtn" data-ins="jur" data-tip="Citação de jurisprudência">§J</button><button class="tbtn" data-ins="foot" data-tip="Nota de rodapé">¹</button><button class="tbtn" data-ins="proc" data-tip="Número do processo">CNJ</button><button class="tbtn" data-ins="img" data-tip="Imagem">🖼</button>
 <button class="tbtn" data-sym="§">§</button><button class="tbtn" data-sym="°">°</button><button class="tbtn" data-sym="ª">ª</button><button class="tbtn" data-sym="º">º</button><button class="tbtn" data-sym="art. ">art.</button>
 <span class="sep"></span>
-<button class="tbtn" data-cmd="copy" data-tip="Copiar">Copiar</button><button class="tbtn" data-cmd="cut" data-tip="Recortar">Recortar</button><button class="tbtn" data-cmd="paste" data-tip="Colar">Colar</button><button class="tbtn" data-cmd="dup" data-tip="Duplicar">Duplicar</button><button class="tbtn" data-cmd="plain" data-tip="Exportar texto puro">Texto puro</button>
+<button class="tbtn" onclick="__jfParaDocumento()" data-tip="Jurisprudência">Jurisprudência</button><button class="tbtn" onclick="__jfParaDocumento('ia')" data-tip="Buscar com IA">IA</button><button class="tbtn" onclick="__jfParaDocumento('web')" data-tip="Buscar na web">Web</button><span class="sep"></span> <button class="tbtn" data-cmd="copy" data-tip="Copiar">Copiar</button><button class="tbtn" data-cmd="cut" data-tip="Recortar">Recortar</button><button class="tbtn" data-cmd="paste" data-tip="Colar">Colar</button><button class="tbtn" data-cmd="dup" data-tip="Duplicar">Duplicar</button><button class="tbtn" data-cmd="plain" data-tip="Exportar texto puro">Texto puro</button>
 <span class="sep"></span>
 <button class="tbtn" data-dl="docx" data-tip="Baixar DOCX">DOCX</button><button class="tbtn" data-dl="pdf" data-tip="Baixar PDF">PDF</button><button class="tbtn" data-dl="txt" data-tip="Baixar TXT">TXT</button><button class="tbtn" data-dl="html" data-tip="Baixar HTML">HTML</button><button class="tbtn" data-dl="md" data-tip="Baixar Markdown">MD</button><button class="tbtn" data-cmd="print" data-tip="Imprimir">Imprimir</button>
 <span class="sep"></span>
@@ -4228,6 +4228,9 @@ function kAbrirPeca(id){
   abrirJanela(p.nome, p.area + ' · ' + p.desc,
     campos +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+      botao('Jurisprudência', '__jfParaPeca()', 'prim') +
+      botao('Buscar com IA', '__jfParaPeca(\'ia\')') +
+      botao('Buscar na web', '__jfParaPeca(\'web\')') +
       botao('Inserir visual', '__vkNaPeca()', 'prim') +
       botao('Copiar texto', '__kmCopiarPeca(\'' + id + '\')') +
       botao('Imprimir / PDF', '__kmImprimir()') +
@@ -6385,7 +6388,7 @@ function make(){
  '<div class="cs-head"><div class="grow"><h2>Editor de contratos</h2><small>Folha ampliada · edição direta na folha rosa clarinho</small></div><button class="primary" data-cs="close">Fechar</button></div>'+
  '<div class="cs-tools">'+
  '<button data-cs="import">Importar arquivo</button><button data-cs="word">Exportar Word</button><button data-cs="txt">Exportar TXT</button><button data-cs="pdf">Exportar PDF</button>'+
- '<button data-cs="copy">Copiar</button><button data-cs="paste">Colar</button>'+
+ '<button data-cs="copy">Copiar</button><button data-cs="paste">Colar</button><button data-cs-jf="1" onclick="__jfParaContrato()">Jurisprudência</button><button data-cs-jf="ia" onclick="__jfParaContrato(&#39;ia&#39;)">Buscar com IA</button><button data-cs-jf="web" onclick="__jfParaContrato(&#39;web&#39;)">Buscar na web</button>'+
  '<label>Texto <input type="color" id="csInk" value="'+atual.tinta+'" title="Cor do texto"></label>'+
  '<label>Destaque <input type="color" id="csMark" value="'+atual.destaque+'" title="Cor do destaque"></label>'+
  '<label>Folha <input type="color" id="csPaper" value="'+atual.folha+'" title="Cor da folha"></label>'+
@@ -8962,6 +8965,433 @@ window.__KC = { tela, calc, setAtual: function(v){ KATUAL = v; }, getAtual: func
     if(e.target && e.target.closest && e.target.closest('#userBtn')) setTimeout(aplica, 100);
   }, true);
 })();
+</script>
+
+<script id="juris-nas-pecas">
+/* ============================================================
+   JURISPRUDÊNCIA DENTRO DE PEÇAS, CONTRATOS E DOCUMENTOS
+
+   Pedido da Marcela (30/11): em toda peça e documento,
+     - um botão de jurisprudência;
+     - busca na web e busca com IA;
+     - ao finalizar, a fonte da pesquisa aparece no documento.
+
+   Como funciona (e o que ele NÃO faz):
+     - a busca na web abre os portais oficiais com o termo já copiado.
+       Não existe busca automática de julgados sem API paga, e o
+       navegador não pode ler o site de outro domínio.
+     - a busca com IA trabalha sobre o acervo que ela salvou e sobre
+       o texto da própria peça: encontra o trecho, classifica o tema e
+       sugere o argumento. Não inventa número de processo nem ementa.
+     - toda referência usada entra numa lista e vira, ao final, um
+       bloco "Fontes consultadas" dentro do documento.
+   ============================================================ */
+(function(){
+'use strict';
+
+var KEY_ACERVO = 'miajus-juris-acervo';
+var KEY_FONTES = 'miajus-juris-fontes-peca';
+
+function q(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function toastJ(m,t){
+  try{ if(typeof toast==='function') toast(m,t||'ok'); else if(typeof K_toast==='function') K_toast(m,t||'ok'); }catch(e){}
+}
+function acervo(){
+  try{ return JSON.parse(localStorage.getItem(KEY_ACERVO)||'[]'); }catch(e){ return []; }
+}
+function fontes(){
+  try{ return JSON.parse(localStorage.getItem(KEY_FONTES)||'[]'); }catch(e){ return []; }
+}
+function gravaFontes(a){
+  try{ localStorage.setItem(KEY_FONTES, JSON.stringify(a.slice(0,60))); }catch(e){}
+}
+
+/* qual documento está aberto no momento */
+var ALVO = {tipo:'peca', nome:'', id:'', texto:''};
+
+function textoDoAlvo(){
+  try{
+    if(ALVO.tipo === 'ca'){
+      var e = q('caBody') || document.querySelector('.cs-paper') || document.querySelector('#caPaper');
+      return e ? (e.innerText || '') : '';
+    }
+    if(ALVO.tipo === 'doc'){
+      var d = q('docArea') || q('dcOut') || q('dcBody');
+      return d ? (d.innerText || '') : '';
+    }
+    var s = q('kmOut') || document.querySelector('#kmOut');
+    return s ? (s.innerText || '') : '';
+  }catch(e){ return ''; }
+}
+
+/* ============================================================ FONTES */
+function fontesOficiais(){
+  return [
+    {id:'stj', nome:'STJ — Jurisprudência', url:'https://scon.stj.jus.br/SCON/pesquisar.jsp'},
+    {id:'tjsp', nome:'TJSP — Consulta de julgados', url:'https://esaj.tjsp.jus.br/cjsg/consultaCompleta.do?f=1'},
+    {id:'eproc', nome:'TJSP — eproc', url:'https://eproc1g.tjsp.jus.br/eproc/externo_controlador.php?acao=jurisprudencia@jurisprudencia/pesquisar'},
+    {id:'tjmg', nome:'TJMG — Jurisprudência', url:'https://www5.tjmg.jus.br/jurisprudencia/formEspelhoAcordao.do'},
+    {id:'tjrj', nome:'TJRJ — Consulta', url:'https://www3.tjrj.jus.br/ejuris/consultajurisprudencia.xhtml'},
+    {id:'stf', nome:'STF — Jurisprudência', url:'https://jurisprudencia.stf.jus.br/pages/search'}
+  ];
+}
+
+/* termos bons para buscar: tira as palavras vazias */
+function termos(txt){
+  var lixo = ('de da do das dos a o as os e em no na nos nas por para com que um uma uns umas ' +
+    'ao aos à às se sua seu suas seus pelo pela pelos pelas como mais menos sobre entre ' +
+    'não sim já foi ser são está estão este esta esse essa aquele aquela').split(' ');
+  var m = {};
+  (txt||'').toLowerCase()
+    .replace(/[^\wáàâãéêíóôõúüç\s-]/gi,' ')
+    .split(/\s+/)
+    .forEach(function(p){
+      if(p.length < 4) return;
+      if(lixo.indexOf(p) >= 0) return;
+      m[p] = (m[p]||0) + 1;
+    });
+  return Object.keys(m).sort(function(a,b){ return m[b]-m[a]; }).slice(0,8);
+}
+
+/* ============================================================ PAINEL */
+function painelHtml(){
+  var txt = textoDoAlvo();
+  var ts = termos(txt);
+  var sug = ts.slice(0,4).join(' ');
+  var minhas = fontes();
+  var lista = minhas.length
+    ? minhas.map(function(f,i){
+        return '<div class="jf-item"><div><b>' + esc(f.nome) + '</b>' +
+          (f.termo ? '<div class="jf-small">termo: ' + esc(f.termo) + '</div>' : '') +
+          '</div><button class="jf-x" onclick="__jfRemoverFonte(' + i + ')">remover</button></div>';
+      }).join('')
+    : '<div class="jf-small">Nenhuma fonte incluída ainda. O documento sai sem a lista de fontes.</div>';
+
+  return '' +
+  '<div class="jf-head">' +
+    '<div><h3>Jurisprudência e pesquisa</h3>' +
+    '<p class="jf-small">Busque, confira a fonte e inclua no documento. A lista vai para o fim do texto.</p></div>' +
+    '<button class="jf-x" onclick="__jfFechar()" aria-label="Fechar">✕</button>' +
+  '</div>' +
+
+  '<div class="jf-bloco">' +
+    '<label class="jf-lab" for="jfTermo">Termo de busca</label>' +
+    '<div class="jf-linha">' +
+      '<input id="jfTermo" class="jf-input" value="' + esc(sug) + '" placeholder="Ex.: prescrição honorários, inventário, doação em vida">' +
+      '<button class="jf-btn prim" onclick="__jfBuscarWeb()">Buscar na web</button>' +
+    '</div>' +
+    '<div class="jf-small" style="margin-top:6px">Abre o portal oficial em outra aba com o termo já copiado.</div>' +
+    '<div class="jf-fontes">' +
+      fontesOficiais().map(function(f){
+        return '<button class="jf-chip" onclick="__jfAbrir(\'' + f.id + '\')">' + esc(f.nome.split(' — ')[0]) + '</button>';
+      }).join('') +
+    '</div>' +
+  '</div>' +
+
+  '<div class="jf-bloco">' +
+    '<div class="jf-lab">Buscar com IA no acervo e no texto da peça</div>' +
+    '<button class="jf-btn" onclick="__jfBuscarIA()">Analisar e sugerir</button>' +
+    '<div id="jfIA" class="jf-saida"></div>' +
+  '</div>' +
+
+  '<div class="jf-bloco">' +
+    '<div class="jf-lab">Fontes deste documento</div>' +
+    '<div id="jfMinhas">' + lista + '</div>' +
+    '<div class="jf-linha" style="margin-top:10px">' +
+      '<input id="jfFonteNome" class="jf-input" placeholder="Fonte: ex. STJ, REsp 1.762.408/RS">' +
+      '<button class="jf-btn" onclick="__jfAddFonte()">Incluir</button>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="jf-rodape">' +
+    '<button class="jf-btn" onclick="__jfFechar()">Fechar</button>' +
+    '<button class="jf-btn prim" onclick="__jfIncluirNoTexto()">Inserir fontes no documento</button>' +
+  '</div>';
+}
+
+function abrir(tipo, nome){
+  ALVO.tipo = tipo;
+  ALVO.nome = nome || '';
+  ALVO.texto = textoDoAlvo();
+  var box = q('jfPainel');
+  if(!box){
+    box = document.createElement('div');
+    box.id = 'jfPainel';
+    document.body.appendChild(box);
+  }
+  box.className = 'jf-painel';
+  box.innerHTML = painelHtml();
+  box.style.display = 'block';
+  setTimeout(function(){ var t = q('jfTermo'); if(t) t.focus(); }, 60);
+}
+function fechar(){
+  var b = q('jfPainel');
+  if(b) b.style.display = 'none';
+}
+
+/* ============================================================ AÇÕES */
+function abrirPortal(id){
+  var f = null;
+  fontesOficiais().forEach(function(x){ if(x.id === id) f = x; });
+  if(!f) return;
+  var t = (q('jfTermo')||{}).value || '';
+  if(t){
+    try{ if(navigator.clipboard) navigator.clipboard.writeText(t); }catch(e){}
+  }
+  window.open(f.url, '_blank', 'noopener');
+  toastJ('Termo copiado. Cole na consulta oficial.');
+}
+
+function buscarWeb(){
+  var t = (q('jfTermo')||{}).value || '';
+  if(!t){ toastJ('Digite um termo para buscar','err'); return; }
+  /* o STJ é o primeiro destino porque concentra os recursos repetitivos */
+  try{ if(navigator.clipboard) navigator.clipboard.writeText(t); }catch(e){}
+  window.open('https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=' + encodeURIComponent(t),
+              '_blank','noopener');
+  toastJ('Abrindo o STJ com o termo. Copie o número do julgado e inclua abaixo.');
+}
+
+/* IA local: analisa o texto e o acervo, sem inventar ementa */
+function buscarIA(){
+  var box = q('jfIA');
+  if(!box) return;
+  var txt = textoDoAlvo();
+  var t = ((q('jfTermo')||{}).value || '').toLowerCase();
+  var minhas = acervo();
+  var achados = minhas.filter(function(x){
+    var alvo = [x.titulo,x.ementa,x.tribunal,x.fonte].join(' ').toLowerCase();
+    return t && alvo.indexOf(t) >= 0;
+  });
+
+  /* palavras-chave do texto que aparecem na peça */
+  var ts = termos(txt);
+  var temas = {
+    'alimentos':['alimento','pensão','guarda','filho','menor'],
+    'sucessões':['inventário','herança','herdeiro','testamento','sucessão','espólio','doação','usufruto'],
+    'divórcio':['divórcio','separação','partilha','união estável','regime de bens'],
+    'honorários':['honorário','sucumbência','contratual'],
+    'prescrição':['prescrição','prescreve','prazo'],
+    'contratos':['contrato','cláusula','rescisão','inadimplemento']
+  };
+  var temaDetectado = [];
+  Object.keys(temas).forEach(function(k){
+    if(temas[k].some(function(p){ return txt.toLowerCase().indexOf(p) >= 0; })) temaDetectado.push(k);
+  });
+
+  var html = '';
+  if(achados.length){
+    html += '<div class="jf-ok"><b>' + achados.length + ' referência(s) do seu acervo</b> batem com o termo.</div>';
+    html += achados.slice(0,4).map(function(x){
+      return '<div class="jf-item"><div><b>' + esc(x.titulo) + '</b>' +
+        '<div class="jf-small">' + esc(x.tribunal||'') + ' · ' + esc((x.ementa||'').slice(0,160)) + '</div></div>' +
+        '<button class="jf-x" onclick="__jfAddFonte(\'' + esc(x.titulo).replace(/'/g,'') + '\')">usar</button></div>';
+    }).join('');
+  } else {
+    html += '<div class="jf-small">Nenhuma referência do seu acervo para <b>' + esc(t||'—') + '</b>. ' +
+            'Use a busca na web e inclua a fonte conferida.</div>';
+  }
+
+  if(temaDetectado.length){
+    html += '<div class="jf-small" style="margin-top:10px">O texto trata de <b>' +
+            temaDetectado.join(', ') + '</b>. Vale buscar julgado sobre ' +
+            (temaDetectado[0] === 'sucessões' ? 'inventário e doação em vida' :
+             temaDetectado[0] === 'alimentos' ? 'fixação e revisão de alimentos' :
+             temaDetectado[0] === 'honorários' ? 'honorários e prescrição' :
+             temaDetectado[0] === 'prescrição' ? 'prazo prescricional aplicável' :
+             temaDetectado[0] === 'divórcio' ? 'partilha e regime de bens' : 'cláusulas e rescisão') + '.</div>';
+  }
+  if(ts.length){
+    html += '<div class="jf-small" style="margin-top:6px">Palavras fortes do documento: ' +
+            esc(ts.slice(0,6).join(', ')) + '.</div>';
+  }
+  html += '<div class="jf-aviso">A IA aqui organiza o que você escreveu e o que você salvou. ' +
+          'Ela não cria número de processo nem ementa: a conferência é sempre na fonte oficial.</div>';
+  box.innerHTML = html;
+}
+
+function addFonte(nome){
+  var campo = q('jfFonteNome');
+  var v = nome || (campo ? campo.value : '');
+  v = String(v||'').trim();
+  if(!v){ toastJ('Escreva o nome da fonte','err'); return; }
+  var a = fontes();
+  if(a.some(function(f){ return f.nome === v; })){ toastJ('Essa fonte já está na lista'); return; }
+  a.push({nome:v, termo:((q('jfTermo')||{}).value||''), quando:new Date().toLocaleDateString('pt-BR')});
+  gravaFontes(a);
+  if(campo) campo.value = '';
+  var box = q('jfPainel');
+  if(box){ box.innerHTML = painelHtml(); }
+  toastJ('Fonte incluída');
+}
+function removerFonte(i){
+  var a = fontes(); a.splice(i,1); gravaFontes(a);
+  var box = q('jfPainel'); if(box) box.innerHTML = painelHtml();
+}
+function listaFontesHtml(){
+  var a = fontes();
+  if(!a.length) return '';
+  return '<div class="jf-no-texto"><b>Fontes consultadas</b><ul>' +
+    a.map(function(f){
+      return '<li>' + esc(f.nome) + (f.quando ? ' <span style="opacity:.7">(' + esc(f.quando) + ')</span>' : '') + '</li>';
+    }).join('') + '</ul>' +
+    '<div style="margin-top:6px;font-size:11px;opacity:.75">Referências conferidas nas fontes oficiais. ' +
+    'Confirme número, data e inteiro teor antes de citar.</div></div>';
+}
+
+/* insere o bloco de fontes no fim do documento */
+function incluirNoTexto(){
+  var bloco = listaFontesHtml();
+  if(!bloco){ toastJ('Inclua pelo menos uma fonte primeiro','err'); return; }
+
+  if(ALVO.tipo === 'peca'){
+    var out = q('kmOut');
+    if(!out){ toastJ('Abra uma peça primeiro','err'); return; }
+    var anterior = out.querySelector('.jf-no-texto');
+    if(anterior) anterior.remove();
+    out.insertAdjacentHTML('beforeend', bloco);
+    toastJ('Fontes incluídas na peça');
+  } else if(ALVO.tipo === 'ca'){
+    var paper = q('caBody') || document.querySelector('.cs-paper');
+    if(paper){
+      var ant = paper.querySelector('.jf-no-texto');
+      if(ant) ant.remove();
+      paper.insertAdjacentHTML('beforeend', bloco);
+      toastJ('Fontes incluídas no contrato');
+    }
+  } else {
+    var d = q('docArea') || q('dcOut') || q('dcBody');
+    if(d){
+      var a2 = d.querySelector('.jf-no-texto');
+      if(a2) a2.remove();
+      d.insertAdjacentHTML('beforeend', bloco);
+      toastJ('Fontes incluídas no documento');
+    }
+  }
+  fechar();
+}
+
+/* ============================================================ CSS */
+var css = document.createElement('style');
+css.id = 'jf-css';
+css.textContent = [
+'.jf-painel{position:fixed;right:18px;top:70px;width:min(430px,calc(100vw - 24px));z-index:9000;',
+' background:var(--surface,#1C1C1F);color:var(--title,#F4F4F7);border:1px solid var(--divider,#7D235C);',
+' border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);padding:16px;display:none;',
+' max-height:calc(100vh - 100px);overflow:auto;font-size:13px;line-height:1.5}',
+'.jf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}',
+'.jf-head h3{margin:0;font-size:15px}',
+'.jf-small{font-size:11.5px;opacity:.78;margin:2px 0 0}',
+'.jf-bloco{margin-bottom:16px}',
+'.jf-lab{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;',
+' opacity:.7;margin-bottom:7px}',
+'.jf-linha{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap}',
+'.jf-input{flex:1;min-width:150px;padding:9px 11px;border-radius:9px;font:inherit;',
+' border:1px solid var(--divider-soft,rgba(128,128,128,.4));background:var(--surface-2,#242427);color:inherit}',
+'.jf-btn{padding:9px 13px;border-radius:9px;border:1px solid var(--divider,#7D235C);',
+' background:var(--surface-2,#242427);color:inherit;font:inherit;font-weight:700;cursor:pointer}',
+'.jf-btn.prim{background:var(--primary,#0B7F89);border-color:transparent;color:#fff}',
+'.jf-btn:hover{filter:brightness(1.12)}',
+'.jf-fontes{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}',
+'.jf-chip{padding:6px 10px;border-radius:999px;border:1px solid var(--divider-soft,rgba(128,128,128,.4));',
+' background:none;color:inherit;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}',
+'.jf-chip:hover{border-color:var(--primary,#0B7F89)}',
+'.jf-x{background:none;border:0;color:inherit;opacity:.7;cursor:pointer;font-size:13px;padding:2px 5px}',
+'.jf-x:hover{opacity:1}',
+'.jf-item{display:flex;justify-content:space-between;gap:9px;align-items:flex-start;',
+' padding:9px 11px;border-radius:9px;background:var(--surface-2,#242427);margin-bottom:7px}',
+'.jf-ok{background:rgba(11,127,137,.16);border:1px solid rgba(11,127,137,.4);border-radius:9px;',
+' padding:8px 11px;margin-bottom:9px;font-size:12px}',
+'.jf-aviso{margin-top:11px;padding:9px 11px;border-radius:9px;background:rgba(232,190,104,.13);',
+' border:1px solid rgba(232,190,104,.35);font-size:11.5px}',
+'.jf-saida:empty{display:none}',
+'.jf-saida{margin-top:10px}',
+'.jf-rodape{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--divider-soft,rgba(128,128,128,.3));padding-top:12px}',
+'.jf-no-texto{margin-top:18px;padding-top:10px;border-top:1px solid #bbb;font-size:11.5px;color:#333;',
+' font-family:Georgia,serif;line-height:1.5}',
+'.jf-no-texto b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}',
+'.jf-no-texto ul{margin:0;padding-left:16px}',
+'@media(max-width:640px){.jf-painel{right:8px;left:8px;top:auto;bottom:8px;width:auto;max-height:78vh}}'
+].join('\n');
+document.head.appendChild(css);
+
+/* ============================================================ GANCHOS */
+/* botão dentro da janela de cada peça */
+function botoesPeca(){
+  try{
+    var out = q('kmOut');
+    if(!out) return;
+    var barra = out.parentElement ? out.parentElement.querySelector('.jf-barra') : null;
+    if(!barra){
+      barra = document.createElement('div');
+      barra.className = 'jf-barra';
+      barra.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px';
+      barra.innerHTML =
+        '<button class="jf-btn" onclick="__jfParaPeca()">Jurisprudência</button>' +
+        '<button class="jf-btn" onclick="__jfParaPeca(\'ia\')">Buscar com IA</button>' +
+        '<button class="jf-btn" onclick="__jfParaPeca(\'web\')">Buscar na web</button>';
+      var alvo = q('kmOut');
+      if(alvo && alvo.parentElement){
+        alvo.parentElement.insertBefore(barra, alvo);
+      }
+    }
+  }catch(e){}
+}
+
+/* observa a abertura das janelas de peça e injeta a barra uma única vez */
+var obs = new MutationObserver(function(){
+  var out = q('kmOut');
+  if(!out) return;
+  if(out.dataset.jfBarra) return;
+  out.dataset.jfBarra = '1';
+  var barra = document.createElement('div');
+  barra.className = 'jf-barra';
+  barra.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px';
+  barra.innerHTML =
+    '<button class="jf-btn" onclick="__jfParaPeca()">Jurisprudência</button>' +
+    '<button class="jf-btn" onclick="__jfParaPeca(\'ia\')">Buscar com IA</button>' +
+    '<button class="jf-btn" onclick="__jfParaPeca(\'web\')">Buscar na web</button>';
+  out.parentElement.insertBefore(barra, out);
+});
+obs.observe(document.body, {childList:true, subtree:true});
+
+window.__jfParaPeca = function(modo){
+  abrir('peca', 'peça');
+  setTimeout(function(){
+    if(modo === 'ia') buscarIA();
+    if(modo === 'web') buscarWeb();
+  }, 80);
+};
+window.__jfParaContrato = function(modo){
+  abrir('ca', 'contrato');
+  setTimeout(function(){
+    if(modo === 'ia') buscarIA();
+    if(modo === 'web') buscarWeb();
+  }, 80);
+};
+window.__jfParaDocumento = function(modo){
+  abrir('doc', 'documento');
+  setTimeout(function(){
+    if(modo === 'ia') buscarIA();
+    if(modo === 'web') buscarWeb();
+  }, 80);
+};
+window.__jfFechar = fechar;
+window.__jfAbrir = abrirPortal;
+window.__jfBuscarWeb = buscarWeb;
+window.__jfBuscarIA = buscarIA;
+window.__jfAddFonte = addFonte;
+window.__jfRemoverFonte = removerFonte;
+window.__jfIncluirNoTexto = incluirNoTexto;
+
+console.log('[jf] módulo de jurisprudência nas peças carregado');
+})();
+
 </script>
 </body>
 </html>
