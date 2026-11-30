@@ -907,14 +907,18 @@ function toast(msg){
 function aplicarTema(modo){
   var escuro = (modo === 'escuro');
   document.documentElement.className = escuro ? 'escuro' : 'claro';
-  /* as cores vêm do CSS (:root e html.escuro). Gravar valores aqui
-     sobrescrevia a paleta toda vez que se trocava de tema. */
-  try{ document.documentElement.style.removeProperty('--text');
-       document.documentElement.style.removeProperty('--bg');
-       document.documentElement.style.removeProperty('--surface');
-       document.documentElement.style.removeProperty('--soft');
-       document.body.style.removeProperty('color');
-       document.body.style.removeProperty('background'); }catch(e){}
+  /* O CSS define --bg/--text por tema, mas o respiro do body ficava preso
+     na cor escura. Aqui a gente pinta o body com prioridade 'important',
+     que vence qualquer regra da folha de estilo. */
+  try{
+    var pal = escuro
+      ? {bg:'#0B0B0D', text:'#F4F4F7'}
+      : {bg:'#FBF1F6', text:'#1E0F19'};
+    document.documentElement.style.setProperty('--text', pal.text, 'important');
+    document.documentElement.style.setProperty('--bg', pal.bg, 'important');
+    document.body.style.setProperty('background', pal.bg, 'important');
+    document.body.style.setProperty('color', pal.text, 'important');
+  }catch(e){}
   document.getElementById('btnTema').textContent = escuro ? '☀' : '☾';
   document.getElementById('btnTema').setAttribute('aria-label', escuro ? 'Usar tema claro' : 'Usar tema escuro');
   var meta = document.querySelector('meta[name=theme-color]');
