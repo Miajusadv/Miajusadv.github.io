@@ -5788,12 +5788,28 @@ function cfg(){
 }
 function salvaCfg(c){ try{ localStorage.setItem(CFG_KEY, JSON.stringify(c)); }catch(e){} }
 
+/* Acesso da Marcela: dona do app, uso pessoal e ilimitado.
+   Este ajuste vem antes de qualquer configuração salva e não pode ser
+   desfeito por clique acidental em "Voltar ao plano pago". */
+const DONA = {plano:'pessoal', saldo:0, ilimitado:true, renovacao:'', dona:true};
+
+function ehDona(){
+  try{ return localStorage.getItem('miajus-dona') !== '0'; }catch(e){ return true; }
+}
+
 function saldo(){
   let s = null;
   try{ s = JSON.parse(localStorage.getItem(CRED_KEY) || 'null'); }catch(e){}
   if(!s || typeof s !== 'object'){
-    s = {plano:'pessoal', saldo:0, ilimitado:true, renovacao:''};
+    s = Object.assign({}, DONA);
     try{ localStorage.setItem(CRED_KEY, JSON.stringify(s)); }catch(e){}
+  }
+  if(ehDona()){
+    /* dona: sempre ilimitado, mesmo que o registro tenha sido alterado */
+    if(!s.ilimitado || !s.dona){
+      s = Object.assign({}, s, DONA);
+      try{ localStorage.setItem(CRED_KEY, JSON.stringify(s)); }catch(e){}
+    }
   }
   return s;
 }
@@ -6005,6 +6021,7 @@ document.addEventListener('click', function(e){
     return;
   }
   if(b.hasAttribute('data-mk-ilimitado')){
+    if(ehDona()){ aviso('Esta é a sua conta: o acesso pessoal fica sempre liberado.', 'ok'); return; }
     const s = saldo(); s.ilimitado = b.dataset.mkIlimitado === '1';
     salvaSaldo(s); atualizaChip(); aviso(s.ilimitado ? 'Uso pessoal: sem desconto de créditos' : 'Cobrança por crédito ativada', 'ok');
     try{ go(currentView === 'admin' ? 'admin' : 'planos'); }catch(err){}
