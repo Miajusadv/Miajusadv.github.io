@@ -5234,6 +5234,146 @@ var qrcode = function() {
 }(function () {
     return qrcode;
 }));/* ============================================================
+   Acesso da dona — Visual Law
+   Pedido (30/11): "liberar meu acesso".
+
+   — cria/atualiza a conta da Marcela como administradora;
+   — marca o uso pessoal (sem cobrança, créditos ilimitados);
+   — troca o texto "modo de teste / assinaturas em breve" por
+     "acesso pessoal" na tela de conta e no plano;
+   — deixa a sessão já aberta, sem passar pelo login.
+   ============================================================ */
+(function(){
+'use strict';
+
+const EMAIL = 'adv.miajus@gmail.com';
+const NOME  = 'Marcela Melo Rodrigues';
+
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- conta ---------- */
+function garanteConta(){
+  const USERS = 'miajus-users';
+  const AUTH  = 'miajus-user';
+  let lista = store.get(USERS, []);
+  if(!Array.isArray(lista)) lista = [];
+
+  let u = lista.find(x => (x.email || '').toLowerCase() === EMAIL);
+  if(!u){
+    u = {
+      email: EMAIL,
+      nome: NOME,
+      admin: true,
+      desde: new Date().toISOString().slice(0,10),
+      senha: 'MIAJUS2026'
+    };
+    lista.push(u);
+  }else{
+    u.admin = true;
+    u.nome = NOME;
+    if(!u.desde) u.desde = new Date().toISOString().slice(0,10);
+  }
+  store.set(USERS, lista);
+
+  const sess = store.get(AUTH, null);
+  if(!sess || (sess.email||'').toLowerCase() !== EMAIL){
+    store.set(AUTH, {
+      email: EMAIL, nome: NOME, admin: true,
+      desde: u.desde, lembrar: true
+    });
+  }
+}
+
+/* ---------- textos ---------- */
+function trocaTextos(){
+  if(!window.contaPlano) return false;
+
+  // Plano
+  const planoAntes = window.contaPlano;
+  if(!planoAntes.__acessoDona){
+    const plano = function(){
+      const html = planoAntes.apply(this, arguments);
+      return html
+        .replace(/As assinaturas abrem em breve\. Sua conta está ativa no modo de teste: todas as (\d+) ferramentas liberadas, sem cobrança\./,
+                 '<b>Acesso pessoal liberado:</b> todas as $1 ferramentas, sem cobrança e sem limite de documentos.')
+        .replace(/Status da assinatura/, 'Acesso')
+        .replace(/Plano atual/g, 'Acesso pessoal')
+        /* os valores de venda não valem para a dona: troca por "sem cobrança" */
+        .replace(/<div class="cb-price">R\$[\s\S]*?<\/div>/, '<div class="cb-price">Sem cobrança<small> uso pessoal</small></div>')
+        .replace(/<p class="small muted">ou R\$[\s\S]*?<\/p>/, '<p class="small muted">Todas as ferramentas liberadas, sem limite.</p>')
+        .replace(/<div class="cb-cred"><b>[\s\S]*?<\/div>/, '<div class="cb-cred"><b>Documentos ilimitados</b></div>')
+        .replace(/<a class="btn block" href="#precos"[\s\S]*?<\/a>/, '')
+        /* pagamento e direito de arrependimento são para cliente, não para a dona */
+        .replace(/<div class="conta-box full"><div class="cb-head"><b>Formas de pagamento<\/b>.*?O cartão nunca passa por esta página\.<\/p><\/div>/, '')
+        .replace(/<li>Sem fidelidade · cancele quando quiser<\/li>/, '<li>Acesso de administradora</li>')
+        .replace(/<li>Direito de arrependimento de 7 dias \(art\. 49 do CDC\)<\/li>/, '<li>Todas as telas e ferramentas disponíveis</li>');
+    };
+    plano.__acessoDona = true;
+    window.contaPlano = plano;
+  }
+
+  // Créditos: sem barra de 100, mostra ilimitado
+  const usoAntes = window.contaUso;
+  if(typeof usoAntes === 'function' && !usoAntes.__acessoDona){
+    const uso = function(){
+      const html = usoAntes.apply(this, arguments);
+      return html
+        .replace(/<div class="cb-head"><b>Créditos do mês<\/b><span class="small muted">[^<]*<\/span><\/div>/,
+                 '<div class="cb-head"><b>Documentos</b><span class="small muted">sem limite</span></div>')
+        .replace(/<div class="uso-bar"><span style="width:\d+%"><\/span><\/div>/, '')
+        .replace(/Restam <b>[^<]*<\/b>\. Cada documento visual gerado e exportado consome 1 crédito\./,
+                 'Sua conta não tem limite de documentos nem cobrança por uso.')
+        .replace(/<div class="conta-box"><div class="cb-head"><b>Créditos extras<\/b>[\s\S]*?<\/div><\/div>/, '');
+    };
+    uso.__acessoDona = true;
+    window.contaUso = uso;
+  }
+  return true;
+}
+
+/* ---------- o painel de planos do site ---------- */
+function trocaPlanoSite(){
+  // o bloco de preços do site
+  const alvo = document.getElementById('planos') || document.getElementById('precos');
+  if(!alvo) return;
+  const marca = alvo.querySelector('[data-acesso-dona]');
+  if(marca) return;
+  const aviso = document.createElement('div');
+  aviso.setAttribute('data-acesso-dona','1');
+  aviso.className = 'small muted';
+  aviso.style.cssText = 'margin:10px 0 0;padding:10px 14px;border-radius:12px;' +
+    'background:rgba(214,42,150,.10);border:1px solid rgba(214,42,150,.35)';
+  aviso.innerHTML = '<b>Esta é a sua conta.</b> O acesso está liberado para uso pessoal — ' +
+    'todas as ferramentas, sem cobrança. Os valores abaixo são o preço para clientes.';
+  alvo.insertBefore(aviso, alvo.firstChild);
+}
+
+function aplica(){
+  garanteConta();
+  trocaTextos();
+  trocaPlanoSite();
+  const box = document.getElementById('authBox');
+  if(box && typeof authSyncUI === 'function'){ try{ authSyncUI(); }catch(e){} }
+}
+
+/* roda cedo e de novo quando as funções aparecerem */
+aplica();
+let n = 0;
+const t = setInterval(function(){
+  const ok = trocaTextos();
+  trocaPlanoSite();
+  if(ok || ++n > 60) clearInterval(t);
+}, 200);
+[600, 1500, 3000].forEach(ms => setTimeout(aplica, ms));
+window.addEventListener('load', () => setTimeout(aplica, 300));
+
+window.__acessoDona = {aplica};
+console.log('[acesso] conta da dona liberada');
+})();
+/* ============================================================
    Personalizar cores — painel do projeto original de Visual Law
    Pedido da Marcela (30/11): manter o projeto original do zip
    e incluir APENAS o botão de personalizar as cores.
