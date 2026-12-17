@@ -4,320 +4,509 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guia do Hóspede e Ficha de Check-in</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-:root {
-  --accent: #4a5d32;
-  --accent-text: #3d4f29;
-  --musgo: #4a5d32;
-  --musgo-escuro: #2f3d1f;
-  --madeira: #c9a574;
-  --madeira-clara: #efe2c9;
-  --offwhite: #faf6ee;
-  --texto: #2b2a24;
-  --texto-suave: #57543f;
-  --serif: "Lora", Georgia, "Times New Roman", serif;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+/* ============================================================
+   GUIA DO HÓSPEDE — estilo Visual Law
+   Papel branco, tinta escura, gradiente lilás → rosa → azul
+   ============================================================ */
+:root{
+  --bg:#FBF1F6;
+  --surface:#FFFFFF;
+  --ink:#1E0F19;
+  --soft:#5C4A58;
+  --lilac:#7E4FA8;
+  --magenta:#B4246F;
+  --azul:#1F6E76;
+  --gold-1:#DCC08C;
+  --gold-2:#B08D57;
+  --gold-3:#8A6A38;
+  --line:#EADCE6;
+  --line-soft:#F3E8EF;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --grad:linear-gradient(103deg,var(--lilac),var(--magenta) 58%,var(--azul));
+  --sombra:0 2px 14px rgba(94,42,79,.07);
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: var(--sans);
-  background: var(--offwhite);
-  color: var(--texto);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-text-size-adjust: 100%;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);
+  font-size:16px;line-height:1.6;
 }
-h1, h2, h3 { font-family: var(--serif); color: var(--musgo-escuro); margin: 0; line-height: 1.25; }
-p { margin: 8px 0; }
-.site { max-width: 640px; margin: 0 auto; padding: 0 18px 40px; }
+h1,h2,h3{font-family:var(--serif);color:var(--ink);margin:0;line-height:1.2;font-weight:600}
+p{margin:8px 0}
+.site{max-width:680px;margin:0 auto;padding:0 16px 40px}
 
-.hero {
-  background: linear-gradient(160deg, var(--musgo) 0%, var(--musgo-escuro) 100%);
-  color: #fff;
-  border-radius: 0 0 28px 28px;
-  padding: 34px 22px 28px;
-  margin: 0 -18px;
-  text-align: center;
+/* ---------- capa ---------- */
+.capa{
+  position:relative;overflow:hidden;margin:0 -16px;padding:34px 22px 26px;
+  border-radius:0 0 26px 26px;color:#fff;
+  background:
+    radial-gradient(700px 300px at 8% -30%,rgba(220,192,140,.34),transparent 60%),
+    radial-gradient(620px 280px at 96% -10%,rgba(31,110,118,.42),transparent 62%),
+    linear-gradient(126deg,#3C2352 0%,#6C4196 42%,#A21F65 78%,#175F67 100%);
 }
-.hero .pill {
-  display: inline-block;
-  background: rgba(255,255,255,0.16);
-  border: 1px solid rgba(255,255,255,0.34);
-  color: #fff;
-  padding: 4px 14px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
+.capa:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(circle at 82% 18%,#000,transparent 76%);
+          mask-image:radial-gradient(circle at 82% 18%,#000,transparent 76%);
 }
-.hero h1 { color: #fff; font-size: 1.72rem; }
-.hero .casa { color: #e9dfc4; font-size: 1rem; font-weight: 500; margin-top: 7px; font-family: var(--sans); }
-.hero p { color: #f2ecdb; margin: 12px auto 0; max-width: 520px; font-size: 0.97rem; }
+.capa > *{position:relative;z-index:1}
+.capa-topo{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.selo{width:50px;height:50px;flex:none}
+.capa-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;
+  letter-spacing:.17em;text-transform:uppercase;color:#F2DDB9}
+.capa-eyebrow i{display:block;width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold-1),var(--gold-2))}
+.capa h1{color:#fff;font-size:clamp(23px,5.4vw,31px);letter-spacing:-.015em;margin-bottom:6px}
+.capa h1 em{font-style:italic;background:linear-gradient(92deg,#F5E3BE,#DCC08C 60%,#C9A961);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.capa .local{font-family:var(--sans);font-size:13.5px;font-weight:600;color:#F4E4E9;opacity:.92;margin-top:2px}
+.capa p{color:#F6E7EF;font-size:.95rem;max-width:56ch;margin:12px 0 0}
 
-.nav-fixa {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(250,246,238,0.97);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--madeira-clara);
-  margin: 0 -18px; padding: 10px 14px;
-  overflow-x: auto; white-space: nowrap;
-}
-.nav-fixa a {
-  display: inline-block; color: var(--accent-text); text-decoration: none;
-  font-size: 0.88rem; font-weight: 600; padding: 8px 12px; margin-right: 4px;
-  border-radius: 999px; min-height: 40px; line-height: 24px;
-}
-.nav-fixa a:hover, .nav-fixa a:focus-visible { background: var(--madeira-clara); outline: none; }
-.nav-fixa a:focus-visible { box-shadow: 0 0 0 3px var(--madeira); }
+.fita{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:20px;border-radius:14px;
+  overflow:hidden;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.12)}
+.fita > div{background:rgba(20,6,18,.34);padding:11px 13px;display:flex;flex-direction:column;gap:2px}
+.fita b{font-family:var(--serif);font-size:19px;color:#fff;line-height:1.15;font-weight:600}
+.fita span{font-size:9.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#EED9E4;opacity:.9}
 
-section.bloco { padding: 30px 0 4px; scroll-margin-top: 72px; }
-.bloco-titulo { font-size: 1.38rem; margin-bottom: 6px; }
-.bloco-sub { color: var(--texto-suave); font-size: 0.94rem; margin: 0 0 16px; }
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,241,246,.97);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -16px;padding:9px 12px;
+  overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.nav a{display:inline-block;text-decoration:none;font-size:.85rem;font-weight:700;color:var(--soft);
+  padding:8px 13px;margin-right:3px;border-radius:999px;min-height:40px;line-height:24px;border:1px solid transparent}
+.nav a:hover{background:var(--line-soft);color:var(--magenta)}
+.nav a:focus-visible{outline:2px solid var(--lilac);outline-offset:2px}
 
-.card {
-  background: #fff; border: 1px solid var(--madeira-clara); border-radius: 16px;
-  padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(74,93,50,0.06);
-}
-.card h3 { font-size: 1.06rem; margin-bottom: 6px; }
-.card p:last-child { margin-bottom: 0; }
+/* ---------- seções ---------- */
+section.bloco{padding:28px 0 2px;scroll-margin-top:66px}
+.sec-topo{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.sec-num{font-family:var(--serif);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--gold-3);
+  border:1px solid #E4D3B4;background:#FBF3E4;border-radius:6px;padding:2px 7px}
+.bloco h2{font-size:1.34rem;letter-spacing:-.01em}
+.bloco .sub{color:var(--soft);font-size:.92rem;margin:6px 0 15px;max-width:58ch}
 
-.destaque {
-  background: var(--madeira-clara); border-left: 4px solid var(--madeira);
-  border-radius: 12px; padding: 14px 16px; margin: 14px 0;
-  color: #463818; font-size: 0.95rem;
-}
+/* papel */
+.papel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;
+  box-shadow:var(--sombra);margin-bottom:14px;position:relative;overflow:hidden}
+.papel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad)}
+.papel.sem-fio:before{display:none}
 
-.lista-check label, .lista-num label {
-  display: flex; gap: 12px; align-items: flex-start;
-  padding: 12px 4px; min-height: 44px; border-bottom: 1px dashed #e4d6ba;
-  cursor: pointer; font-size: 1rem;
+/* checklist */
+.check{list-style:none;margin:0;padding:0}
+.check li{border-bottom:1px dashed var(--line);}
+.check li:last-child{border-bottom:none}
+.check label{display:flex;gap:13px;align-items:flex-start;padding:13px 2px;min-height:48px;cursor:pointer}
+.check input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;width:23px;height:23px;flex:none;margin:1px 0 0;
+  border:2px solid #D9C6D4;border-radius:7px;background:#fff;cursor:pointer;position:relative;transition:.15s;
 }
-.lista-check label:last-child, .lista-num label:last-child { border-bottom: none; }
-.lista-check input[type="checkbox"], .lista-num input[type="checkbox"] {
-  width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; accent-color: var(--musgo);
+.check input[type=checkbox]:checked{background:var(--grad);border-color:transparent}
+.check input[type=checkbox]:checked:after{
+  content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+  border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg);
 }
-.nota { display: block; color: var(--texto-suave); font-size: 0.85rem; }
-.item-label { display: flex; gap: 12px; align-items: flex-start; }
-.numero {
-  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
-  background: var(--musgo); color: #fff; display: inline-flex;
-  align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; margin-top: 1px;
-}
-input[type="checkbox"]:checked + .item-label, input[type="checkbox"]:checked + span { opacity: .55; }
+.check input:focus-visible{outline:2px solid var(--lilac);outline-offset:2px}
+.check .txt{flex:1;font-size:.98rem}
+.check input:checked ~ .txt{opacity:.5;text-decoration:line-through;text-decoration-color:#C9B0C2}
+.nota{display:block;color:var(--soft);font-size:.83rem;margin-top:1px}
 
-.campo { margin-bottom: 16px; }
-.campo > label, .campo .rotulo {
-  display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; color: var(--texto);
-}
-.opc { font-weight: 400; color: var(--texto-suave); font-size: 0.85rem; }
-.obrig { color: #a33a2a; font-weight: 700; margin-left: 2px; }
-.dica { display: block; color: var(--texto-suave); font-size: 0.82rem; margin-top: 4px; font-weight: 400; }
-.linha-data { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
-.linha-data small { color: var(--texto-suave); font-size: 0.75rem; }
+/* destaque / aviso */
+.aviso{display:flex;gap:11px;background:linear-gradient(100deg,#FDF3F8,#F7F1FB);
+  border:1px solid #EFDCEC;border-left:3px solid var(--magenta);border-radius:13px;
+  padding:13px 15px;margin:13px 0;font-size:.92rem;color:#4B2138}
+.aviso .ico{flex:none;color:var(--magenta);margin-top:1px}
+.aviso b{color:#3B0F26}
 
-.input-site {
-  width: 100%; font-family: var(--sans); font-size: 16px;
-  padding: 12px 14px; min-height: 48px; border: 1.5px solid #cbbd9e;
-  border-radius: 12px; background: #fff; color: var(--texto);
-}
-textarea.input-site { min-height: 92px; resize: vertical; line-height: 1.5; }
-select.input-site { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #6b6350 50%), linear-gradient(135deg, #6b6350 50%, transparent 50%); background-position: calc(100% - 20px) 22px, calc(100% - 14px) 22px; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; }
-.input-site:focus { outline: none; border-color: var(--musgo); box-shadow: 0 0 0 3px rgba(74,93,50,0.18); }
-.input-site.erro { border-color: #a33a2a; background: #fdf3f0; }
-.msg-erro { display: block; color: #a33a2a; font-size: 0.85rem; margin-top: 4px; font-weight: 600; }
-.ajuda-pequena { display: block; color: var(--texto-suave); font-size: 0.8rem; margin-top: 4px; }
+/* regras em grade */
+.regras{display:grid;gap:12px}
+.regra{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 17px;
+  box-shadow:var(--sombra);display:flex;gap:13px;align-items:flex-start}
+.regra .chip{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(126,79,168,.16),rgba(180,36,111,.16));color:var(--lilac)}
+.regra h3{font-size:1.02rem;margin-bottom:3px}
+.regra p{font-size:.92rem;color:#3F2B3A;margin:4px 0 0}
+.regra strong{color:var(--magenta)}
 
-.veiculo-linha { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin-bottom: 10px; }
-.veiculo-linha .input-site { min-width: 0; }
-.veiculo-linha .campo-vazio-label { display: block; font-size: 0.78rem; color: var(--texto-suave); margin-bottom: 4px; }
-.btn-remover {
-  min-height: 48px; min-width: 46px; border: 1.5px solid #cbbd9e; background: #fff;
-  color: var(--texto-suave); border-radius: 12px; font-size: 1.05rem; cursor: pointer;
+/* linha do tempo (check-out) */
+.tempo{position:relative;padding-left:44px;margin-top:6px}
+.tempo:before{content:"";position:absolute;left:15px;top:12px;bottom:16px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,var(--lilac),var(--magenta) 55%,var(--azul))}
+.passo{position:relative;padding:0 0 20px 0}
+.passo:last-child{padding-bottom:4px}
+.passo .bolha{position:absolute;left:-44px;top:-1px;width:33px;height:33px;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:.92rem;
+  color:#fff;background:var(--grad);box-shadow:0 0 0 4px var(--surface),0 0 0 5px #F0E2EC}
+.passo .cabeca{display:flex;align-items:flex-start;gap:10px}
+.passo h3{font-size:.99rem;margin-bottom:2px}
+.passo p{font-size:.9rem;color:var(--soft);margin:2px 0 0}
+.passo input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin-top:3px;
+  border:2px solid #D9C6D4;border-radius:7px;background:#fff;position:relative;cursor:pointer;transition:.15s;
 }
-.btn-remover:hover { background: var(--madeira-clara); }
-.btn-add {
-  width: 100%; min-height: 48px; background: transparent; border: 1.5px dashed var(--musgo);
-  color: var(--accent-text); border-radius: 12px; font-weight: 600; font-size: 0.95rem;
-  cursor: pointer; font-family: var(--sans); margin-top: 4px;
-}
-.btn-add:hover { background: rgba(74,93,50,0.07); }
-.btn-principal {
-  width: 100%; min-height: 56px; background: var(--musgo); color: #fff; border: none;
-  border-radius: 14px; font-size: 1.04rem; font-weight: 600; cursor: pointer;
-  font-family: var(--sans); box-shadow: 0 6px 16px rgba(74,93,50,0.28);
-}
-.btn-principal:hover { background: var(--musgo-escuro); }
-.acoes-secundarias { display: flex; gap: 10px; margin-top: 12px; }
-.btn-secundario {
-  flex: 1; min-height: 46px; background: #fff; border: 1.5px solid var(--musgo);
-  color: var(--accent-text); border-radius: 12px; font-size: 0.88rem; font-weight: 600;
-  cursor: pointer; font-family: var(--sans);
-}
-.btn-secundario:hover { background: var(--madeira-clara); }
-.apoio { color: var(--texto-suave); font-size: 0.86rem; text-align: center; margin-top: 12px; }
+.passo input[type=checkbox]:checked{background:var(--grad);border-color:transparent}
+.passo input[type=checkbox]:checked:after{content:"";position:absolute;left:5.5px;top:1.5px;width:6px;height:11px;
+  border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
 
-.passo-a-passo { counter-reset: p; padding-left: 0; list-style: none; margin: 10px 0 0; }
-.passo-a-passo li { counter-increment: p; display: flex; gap: 10px; margin-bottom: 8px; font-size: 0.95rem; }
-.passo-a-passo li::before {
-  content: counter(p); flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--madeira-clara); color: #463818; font-size: 0.8rem; font-weight: 700;
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.rodape { text-align: center; padding: 28px 10px 10px; border-top: 1px solid var(--madeira-clara); margin-top: 34px; }
-.rodape .final { font-family: var(--serif); font-size: 1.12rem; color: var(--musgo-escuro); }
-.rodape .discreto { color: var(--texto-suave); font-size: 0.8rem; margin-top: 8px; }
-.link-zap {
-  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 48px;
-  padding: 0 20px; border-radius: 999px; background: #1f6f4a; color: #fff;
-  text-decoration: none; font-weight: 600; font-size: 0.95rem;
-}
+/* trio não-desligar */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.trio div{background:#FAF4F8;border:1px solid var(--line);border-radius:12px;padding:11px 6px;text-align:center}
+.trio svg{color:var(--azul);margin-bottom:4px}
+.trio span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5C4A58;line-height:1.3}
 
-#toast {
-  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
-  background: #2b2a24; color: #faf6ee; padding: 12px 20px; border-radius: 999px;
-  font-size: 0.94rem; font-weight: 500; z-index: 2147483647; opacity: 0;
-  pointer-events: none; transition: opacity .3s ease, transform .3s ease;
-  max-width: calc(100% - 32px); text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-}
-#toast.visivel { opacity: 1; transform: translate(-50%, 0); }
+/* comparativo */
+.duo{display:grid;gap:11px;margin-top:4px}
+.duo .col{border-radius:14px;padding:13px 15px;border:1px solid}
+.duo .sim{background:#F3F8F7;border-color:#CFE3E0}
+.duo .nao{background:#FDF1F6;border-color:#F0D6E3}
+.duo h4{margin:0 0 5px;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.duo .sim h4{color:#1F6E76}
+.duo .nao h4{color:#B4246F}
+.duo ul{margin:0;padding-left:17px;font-size:.9rem;color:#3F2B3A}
+.duo li{margin:2px 0}
 
-#relatorio { display: none; }
-@media (min-width: 720px) { .site { max-width: 680px; } }
-@media print {
-  @page { margin: 15mm; }
-  .site, #toast { display: none !important; }
-  #relatorio {
-    display: block !important; font-family: Georgia, "Times New Roman", serif;
-    font-size: 11.5pt; color: #000; background: #fff; line-height: 1.5;
-  }
-  #relatorio * { box-shadow: none !important; }
-  #relatorio h1 { font-size: 18pt; margin: 0 0 2pt; }
-  #relatorio .rel-sub { font-size: 9pt; margin-bottom: 12pt; color: #333; }
-  #relatorio .bloco-rel { margin-bottom: 11pt; page-break-inside: avoid; }
-  #relatorio h2 { font-size: 12.5pt; margin: 0 0 4pt; border-bottom: 1px solid #000; padding-bottom: 2pt; page-break-after: avoid; }
-  #relatorio .linha-rel { margin: 2pt 0; }
-  #relatorio ul { margin: 2pt 0 0 16pt; padding: 0; }
-  #relatorio li { margin: 1pt 0; }
-  #relatorio .rel-rodape { margin-top: 16pt; font-size: 9pt; border-top: 1px solid #000; padding-top: 4pt; }
+/* formulário */
+.campo{margin-bottom:15px}
+.campo > label,.campo .rotulo{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px;color:#2A1422}
+.opc{font-weight:400;color:var(--soft);font-size:.82rem}
+.obrig{color:var(--magenta);font-weight:800;margin-left:3px}
+.dica{display:block;color:var(--soft);font-size:.81rem;margin-top:4px;font-weight:400}
+.linha-data{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.linha-data small{color:var(--soft);font-size:.74rem}
+input.ent,textarea.ent,select.ent{
+  width:100%;font-family:var(--sans);font-size:16px;padding:12px 14px;min-height:48px;
+  border:1.5px solid #E3D2DE;border-radius:12px;background:#FFFAFC;color:var(--ink);transition:.15s;
+}
+textarea.ent{min-height:92px;resize:vertical;line-height:1.5}
+select.ent{appearance:none;-webkit-appearance:none;padding-right:38px;
+  background-image:linear-gradient(45deg,transparent 50%,#8A7290 50%),linear-gradient(135deg,#8A7290 50%,transparent 50%);
+  background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;
+  background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+input.ent:focus,textarea.ent:focus,select.ent:focus{outline:none;border-color:var(--lilac);
+  box-shadow:0 0 0 3px rgba(126,79,168,.16);background:#fff}
+.ent.erro{border-color:#B4246F;background:#FDF1F5}
+.msg-erro{display:block;color:var(--magenta);font-size:.83rem;margin-top:4px;font-weight:600}
+.ajuda{display:block;color:var(--soft);font-size:.79rem;margin-top:4px}
+
+.veic{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-bottom:9px}
+.veic .ent{min-width:0}
+.veic .rot{display:block;font-size:.74rem;color:var(--soft);margin-bottom:4px;font-weight:600}
+.btn-x{min-height:48px;min-width:46px;border:1.5px solid #E3D2DE;background:#fff;color:var(--soft);
+  border-radius:12px;font-size:1rem;cursor:pointer;line-height:1}
+.btn-x:hover{background:#FDF1F6;color:var(--magenta)}
+.btn-add{width:100%;min-height:48px;background:#FFF8FB;border:1.5px dashed #D9B9CD;color:var(--magenta);
+  border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer;font-family:var(--sans);margin-top:3px}
+.btn-add:hover{background:#FDF1F6;border-color:var(--magenta)}
+
+/* ações */
+.btn-principal{
+  width:100%;min-height:56px;border:none;border-radius:14px;color:#fff;cursor:pointer;
+  font-family:var(--sans);font-size:1rem;font-weight:700;letter-spacing:.01em;
+  background:linear-gradient(100deg,#6C4196,#A21F65 60%,#175F67);
+  box-shadow:0 8px 20px rgba(124,31,90,.26);transition:.15s;
+}
+.btn-principal:hover{filter:brightness(1.07)}
+.btn-principal:active{transform:translateY(1px)}
+.secundarias{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.btn-sec{min-height:46px;background:#fff;border:1.5px solid #E3D2DE;color:#4B2138;border-radius:12px;
+  font-size:.87rem;font-weight:700;cursor:pointer;font-family:var(--sans)}
+.btn-sec:hover{border-color:var(--lilac);background:#FFF8FB;color:var(--lilac)}
+.apoio{color:var(--soft);font-size:.85rem;text-align:center;margin-top:11px}
+
+.passos-num{list-style:none;counter-reset:p;padding:0;margin:10px 0 0}
+.passos-num li{counter-increment:p;display:flex;gap:10px;margin-bottom:8px;font-size:.92rem;color:#3F2B3A}
+.passos-num li:before{content:counter(p);flex:none;width:23px;height:23px;border-radius:50%;
+  background:#FBF3E4;color:var(--gold-3);border:1px solid #EBD9B7;font-size:.76rem;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center}
+
+/* chamada Airbnb */
+.chamada{background:linear-gradient(120deg,#3C2352,#7E4FA8 52%,#A21F65);color:#fff;border-radius:18px;
+  padding:20px;text-align:center;margin-top:18px}
+.chamada h3{color:#fff;font-size:1.16rem;margin-bottom:6px}
+.chamada p{color:#F3E4EE;font-size:.92rem;margin:0 auto;max-width:38ch}
+.chamada .selo-min{margin:0 auto 10px;width:42px;height:42px}
+
+.rodape{text-align:center;padding:26px 8px 8px;border-top:1px solid var(--line);margin-top:28px}
+.rodape .fim{font-family:var(--serif);font-style:italic;font-size:1.04rem;color:#4B2138}
+.rodape .disc{color:var(--soft);font-size:.78rem;margin-top:8px}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#2A1422;color:#FBF1F6;
+  padding:12px 20px;border-radius:999px;font-size:.93rem;font-weight:500;z-index:2147483647;opacity:0;
+  pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100% - 32px);text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#toast.visivel{opacity:1;transform:translate(-50%,0)}
+
+#relatorio{display:none}
+
+@media (min-width:560px){
+  .fita{grid-template-columns:repeat(4,1fr)}
+  .regras{grid-template-columns:1fr 1fr}
+  .duo{grid-template-columns:1fr 1fr}
+}
+@media print{
+  @page{margin:15mm}
+  html,body{background:#fff!important}
+  .site,#toast{display:none!important}
+  #relatorio{display:block!important;font-family:Georgia,"Times New Roman",serif;font-size:11pt;
+    color:#000;background:#fff;line-height:1.5}
+  #relatorio *{box-shadow:none!important}
+  #relatorio h1{font-size:17pt;margin:0 0 2pt}
+  #relatorio .rel-sub{font-size:8.5pt;margin-bottom:12pt;color:#333}
+  #relatorio .bloco-rel{margin-bottom:10pt;page-break-inside:avoid}
+  #relatorio h2{font-size:12pt;margin:0 0 3pt;border-bottom:1px solid #000;padding-bottom:2pt;page-break-after:avoid}
+  #relatorio .linha-rel{margin:2pt 0}
+  #relatorio ul{margin:2pt 0 0 16pt;padding:0}
+  #relatorio .rel-rodape{margin-top:14pt;font-size:8.5pt;border-top:1px solid #000;padding-top:4pt}
 }
 </style>
 </head>
 <body>
 <div class="site">
 
-  <header class="hero">
-    <span class="pill" id="pill">Guia do hóspede</span>
-    <h1>Seja bem-vindo(a)!</h1>
-    <div class="casa" id="casaNome"></div>
-    <p>Preparamos este guia rápido com o que você precisa trazer, as regras da casa e como fazer o check-out. Leia com atenção — são poucos pontos, mas essenciais para que sua estadia seja tranquila.</p>
+  <header class="capa">
+    <div class="capa-topo">
+      <div class="selo" id="selo"></div>
+      <span class="capa-eyebrow"><i></i>Guia do hóspede</span>
+    </div>
+    <h1>Seja bem-<em>vindo(a)</em>.</h1>
+    <div class="local" id="local"></div>
+    <p>Este é o guia da casa: o que trazer, as regras de convivência e como deixar tudo em ordem no check-out. São poucos pontos, diretos ao ponto.</p>
+    <div class="fita">
+      <div><b id="fCap">—</b><span>Hóspedes</span></div>
+      <div><b id="fSil">—</b><span>Silêncio</span></div>
+      <div><b id="fIn">—</b><span>Entrada</span></div>
+      <div><b id="fOut">—</b><span>Saída</span></div>
+    </div>
   </header>
 
-  <nav class="nav-fixa" aria-label="Seções do guia">
+  <nav class="nav" aria-label="Seções do guia">
     <a href="#trazer">O que trazer</a>
     <a href="#regras">Regras</a>
     <a href="#checkout">Check-out</a>
-    <a href="#enviar">Enviar dados</a>
+    <a href="#dados">Enviar dados</a>
   </nav>
 
+  <!-- 01 -->
   <section class="bloco" id="trazer">
-    <h2 class="bloco-titulo">🛏️ O que você precisa trazer</h2>
-    <p class="bloco-sub">Marque conforme for separando. Sua lista fica salva neste aparelho.</p>
-    <div class="card lista-check">
-      <label><input type="checkbox" data-check="lencois"><span>Lençóis</span></label>
-      <label><input type="checkbox" data-check="fronhas"><span>Fronhas <span class="nota">a casa já possui travesseiros</span></span></label>
-      <label><input type="checkbox" data-check="cobertores"><span>Cobertores</span></label>
-      <label><input type="checkbox" data-check="toalhas"><span>Toalhas de banho</span></label>
-      <label><input type="checkbox" data-check="higiene"><span>Itens de higiene íntima e pessoal</span></label>
+    <div class="sec-topo"><span class="sec-num">01</span><h2>O que você precisa trazer</h2></div>
+    <p class="sub">Marque conforme for separando. Sua lista fica salva neste aparelho.</p>
+
+    <div class="papel">
+      <ul class="check">
+        <li><label><input type="checkbox" data-check="lencois"><span class="txt">Lençóis</span></label></li>
+        <li><label><input type="checkbox" data-check="fronhas"><span class="txt">Fronhas <span class="nota">a casa já possui travesseiros</span></span></label></li>
+        <li><label><input type="checkbox" data-check="cobertores"><span class="txt">Cobertores</span></label></li>
+        <li><label><input type="checkbox" data-check="toalhas"><span class="txt">Toalhas de banho</span></label></li>
+        <li><label><input type="checkbox" data-check="higiene"><span class="txt">Itens de higiene íntima e pessoal</span></label></li>
+      </ul>
     </div>
-    <div class="destaque">Sugestão: já deixe essas peças separadas antes de sair de casa, para não precisar resolver isso na chegada.</div>
+
+    <div class="aviso">
+      <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg>
+      <div><b>Sugestão:</b> separe essas peças antes de sair de casa. Na chegada, você só descarrega o carro e aproveita.</div>
+    </div>
   </section>
 
+  <!-- 02 -->
   <section class="bloco" id="regras">
-    <h2 class="bloco-titulo">📋 Regras da casa</h2>
-    <p class="bloco-sub">Poucas regras, pensadas para o conforto de todos.</p>
+    <div class="sec-topo"><span class="sec-num">02</span><h2>Regras da casa</h2></div>
+    <p class="sub">Poucas regras, pensadas para o conforto de todos — inclusive do vizinho.</p>
 
-    <div class="card">
-      <h3>Silêncio e convivência</h3>
-      <p>Horário de silêncio: <strong id="txtSilencio">22h às 9h</strong>.</p>
-      <p>Capacidade máxima: <strong id="txtCapacidade">10 hóspedes</strong>. Não é permitido exceder esse número.</p>
-    </div>
+    <div class="regras">
+      <div class="regra">
+        <div class="chip">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/></svg>
+        </div>
+        <div>
+          <h3>Silêncio</h3>
+          <p>Horário de silêncio: <strong id="txtSil">22h às 9h</strong>. Vale para música, conversa no quintal e televisão.</p>
+        </div>
+      </div>
 
-    <div class="card">
-      <h3>Fumo</h3>
-      <p>Proibido fumar dentro da casa, em qualquer forma: cigarro, cigarro eletrônico, narguilé ou similares. O odor impregna móveis, cortinas e estofados.</p>
-    </div>
+      <div class="regra">
+        <div class="chip">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13A4 4 0 0 1 16 11"/></svg>
+        </div>
+        <div>
+          <h3>Capacidade</h3>
+          <p>Máximo de <strong id="txtCap">10 hóspedes</strong>. Não é permitido exceder esse número, nem em visita durante o dia.</p>
+        </div>
+      </div>
 
-    <div class="card">
-      <h3>Som</h3>
-      <p>Caixas de som portáteis e aparelhos similares devem ser usados apenas em volume ambiente, de modo a não incomodar os vizinhos.</p>
-      <p>Reclamações de vizinhos podem gerar multa do condomínio, repassada ao hóspede.</p>
-    </div>
+      <div class="regra">
+        <div class="chip">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M2 8h16v7a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
+        </div>
+        <div>
+          <h3>Fumo</h3>
+          <p>Proibido fumar dentro da casa, em qualquer forma: cigarro, eletrônico, narguilé ou similares. O odor impregna móveis, cortinas e estofados. Fume do lado de fora.</p>
+        </div>
+      </div>
 
-    <div class="card">
-      <h3>Danos materiais</h3>
-      <p>Itens quebrados, danificados ou perdidos durante a estadia são de inteira responsabilidade do hóspede.</p>
+      <div class="regra">
+        <div class="chip">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/></svg>
+        </div>
+        <div>
+          <h3>Som</h3>
+          <p>Caixa portátil, só em volume ambiente. Reclamação de vizinho pode gerar multa do condomínio, repassada ao hóspede.</p>
+        </div>
+      </div>
+
+      <div class="regra">
+        <div class="chip">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        </div>
+        <div>
+          <h3>Danos materiais</h3>
+          <p>Itens quebrados, danificados ou perdidos durante a estadia são de responsabilidade do hóspede. Avisar na hora é sempre melhor do que descobrir depois.</p>
+        </div>
+      </div>
+
+      <div class="regra">
+        <div class="chip">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+        </div>
+        <div>
+          <h3>Animais e visitas</h3>
+          <p id="txtPets">Combine antes com o anfitrião. Visitas também precisam ser avisadas — o condomínio controla entrada.</p>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- 03 -->
   <section class="bloco" id="checkout">
-    <h2 class="bloco-titulo">🔑 Orientações para o check-out</h2>
-    <p class="bloco-sub">Antes de sair, confira cada item. Leva poucos minutos e ajuda a casa a ficar pronta para o próximo hóspede.</p>
-    <div class="card lista-num">
-      <label><input type="checkbox" data-check="co1"><span class="item-label"><span class="numero">1</span><span>Recolha todo o lixo e leve até as lixeiras do condomínio. Isso evita mau cheiro, moscas e larvas na casa durante o período sem hóspedes.</span></span></label>
-      <label><input type="checkbox" data-check="co2"><span class="item-label"><span class="numero">2</span><span>Limpe a churrasqueira e recolha o carvão e as cinzas, para não espalhar resíduo na varanda.</span></span></label>
-      <label><input type="checkbox" data-check="co3"><span class="item-label"><span class="numero">3</span><span>Desligue todas as luzes e aparelhos eletrônicos. Não desligue: geladeira, internet e câmeras.</span></span></label>
-      <label><input type="checkbox" data-check="co4"><span class="item-label"><span class="numero">4</span><span>Tranque todas as portas e janelas.</span></span></label>
-      <label><input type="checkbox" data-check="co5"><span class="item-label"><span class="numero">5</span><span>Devolva a chave ao cofre onde ela foi retirada no check-in e gire os números para uma senha diferente da que foi fornecida.</span></span></label>
+    <div class="sec-topo"><span class="sec-num">03</span><h2>Como fazer o check-out</h2></div>
+    <p class="sub">Antes de sair, percorra a lista. São cinco minutos e a casa fica pronta para o próximo hóspede.</p>
+
+    <div class="papel">
+      <div class="tempo">
+        <div class="passo">
+          <span class="bolha">1</span>
+          <div class="cabeca">
+            <input type="checkbox" data-check="co1" aria-label="Passo 1 concluído">
+            <div>
+              <h3>Recolha o lixo</h3>
+              <p>Leve até as lixeiras do condomínio. Isso evita mau cheiro, moscas e larvas na casa durante o período sem hóspedes.</p>
+            </div>
+          </div>
+        </div>
+        <div class="passo">
+          <span class="bolha">2</span>
+          <div class="cabeca">
+            <input type="checkbox" data-check="co2" aria-label="Passo 2 concluído">
+            <div>
+              <h3>Limpe a churrasqueira</h3>
+              <p>Recolha o carvão e as cinzas, para não espalhar resíduo na varanda.</p>
+            </div>
+          </div>
+        </div>
+        <div class="passo">
+          <span class="bolha">3</span>
+          <div class="cabeca">
+            <input type="checkbox" data-check="co3" aria-label="Passo 3 concluído">
+            <div>
+              <h3>Desligue luzes e eletrônicos</h3>
+              <p>Só o que não deve continuar ligado — veja o quadro abaixo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="passo">
+          <span class="bolha">4</span>
+          <div class="cabeca">
+            <input type="checkbox" data-check="co4" aria-label="Passo 4 concluído">
+            <div>
+              <h3>Tranque portas e janelas</h3>
+              <p>Inclusive a porta dos fundos e a janela do banheiro.</p>
+            </div>
+          </div>
+        </div>
+        <div class="passo">
+          <span class="bolha">5</span>
+          <div class="cabeca">
+            <input type="checkbox" data-check="co5" aria-label="Passo 5 concluído">
+            <div>
+              <h3>Devolva a chave ao cofre</h3>
+              <p>Gire os números para uma senha diferente da que foi fornecida. Depois, mande uma mensagem no chat do Airbnb confirmando a saída.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="duo">
+      <div class="col sim">
+        <h4>Pode desligar</h4>
+        <ul><li>Luzes</li><li>Ar-condicionado</li><li>TV e aparelhos que não são da casa</li></ul>
+      </div>
+      <div class="col nao">
+        <h4>Deixe ligado</h4>
+        <ul><li>Geladeira e freezer</li><li>Roteador de internet</li><li>Câmeras de segurança</li></ul>
+      </div>
+    </div>
+
+    <div class="trio">
+      <div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14"/><path d="M9 15h1M14 15h1"/></svg>
+        <span>Geladeira</span>
+      </div>
+      <div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a16 16 0 0 1 20 0"/><path d="M5 12.6a11 11 0 0 1 14 0"/><path d="M8.5 16.4a6 6 0 0 1 7 0"/><path d="M12 20h.01"/></svg>
+        <span>Internet</span>
+      </div>
+      <div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h13v8H2z"/><path d="M15 9.5 21 7v10l-6-2.5"/></svg>
+        <span>Câmeras</span>
+      </div>
     </div>
   </section>
 
-  <section class="bloco" id="enviar">
-    <h2 class="bloco-titulo">📝 Dados dos hóspedes</h2>
-    <p class="bloco-sub">Preencha com calma. Os campos marcados com * são obrigatórios.</p>
+  <!-- 04 -->
+  <section class="bloco" id="dados">
+    <div class="sec-topo"><span class="sec-num">04</span><h2>Ficha de check-in</h2></div>
+    <p class="sub">Os dados ficam só neste aparelho até você gerar o PDF. Os campos com <span class="obrig">*</span> são obrigatórios.</p>
 
-    <div class="card">
+    <div class="papel">
       <div class="campo">
         <label for="f-nome">Nome completo do hóspede responsável<span class="obrig">*</span></label>
-        <input class="input-site" id="f-nome" data-field="nome" type="text" autocomplete="name" placeholder="Ex.: Ana Paula Ribeiro">
+        <input class="ent" id="f-nome" data-field="nome" type="text" autocomplete="name" placeholder="Ex.: Ana Paula Ribeiro">
       </div>
 
       <div class="campo">
         <label for="f-documento">Documento (RG, CPF ou passaporte)<span class="obrig">*</span></label>
-        <input class="input-site" id="f-documento" data-field="documento" type="text" placeholder="Número do documento">
+        <input class="ent" id="f-documento" data-field="documento" type="text" placeholder="Número do documento">
       </div>
 
       <div class="campo">
         <label for="f-telefone">Telefone/WhatsApp com DDD <span class="opc">(opcional)</span></label>
-        <input class="input-site" id="f-telefone" data-field="telefone" type="tel" autocomplete="tel" placeholder="(11) 99999-9999">
-      </div>
-
-      <div class="campo">
-        <label for="f-email">E-mail <span class="opc">(opcional)</span></label>
-        <input class="input-site" id="f-email" data-field="email" type="email" autocomplete="email" placeholder="seu@email.com">
+        <input class="ent" id="f-telefone" data-field="telefone" type="tel" autocomplete="tel" placeholder="(11) 99999-9999">
       </div>
 
       <div class="campo">
         <label for="f-cidade">Cidade e estado de origem <span class="opc">(opcional)</span></label>
-        <input class="input-site" id="f-cidade" data-field="cidade" type="text" placeholder="Ex.: Curitiba/PR">
+        <input class="ent" id="f-cidade" data-field="cidade" type="text" placeholder="Ex.: Curitiba/PR">
       </div>
 
       <div class="campo">
-        <div class="linha-data"><label for="f-checkin">Data de check-in<span class="obrig">*</span></label><small>dd/mm/aaaa</small></div>
-        <input class="input-site" id="f-checkin" data-field="checkin" type="date">
+        <div class="linha-data"><label for="f-checkin">Data de entrada<span class="obrig">*</span></label><small>dd/mm/aaaa</small></div>
+        <input class="ent" id="f-checkin" data-field="checkin" type="date">
       </div>
 
       <div class="campo">
-        <div class="linha-data"><label for="f-checkout">Data de check-out<span class="obrig">*</span></label><small>dd/mm/aaaa</small></div>
-        <input class="input-site" id="f-checkout" data-field="checkout" type="date">
+        <div class="linha-data"><label for="f-checkout">Data de saída<span class="obrig">*</span></label><small>dd/mm/aaaa</small></div>
+        <input class="ent" id="f-checkout" data-field="checkout" type="date">
       </div>
 
       <div class="campo">
         <label for="f-qtd">Número total de hóspedes<span class="obrig">*</span></label>
-        <select class="input-site" id="f-qtd" data-field="qtd">
+        <select class="ent" id="f-qtd" data-field="qtd">
           <option value="">Selecione</option>
           <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
           <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
@@ -325,51 +514,55 @@ select.input-site { appearance: none; background-image: linear-gradient(45deg, t
       </div>
 
       <div class="campo">
-        <label for="f-acomp">Nome completo e documento de cada hóspede (RG ou CPF)<span class="obrig">*</span></label>
-        <textarea class="input-site" id="f-acomp" data-field="acompanhantes" placeholder="Um hóspede por linha. Ex.: Maria Silva — RG 12.345.678-9"></textarea>
-        <span class="ajuda-pequena">Inclua todos os hóspedes além do responsável, com nome completo e documento.</span>
+        <label for="f-acomp">Nome completo e documento de cada hóspede<span class="obrig">*</span></label>
+        <textarea class="ent" id="f-acomp" data-field="acompanhantes" placeholder="Um hóspede por linha. Ex.: Maria Silva — RG 12.345.678-9"></textarea>
+        <span class="ajuda">Inclua todos além do responsável, com nome completo e documento.</span>
       </div>
 
       <div class="campo" id="blocoVeiculos">
         <span class="rotulo">Veículo(s)<span class="obrig">*</span></span>
-        <span class="dica">Informe o condutor e a placa/modelo de cada veículo que ficará na casa.</span>
-        <div id="veiculos" style="margin-top:10px;"></div>
-        <button type="button" class="btn-add" id="addVeiculo">+ Adicionar outro motorista / veículo</button>
+        <span class="dica">Condutor e placa/modelo de cada veículo que ficará na casa.</span>
+        <div id="veiculos" style="margin-top:9px"></div>
+        <button type="button" class="btn-add" id="addVeiculo">+ Adicionar outro veículo</button>
       </div>
 
       <div class="campo" style="margin-bottom:0">
-        <label for="f-obs">Observações</label>
-        <textarea class="input-site" id="f-obs" data-field="obs" placeholder="Algo que devemos saber? Chegada tardia, alergias, pets..."></textarea>
+        <label for="f-obs">Observações <span class="opc">(opcional)</span></label>
+        <textarea class="ent" id="f-obs" data-field="obs" placeholder="Chegada tardia, alergia, pet, alguma necessidade..."></textarea>
       </div>
     </div>
 
-    <h2 class="bloco-titulo" style="font-size:1.2rem;margin-top:22px">📄 Enviar os dados</h2>
-    <div class="destaque">Preencha os dados e toque em <strong>Salvar em PDF</strong>. O arquivo será guardado no seu celular, na pasta Arquivos (iPhone) ou Downloads (Android). Depois, anexe esse PDF na conversa da plataforma em que você reservou — é assim que os dados chegam até nós.</div>
+    <h2 style="font-size:1.14rem;margin:22px 0 4px">Gerar o PDF</h2>
+    <p class="sub" style="margin-top:0">O arquivo fica salvo no celular — depois é só anexar no chat do Airbnb.</p>
 
-    <button type="button" class="btn-principal" id="btnPdf">Salvar em PDF</button>
-    <div class="acoes-secundarias">
-      <button type="button" class="btn-secundario" id="btnCopiar">Copiar dados</button>
-      <button type="button" class="btn-secundario" id="btnLimpar">Limpar formulário</button>
+    <button type="button" class="btn-principal" id="btnPdf">Salvar ficha em PDF</button>
+    <div class="secundarias">
+      <button type="button" class="btn-sec" id="btnCopiar">Copiar dados</button>
+      <button type="button" class="btn-sec" id="btnLimpar">Limpar</button>
     </div>
-    <p class="apoio">Se preferir, copie os dados e cole na conversa com o anfitrião.</p>
+    <p class="apoio">Prefere texto? Copie os dados e cole direto na conversa.</p>
 
-    <div class="card" style="margin-top:18px">
-      <h3>Como salvar (passo a passo)</h3>
-      <ol class="passo-a-passo">
+    <div class="papel sem-fio" style="margin-top:16px">
+      <h3 style="font-size:1rem;margin-bottom:8px">Passo a passo</h3>
+      <ol class="passos-num">
         <li>Preencha os campos acima.</li>
-        <li>Toque em "Salvar em PDF".</li>
-        <li>Na tela que abrir, escolha "Salvar em PDF" ou "Compartilhar → Imprimir".</li>
-        <li>Confirme o nome do arquivo e toque em Salvar.</li>
-        <li>Anexe o PDF na conversa com o anfitrião.</li>
+        <li>Toque em "Salvar ficha em PDF".</li>
+        <li>Escolha "Salvar em PDF" — no iPhone, "Compartilhar → Imprimir → Salvar em Arquivos".</li>
+        <li>Confirme o nome e toque em Salvar.</li>
+        <li>Anexe o PDF no chat do Airbnb.</li>
       </ol>
-      <p class="ajuda-pequena">No iPhone, use o botão de compartilhar e escolha 'Salvar em Arquivos'.</p>
+    </div>
+
+    <div class="chamada">
+      <div class="selo-min" id="seloFinal"></div>
+      <h3>Qualquer dúvida, chame no chat do Airbnb.</h3>
+      <p>Respondo por lá. Se for durante a estadia, mande a mensagem assim que acontecer — fica mais fácil resolver.</p>
     </div>
   </section>
 
   <footer class="rodape">
-    <p class="final">Boa estadia! Qualquer dúvida durante a hospedagem, é só chamar.</p>
-    <a class="link-zap" id="linkZap" href="#" target="_blank" rel="noopener">Falar com o anfitrião no WhatsApp</a>
-    <p class="discreto" id="rodapeCasa">Guia do Hóspede</p>
+    <p class="fim">Boa estadia. Aproveite a casa.</p>
+    <p class="disc" id="rodapeCasa">Guia do Hóspede</p>
   </footer>
 </div>
 
@@ -378,29 +571,27 @@ select.input-site { appearance: none; background-image: linear-gradient(45deg, t
 
 <script>
 /* ===================================================================
-   CONFIG — edite só aqui para personalizar a página
+   CONFIG — é só aqui que se personaliza a página
    =================================================================== */
 var CONFIG = {
-  casa: "",                                  /* ex.: "Chalé C40" (vazio = só "Guia do Hóspede") */
-  capacidade: 10,                            /* nº máximo de hóspedes */
-  silencio: "22h às 9h",                     /* horário de silêncio */
-  whatsapp: "5511967495705",                 /* anfitrião: DDI+DDD+número, só dígitos */
-  anfitriao: ""                              /* ex.: "Marcela" (vazio = "o anfitrião") */
+  casa: "",                       /* ex.: "Chalé C40" — vazio mostra só "Guia do Hóspede" */
+  capacidade: 10,                 /* nº máximo de hóspedes */
+  silencio: "22h às 9h",          /* horário de silêncio */
+  pets: ""                        /* ex.: "Não são permitidos animais." — vazio usa o texto padrão */
 };
 
 (function () {
   "use strict";
 
-  var CHECKS_KEY = "guia_hospede_checks_v1";
-  var FIELDS_KEY = "guia_hospede_campos_v1";
+  var CHECKS_KEY = "guia_hospede_checks_v2";
+  var FIELDS_KEY = "guia_hospede_campos_v2";
   var MAX_VEICULOS = 5;
   var toastTimer = null;
 
   function el(id) { return document.getElementById(id); }
-  function get(f) { return document.querySelector('[data-field="' + f + '"]'); }
-  function val(f) { var e = get(f); return e && e.value ? String(e.value).trim() : ""; }
+  function val(f) { var e = document.querySelector('[data-field="' + f + '"]'); return e && e.value ? String(e.value).trim() : ""; }
   function esc(s) {
-    return String(s === null || s === undefined ? "" : s)
+    return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
@@ -409,6 +600,10 @@ var CONFIG = {
     var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);
     return m ? m[3] + "/" + m[2] + "/" + m[1] : String(v);
   }
+  function dataCurta(v) {
+    var b = dataBR(v);
+    return b ? b.slice(0, 5) : "—";
+  }
   function toast(msg) {
     var t = el("toast"); if (!t) return;
     t.textContent = msg; t.classList.add("visivel");
@@ -416,35 +611,47 @@ var CONFIG = {
     toastTimer = setTimeout(function () { t.classList.remove("visivel"); }, 3200);
   }
 
+  /* ---------- selo (casa / monograma em ouro) ---------- */
+  function selo(tamanho) {
+    return '<svg viewBox="0 0 96 96" aria-hidden="true" style="width:100%;height:100%">' +
+      '<defs><linearGradient id="g' + tamanho + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#DCC08C"/><stop offset="55%" stop-color="#B08D57"/>' +
+      '<stop offset="100%" stop-color="#8A6A38"/></linearGradient></defs>' +
+      '<circle cx="48" cy="48" r="45" fill="none" stroke="url(#g' + tamanho + ')" stroke-width="1.4"/>' +
+      '<circle cx="48" cy="48" r="39.5" fill="none" stroke="url(#g' + tamanho + ')" stroke-width=".7" opacity=".6"/>' +
+      '<path d="M30 44l18-13 18 13v22H30z" fill="none" stroke="url(#g' + tamanho + ')" stroke-width="1.7" stroke-linejoin="round"/>' +
+      '<path d="M42 66V52h12v14" fill="none" stroke="url(#g' + tamanho + ')" stroke-width="1.4"/>' +
+      '<path d="M23 47l25-18 25 18" fill="none" stroke="url(#g' + tamanho + ')" stroke-width="1.9" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+
   /* ---------- personalização ---------- */
   function aplicarConfig() {
-    var nome = CONFIG.casa ? CONFIG.casa : "";
-    el("casaNome").textContent = nome;
-    el("pill").textContent = nome ? "Guia do hóspede · " + nome : "Guia do hóspede";
+    var nome = CONFIG.casa || "";
+    el("selo").innerHTML = selo("a");
+    el("seloFinal").innerHTML = selo("b");
+    el("local").textContent = nome;
     document.title = (nome ? nome + " — " : "") + "Guia do Hóspede e Ficha de Check-in";
-    el("txtCapacidade").textContent = CONFIG.capacidade + " hóspedes";
-    el("txtSilencio").textContent = CONFIG.silencio;
-    el("rodapeCasa").textContent = (nome ? nome + " — " : "") + "Guia do Hóspede";
+    el("txtCap").textContent = CONFIG.capacidade + " hóspedes";
+    el("txtSil").textContent = CONFIG.silencio;
+    el("fCap").textContent = CONFIG.capacidade;
+    el("fSil").textContent = CONFIG.silencio;
+    el("rodapeCasa").textContent = (nome ? nome + " · " : "") + "Guia do Hóspede";
+    if (CONFIG.pets) el("txtPets").textContent = CONFIG.pets;
     var q = el("f-qtd");
-    if (q) {
-      if (CONFIG.capacidade && CONFIG.capacidade < 10) {
-        Array.prototype.slice.call(q.options).forEach(function (o) {
-          if (o.value && parseInt(o.value, 10) > CONFIG.capacidade) o.remove();
-        });
-      }
-    }
-    var zap = el("linkZap");
-    if (CONFIG.whatsapp) {
-      var txt = "Olá" + (CONFIG.anfitriao ? ", " + CONFIG.anfitriao : "") +
-                "! Estou na hospedagem e gostaria de falar com você.";
-      zap.href = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") +
-                 "?text=" + encodeURIComponent(txt);
-    } else {
-      zap.style.display = "none";
+    if (q && CONFIG.capacidade < 10) {
+      Array.prototype.slice.call(q.options).forEach(function (o) {
+        if (o.value && parseInt(o.value, 10) > CONFIG.capacidade) o.remove();
+      });
     }
   }
 
-  /* ---------- persistência local ---------- */
+  function atualizarFita() {
+    el("fIn").textContent = dataCurta(val("checkin"));
+    el("fOut").textContent = dataCurta(val("checkout"));
+  }
+
+  /* ---------- persistência ---------- */
   function salvarChecks() {
     var o = {};
     document.querySelectorAll("[data-check]").forEach(function (c) { o[c.getAttribute("data-check")] = c.checked; });
@@ -454,8 +661,7 @@ var CONFIG = {
     try {
       var o = JSON.parse(localStorage.getItem(CHECKS_KEY) || "{}");
       document.querySelectorAll("[data-check]").forEach(function (c) {
-        var k = c.getAttribute("data-check");
-        if (o[k]) c.checked = true;
+        if (o[c.getAttribute("data-check")]) c.checked = true;
       });
     } catch (e) {}
   }
@@ -464,6 +670,7 @@ var CONFIG = {
     document.querySelectorAll("[data-field]").forEach(function (e) { o[e.getAttribute("data-field")] = e.value; });
     o.__veiculos = coletarVeiculos();
     try { localStorage.setItem(FIELDS_KEY, JSON.stringify(o)); } catch (e) {}
+    atualizarFita();
   }
   function lerCampos() {
     var o;
@@ -476,26 +683,25 @@ var CONFIG = {
       el("veiculos").innerHTML = "";
       o.__veiculos.slice(0, MAX_VEICULOS).forEach(function (v) { addVeiculo(v.condutor || "", v.placa || ""); });
     }
+    atualizarFita();
   }
 
   /* ---------- veículos ---------- */
   function addVeiculo(condutor, placa) {
     var wrap = el("veiculos");
-    if (wrap.querySelectorAll(".veiculo-linha").length >= MAX_VEICULOS) { toast("Máximo de " + MAX_VEICULOS + " veículos."); return; }
+    if (wrap.querySelectorAll(".veic").length >= MAX_VEICULOS) { toast("Máximo de " + MAX_VEICULOS + " veículos."); return; }
     var linha = document.createElement("div");
-    linha.className = "veiculo-linha";
+    linha.className = "veic";
     linha.innerHTML =
-      '<div><span class="campo-vazio-label">Condutor</span>' +
-      '<input class="input-site condutor" type="text" placeholder="Nome do condutor"></div>' +
-      '<div><span class="campo-vazio-label">Placa / modelo</span>' +
-      '<input class="input-site placa" type="text" placeholder="ABC1D23 · Gol"></div>' +
-      '<button type="button" class="btn-remover" aria-label="Remover veículo">✕</button>';
+      '<div><span class="rot">Condutor</span><input class="ent condutor" type="text" placeholder="Nome do condutor"></div>' +
+      '<div><span class="rot">Placa / modelo</span><input class="ent placa" type="text" placeholder="ABC1D23 · Gol"></div>' +
+      '<button type="button" class="btn-x" aria-label="Remover veículo">✕</button>';
     linha.querySelector(".condutor").value = condutor || "";
     linha.querySelector(".placa").value = placa || "";
-    linha.querySelector(".btn-remover").addEventListener("click", function () {
+    linha.querySelector(".btn-x").addEventListener("click", function () {
       linha.remove();
-      if (!wrap.querySelectorAll(".veiculo-linha").length) addVeiculo("", "");
-      salvarCampos();
+      if (!wrap.querySelectorAll(".veic").length) addVeiculo("", "");
+      atualizarBotaoAdd(); salvarCampos();
     });
     linha.querySelectorAll("input").forEach(function (i) {
       i.addEventListener("input", function () { i.classList.remove("erro"); salvarCampos(); });
@@ -504,11 +710,11 @@ var CONFIG = {
     atualizarBotaoAdd();
   }
   function atualizarBotaoAdd() {
-    var n = el("veiculos").querySelectorAll(".veiculo-linha").length;
+    var n = el("veiculos").querySelectorAll(".veic").length;
     el("addVeiculo").hidden = n >= MAX_VEICULOS;
   }
   function coletarVeiculos() {
-    return Array.prototype.slice.call(el("veiculos").querySelectorAll(".veiculo-linha")).map(function (l) {
+    return Array.prototype.slice.call(el("veiculos").querySelectorAll(".veic")).map(function (l) {
       return { condutor: l.querySelector(".condutor").value.trim(), placa: l.querySelector(".placa").value.trim() };
     }).filter(function (v) { return v.condutor || v.placa; });
   }
@@ -516,8 +722,7 @@ var CONFIG = {
   /* ---------- validação ---------- */
   function linhasHospedes() {
     var v = val("acompanhantes");
-    if (!v) return 0;
-    return v.split(/\r?\n/).filter(function (l) { return l.trim(); }).length;
+    return v ? v.split(/\r?\n/).filter(function (l) { return l.trim(); }).length : 0;
   }
   function marcarErro(idElemento, msg) {
     var e = el(idElemento); if (!e) return;
@@ -532,44 +737,44 @@ var CONFIG = {
     span.textContent = msg || "Preencha este campo";
   }
   function limparErros() {
-    document.querySelectorAll(".input-site.erro").forEach(function (e) { e.classList.remove("erro"); });
+    document.querySelectorAll(".ent.erro").forEach(function (e) { e.classList.remove("erro"); });
     document.querySelectorAll(".msg-erro").forEach(function (m) { m.remove(); });
   }
   function validar() {
     limparErros();
     var faltas = [];
-    if (!val("nome")) { marcarErro("f-nome"); faltas.push("Nome completo"); }
-    if (!val("documento")) { marcarErro("f-documento"); faltas.push("Documento"); }
-    if (!val("checkin")) { marcarErro("f-checkin"); faltas.push("Data de check-in"); }
-    if (!val("checkout")) { marcarErro("f-checkout"); faltas.push("Data de check-out"); }
-    if (!val("qtd")) { marcarErro("f-qtd"); faltas.push("Número de hóspedes"); }
+    if (!val("nome")) { marcarErro("f-nome"); faltas.push("nome"); }
+    if (!val("documento")) { marcarErro("f-documento"); faltas.push("documento"); }
+    if (!val("checkin")) { marcarErro("f-checkin"); faltas.push("entrada"); }
+    if (!val("checkout")) { marcarErro("f-checkout"); faltas.push("saída"); }
+    if (!val("qtd")) { marcarErro("f-qtd"); faltas.push("nº de hóspedes"); }
     var q = parseInt(val("qtd"), 10) || 0;
     if (q > CONFIG.capacidade) {
-      marcarErro("f-qtd", "A casa acomoda no máximo " + CONFIG.capacidade + " hóspedes");
-      faltas.push("Número de hóspedes");
+      marcarErro("f-qtd", "A casa acomoda no máximo " + CONFIG.capacidade);
+      faltas.push("nº de hóspedes");
     }
     if (q > 1 && linhasHospedes() < q - 1) {
-      marcarErro("f-acomp", "Faltam " + (q - 1 - linhasHospedes()) + " hóspede(s) na lista");
-      faltas.push("Dados de todos os hóspedes");
+      marcarErro("f-acomp", "Faltam " + (q - 1 - linhasHospedes()) + " hóspede(s)");
+      faltas.push("lista de hóspedes");
     }
     var vs = coletarVeiculos();
     var incompletos = vs.filter(function (v) { return !v.condutor || !v.placa; });
     if (!vs.length) {
       el("veiculos").querySelectorAll("input").forEach(function (i) { i.classList.add("erro"); });
-      faltas.push("Veículo(s)");
+      faltas.push("veículo");
     } else if (incompletos.length) {
-      el("veiculos").querySelectorAll(".veiculo-linha").forEach(function (l) {
+      el("veiculos").querySelectorAll(".veic").forEach(function (l) {
         var c = l.querySelector(".condutor"), p = l.querySelector(".placa");
         if ((c.value.trim() && !p.value.trim()) || (!c.value.trim() && p.value.trim())) {
           if (!c.value.trim()) c.classList.add("erro");
           if (!p.value.trim()) p.classList.add("erro");
         }
       });
-      faltas.push("Veículo(s)");
+      faltas.push("veículo");
     }
     if (faltas.length) {
       toast("Falta preencher: " + faltas.join(", "));
-      var primeiro = document.querySelector(".input-site.erro");
+      var primeiro = document.querySelector(".ent.erro");
       if (primeiro) {
         primeiro.scrollIntoView({ behavior: "smooth", block: "center" });
         try { primeiro.focus({ preventScroll: true }); } catch (e) {}
@@ -585,42 +790,37 @@ var CONFIG = {
     var nomeCasa = CONFIG.casa || "Guia do Hóspede";
     var h = [];
     h.push('<h1>Ficha de Check-in — ' + esc(nomeCasa) + '</h1>');
-    h.push('<div class="rel-sub">Dados enviados em ' + new Date().toLocaleString("pt-BR") + '</div>');
-
+    h.push('<div class="rel-sub">Preenchida em ' + new Date().toLocaleString("pt-BR") + '</div>');
     h.push('<div class="bloco-rel"><h2>Hóspede responsável</h2>');
     h.push('<div class="linha-rel"><strong>Nome:</strong> ' + esc(val("nome")) + '</div>');
     h.push('<div class="linha-rel"><strong>Documento:</strong> ' + esc(val("documento")) + '</div>');
     if (val("telefone")) h.push('<div class="linha-rel"><strong>Telefone:</strong> ' + esc(val("telefone")) + '</div>');
-    if (val("email")) h.push('<div class="linha-rel"><strong>E-mail:</strong> ' + esc(val("email")) + '</div>');
     if (val("cidade")) h.push('<div class="linha-rel"><strong>Origem:</strong> ' + esc(val("cidade")) + '</div>');
     h.push('</div>');
-
     h.push('<div class="bloco-rel"><h2>Estadia</h2>');
-    h.push('<div class="linha-rel"><strong>Check-in:</strong> ' + esc(dataBR(val("checkin"))) + '</div>');
-    h.push('<div class="linha-rel"><strong>Check-out:</strong> ' + esc(dataBR(val("checkout"))) + '</div>');
+    h.push('<div class="linha-rel"><strong>Entrada:</strong> ' + esc(dataBR(val("checkin"))) + '</div>');
+    h.push('<div class="linha-rel"><strong>Saída:</strong> ' + esc(dataBR(val("checkout"))) + '</div>');
     h.push('<div class="linha-rel"><strong>Total de hóspedes:</strong> ' + esc(val("qtd")) + '</div>');
     h.push('</div>');
-
     var lin = val("acompanhantes").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
     if (lin.length) {
       h.push('<div class="bloco-rel"><h2>Demais hóspedes</h2><ul>');
-      lin.forEach(function (l) { h.push('<li>' + esc(l) + '</li>'); });
+      lin.forEach(function (l) { h.push("<li>" + esc(l) + "</li>"); });
       h.push('</ul></div>');
     }
-
     if (vs.length) {
       h.push('<div class="bloco-rel"><h2>Veículo(s)</h2><ul>');
       vs.forEach(function (v) {
-        h.push('<li>Condutor: ' + esc(v.condutor || "—") + ' · Placa/modelo: ' + esc(v.placa || "—") + '</li>');
+        h.push("<li>Condutor: " + esc(v.condutor || "—") + " · Placa/modelo: " + esc(v.placa || "—") + "</li>");
       });
       h.push('</ul></div>');
     }
-
     if (val("obs")) {
-      h.push('<div class="bloco-rel"><h2>Observações</h2><div class="linha-rel">' + esc(val("obs")).replace(/\n/g, "<br>") + '</div></div>');
+      h.push('<div class="bloco-rel"><h2>Observações</h2><div class="linha-rel">' +
+        esc(val("obs")).replace(/\n/g, "<br>") + '</div></div>');
     }
-
-    h.push('<div class="rel-rodape">Documento gerado pelo Guia do Hóspede' + (CONFIG.casa ? " — " + esc(CONFIG.casa) : "") + '.</div>');
+    h.push('<div class="rel-rodape">Documento gerado pelo Guia do Hóspede' +
+      (CONFIG.casa ? " — " + esc(CONFIG.casa) : "") + ".</div>");
     el("relatorio").innerHTML = h.join("");
   }
 
@@ -628,7 +828,7 @@ var CONFIG = {
     if (!validar()) return;
     montarRelatorio();
     salvarCampos();
-    toast("Abrindo a janela de impressão…");
+    toast("Abrindo a janela para salvar…");
     setTimeout(function () { window.print(); }, 350);
   }
 
@@ -640,22 +840,13 @@ var CONFIG = {
     L.push("Hóspede responsável: " + val("nome"));
     L.push("Documento: " + val("documento"));
     if (val("telefone")) L.push("Telefone: " + val("telefone"));
-    if (val("email")) L.push("E-mail: " + val("email"));
     if (val("cidade")) L.push("Origem: " + val("cidade"));
-    L.push("Check-in: " + dataBR(val("checkin")));
-    L.push("Check-out: " + dataBR(val("checkout")));
+    L.push("Entrada: " + dataBR(val("checkin")));
+    L.push("Saída: " + dataBR(val("checkout")));
     L.push("Total de hóspedes: " + val("qtd"));
     var lin = val("acompanhantes").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-    if (lin.length) {
-      L.push("");
-      L.push("Demais hóspedes:");
-      lin.forEach(function (l) { L.push("• " + l); });
-    }
-    if (vs.length) {
-      L.push("");
-      L.push("Veículo(s):");
-      vs.forEach(function (v) { L.push("• " + (v.condutor || "—") + " — " + (v.placa || "—")); });
-    }
+    if (lin.length) { L.push(""); L.push("Demais hóspedes:"); lin.forEach(function (l) { L.push("• " + l); }); }
+    if (vs.length) { L.push(""); L.push("Veículo(s):"); vs.forEach(function (v) { L.push("• " + (v.condutor || "—") + " — " + (v.placa || "—")); }); }
     if (val("obs")) { L.push(""); L.push("Observações: " + val("obs")); }
     return L.join("\n");
   }
@@ -663,17 +854,18 @@ var CONFIG = {
   function copiar() {
     if (!validar()) return;
     var txt = textoPlano();
-    function ok() { toast("Dados copiados! Cole na conversa com o anfitrião."); }
+    function ok() { toast("Dados copiados. Cole no chat do Airbnb."); }
     function fallback() {
       var ta = document.createElement("textarea");
       ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); ok(); } catch (e) { toast("Não foi possível copiar. Selecione o texto manualmente."); }
+      try { document.execCommand("copy"); ok(); }
+      catch (e) { toast("Não foi possível copiar. Selecione o texto manualmente."); }
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(ok, fallback);
-    } else { fallback(); }
+    } else fallback();
   }
 
   function limpar() {
@@ -682,7 +874,7 @@ var CONFIG = {
     document.querySelectorAll("[data-check]").forEach(function (c) { c.checked = false; });
     el("veiculos").innerHTML = ""; addVeiculo("", "");
     try { localStorage.removeItem(FIELDS_KEY); localStorage.removeItem(CHECKS_KEY); } catch (e) {}
-    limparErros();
+    limparErros(); atualizarFita();
     toast("Formulário limpo.");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -699,7 +891,7 @@ var CONFIG = {
     e.addEventListener("input", salvarCampos);
     e.addEventListener("change", salvarCampos);
   });
-  document.querySelectorAll(".input-site").forEach(function (e) {
+  document.querySelectorAll(".ent").forEach(function (e) {
     e.addEventListener("input", function () { e.classList.remove("erro"); });
   });
 
