@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Guia de chegada — Chalé C40</title>
+<style>
+/* ============================================================
+   GUIA DE CHEGADA — Chalé C40 · Visual Law (A4, para PDF)
+   ============================================================ */
+@page { size: A4; margin: 0; }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1E0F19; --soft:#5C4A58; --linha:#E7D8E2;
+  --lilac:#7E4FA8; --magenta:#B4246F; --azul:#1F6E76;
+  --gold-1:#DCC08C; --gold-2:#B08D57; --gold-3:#8A6A38;
+  --creme:#FBF3E4; --papel:#FFFFFF;
+}
+html,body{background:#FBF1F6;color:var(--ink);
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:10.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.page{
+  width:210mm;height:297mm;padding:14mm 15mm 12mm;background:#FBF1F6;
+  position:relative;overflow:hidden;page-break-after:always;
+}
+.page:last-child{page-break-after:auto}
+.page:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(rgba(180,36,111,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(180,36,111,.045) 1px,transparent 1px);
+  background-size:11mm 11mm;
+  -webkit-mask-image:radial-gradient(circle at 78% 6%,#000,transparent 68%);
+          mask-image:radial-gradient(circle at 78% 6%,#000,transparent 68%);
+}
+.page > *{position:relative}
+
+/* ---------- topo ---------- */
+.topo{display:flex;align-items:flex-start;gap:9mm;margin-bottom:8mm}
+.selo{width:17mm;height:17mm;flex:none}
+.marca{flex:1}
+.eyebrow{display:flex;align-items:center;gap:2.2mm;font-size:7pt;font-weight:800;
+  letter-spacing:.19em;text-transform:uppercase;color:var(--gold-3);margin-bottom:2mm}
+.eyebrow i{display:block;width:7mm;height:1.1pt;background:linear-gradient(90deg,var(--gold-1),var(--gold-2))}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:22pt;line-height:1.14;letter-spacing:-.015em}
+h1 em{font-style:italic;background:linear-gradient(93deg,var(--lilac),var(--magenta) 58%,var(--azul));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.local{font-size:8.6pt;font-weight:700;color:var(--soft);margin-top:1.5mm;letter-spacing:.02em}
+.pagina-num{font-family:Georgia,serif;font-size:9pt;color:var(--gold-3);white-space:nowrap}
+.pagina-num b{font-size:15pt;color:var(--ink)}
+
+.faixa{height:1.6pt;border-radius:2pt;margin:0 0 7mm;
+  background:linear-gradient(90deg,var(--lilac),var(--magenta) 52%,var(--azul))}
+
+/* ---------- blocos ---------- */
+.secao{margin-bottom:6.5mm}
+.rotulo{display:flex;align-items:center;gap:2.5mm;margin-bottom:2.5mm}
+.rotulo span.n{font-family:Georgia,serif;font-size:7.4pt;font-weight:700;color:var(--gold-3);
+  border:.7pt solid #E4D3B4;background:var(--creme);border-radius:1.5mm;padding:.6mm 1.8mm;letter-spacing:.09em}
+.rotulo h2{font-family:Georgia,serif;font-size:12.4pt;letter-spacing:-.01em}
+.rotulo .regua{flex:1;height:.7pt;background:var(--linha)}
+
+.cartao{background:var(--papel);border:.7pt solid var(--linha);border-radius:3mm;
+  padding:4mm 4.5mm;box-shadow:0 .6mm 2.4mm rgba(94,42,79,.055);position:relative;overflow:hidden}
+.cartao:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.1mm;
+  background:linear-gradient(180deg,var(--lilac),var(--magenta) 55%,var(--azul))}
+
+/* endereço */
+.end{display:flex;gap:4mm;align-items:flex-start}
+.end .icone{width:9mm;height:9mm;flex:none;border-radius:2.4mm;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(126,79,168,.16),rgba(180,36,111,.16));color:var(--lilac)}
+.end h3{font-size:10.6pt;margin-bottom:1mm}
+.end p{font-size:9.4pt;color:#3F2B3A}
+.end .endereco{font-weight:700;font-size:10pt;margin-bottom:1.5mm;color:var(--ink)}
+
+.dica{display:flex;gap:3mm;background:linear-gradient(100deg,#FDF3F8,#F7F1FB);
+  border:.7pt solid #EFDCEC;border-left:1.2mm solid var(--magenta);border-radius:2.6mm;
+  padding:3mm 3.5mm;font-size:8.8pt;color:#4B2138;margin-top:3.5mm}
+.dica .ico{flex:none;color:var(--magenta);margin-top:.3mm}
+.dica b{color:#3B0F26}
+
+/* roteiro */
+.roteiro{position:relative;padding-left:12mm}
+.roteiro:before{content:"";position:absolute;left:4mm;top:3mm;bottom:5mm;width:.9mm;border-radius:2mm;
+  background:linear-gradient(180deg,var(--lilac),var(--magenta) 55%,var(--azul))}
+.passo{position:relative;padding-bottom:4.6mm}
+.passo:last-child{padding-bottom:0}
+.passo .bolha{position:absolute;left:-12mm;top:-.6mm;width:8.6mm;height:8.6mm;border-radius:50%;
+  display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:10.5pt;
+  color:#fff;background:linear-gradient(140deg,var(--lilac),var(--magenta) 60%,var(--azul))}
+.passo h3{font-size:10.2pt;margin-bottom:.8mm}
+.passo p{font-size:9.2pt;color:var(--soft)}
+
+/* destaque de senha */
+.senha-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.senha{background:rgba(30,15,25,.94);border-radius:3.4mm;padding:4.5mm 4.5mm 4mm;color:#fff;
+  position:relative;overflow:hidden}
+.senha:after{content:"";position:absolute;right:-8mm;top:-8mm;width:24mm;height:24mm;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,36,111,.55),transparent 70%)}
+.senha .tag{font-size:6.6pt;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold-1);margin-bottom:2mm}
+.senha .valor{font-family:Georgia,serif;font-size:20pt;line-height:1;letter-spacing:.06em}
+.senha .nota{font-size:7.6pt;color:#E8D6E2;margin-top:2mm;line-height:1.35}
+
+/* wifi */
+.wifi{display:flex;gap:5mm;align-items:center}
+.wifi .qr{width:26mm;height:26mm;flex:none;border:.7pt solid var(--linha);border-radius:2.2mm;padding:1.4mm;background:#fff}
+.wifi .qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.wifi .dados{flex:1}
+.linha-dado{display:flex;align-items:baseline;gap:2.5mm;padding:1.4mm 0;border-bottom:.5pt dashed var(--linha)}
+.linha-dado:last-child{border-bottom:none}
+.linha-dado .k{font-size:7.6pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);width:16mm;flex:none}
+.linha-dado .v{font-family:Georgia,serif;font-size:12.5pt;color:var(--ink);letter-spacing:.01em}
+.wifi .legenda{font-size:7.4pt;color:var(--soft);text-align:center;margin-top:1.2mm}
+
+/* lista com marcadores */
+.lista{list-style:none}
+.lista li{display:flex;gap:2.6mm;font-size:9.2pt;color:#3F2B3A;padding:1.6mm 0;border-bottom:.5pt dashed var(--linha)}
+.lista li:last-child{border-bottom:none}
+.lista li .ponto{flex:none;width:2.1mm;height:2.1mm;border-radius:50%;margin-top:2mm;
+  background:linear-gradient(140deg,var(--lilac),var(--magenta))}
+.lista b{color:var(--ink)}
+
+/* parque */
+.parque{background:linear-gradient(122deg,#3C2352 0%,#6C4196 44%,#A21F65 78%,#175F67 100%);
+  border-radius:4mm;padding:5mm 5mm 4.6mm;color:#fff;position:relative;overflow:hidden}
+.parque:after{content:"";position:absolute;inset:0;opacity:.55;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:7mm 7mm;-webkit-mask-image:radial-gradient(circle at 88% 12%,#000,transparent 72%);
+          mask-image:radial-gradient(circle at 88% 12%,#000,transparent 72%)}
+.parque > *{position:relative}
+.parque .tag{display:inline-block;font-size:6.6pt;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold-1);border:.6pt solid rgba(220,192,140,.5);border-radius:999px;padding:.9mm 2.6mm;margin-bottom:2.6mm}
+.parque h3{font-family:Georgia,serif;font-size:13pt;color:#fff;margin-bottom:1.6mm}
+.parque p{font-size:9pt;color:#F5E6EF;line-height:1.42}
+.parque .duas{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3.5mm}
+.parque .cx{border:.6pt solid rgba(255,255,255,.24);border-radius:2.4mm;padding:2.8mm 3mm;background:rgba(20,6,18,.24)}
+.parque .cx b{display:block;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-1);margin-bottom:1mm}
+.parque .cx span{font-size:8.6pt;color:#FBEDF4;line-height:1.35;display:block}
+
+/* rodapé */
+.rodape{position:absolute;left:15mm;right:15mm;bottom:8mm;display:flex;align-items:center;
+  justify-content:space-between;border-top:.6pt solid var(--linha);padding-top:2.4mm}
+.rodape .esq{font-size:7.4pt;color:var(--soft);letter-spacing:.02em}
+.rodape .dir{font-size:7.4pt;color:var(--soft);font-weight:700}
+
+.assinatura{display:flex;align-items:center;gap:3mm;margin-top:6mm;padding-top:3mm;border-top:.6pt solid var(--linha)}
+.assinatura .selo{width:11mm;height:11mm}
+.assinatura .txt{font-size:8.4pt;color:var(--soft);line-height:1.4}
+.assinatura .txt b{display:block;font-family:Georgia,serif;font-size:10.4pt;color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ================= PÁGINA 1 ================= -->
+<section class="page">
+  <div class="topo">
+    <div class="selo" id="selo1"></div>
+    <div class="marca">
+      <div class="eyebrow"><i></i>Guia de chegada</div>
+      <h1>Como chegar ao <em>Chalé C40</em></h1>
+      <div class="local">Castelo Branco Acqua Show · Mairinque/SP</div>
+    </div>
+    <div class="pagina-num"><b>01</b> / 03</div>
+  </div>
+  <div class="faixa"></div>
+
+  <div class="secao">
+    <div class="rotulo"><span class="n">01</span><h2>Endereço para o GPS</h2><span class="regua"></span></div>
+    <div class="cartao">
+      <div class="end">
+        <div class="icone">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </div>
+        <div>
+          <h3>Coloque no GPS assim</h3>
+          <p class="endereco">Castelo Branco Acqua Show — Mairinque (SP)</p>
+          <p>O endereço é <b>Rodovia Mário Covas, km 7 — Mairinque/SP</b>, com saída pelo <b>km 36 da Rodovia Raposo Tavares</b>. Ao chegar, entre no condomínio — o chalé fica dentro dele.</p>
+        </div>
+      </div>
+      <div class="dica">
+        <span class="ico">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>
+        </span>
+        <div><b>Estrada boa do início ao fim:</b> o acesso é todo pavimentado, não existe trecho de estrada de barro.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <div class="rotulo"><span class="n">02</span><h2>Do portão até a porta</h2><span class="regua"></span></div>
+    <div class="cartao">
+      <div class="roteiro">
+        <div class="passo">
+          <span class="bolha">1</span>
+          <h3>Entre no condomínio pela portaria</h3>
+          <p>Informe na portaria que você é hóspede do <b>Chalé C40</b>.</p>
+        </div>
+        <div class="passo">
+          <span class="bolha">2</span>
+          <h3>Siga reto, passando a caixa d'água</h3>
+          <p>Depois da portaria, é só seguir em frente. A caixa d'água é a referência do caminho.</p>
+        </div>
+        <div class="passo">
+          <span class="bolha">3</span>
+          <h3>Vire à direita</h3>
+          <p>Logo após a caixa d'água, vire à direita.</p>
+        </div>
+        <div class="passo">
+          <span class="bolha">4</span>
+          <h3>Siga reto até o Chalé C40</h3>
+          <p>Continue em frente e você chega ao chalé. Na frente dele <b>há uma placa indicando o C40</b>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dica" style="margin-top:0">
+    <span class="ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg>
+    </span>
+    <div><b>Chegando à noite:</b> leve uma lanterna no celular — a rua interna é iluminada, mas a placa do chalé é mais fácil de ver de perto.</div>
+  </div>
+
+  <div class="rodape">
+    <div class="esq">Chalé C40 · Castelo Branco Acqua Show · Mairinque/SP</div>
+    <div class="dir">Guia de chegada</div>
+  </div>
+</section>
+
+<!-- ================= PÁGINA 2 ================= -->
+<section class="page">
+  <div class="topo">
+    <div class="selo" id="selo2"></div>
+    <div class="marca">
+      <div class="eyebrow"><i></i>Chaves e internet</div>
+      <h1>Entrar no chalé e <em>conectar</em></h1>
+      <div class="local">Chalé C40 · Castelo Branco Acqua Show</div>
+    </div>
+    <div class="pagina-num"><b>02</b> / 03</div>
+  </div>
+  <div class="faixa"></div>
+
+  <div class="secao">
+    <div class="rotulo"><span class="n">03</span><h2>A chave está no cofre</h2><span class="regua"></span></div>
+    <div class="cartao">
+      <div class="end">
+        <div class="icone">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9.5" width="17" height="11" rx="2.2"/><path d="M7.5 9.5V7a4.5 4.5 0 0 1 9 0v2.5"/><circle cx="12" cy="15" r="1.4"/></svg>
+        </div>
+        <div>
+          <h3>Onde pegar</h3>
+          <p><b>O portão está destrancado</b> — pode entrar. O cofre de chaves fica <b>embaixo da bancada de mármore, ao lado da piscina</b>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="senha-grid">
+      <div class="senha">
+        <div class="tag">Senha do cofre</div>
+        <div class="valor">2309</div>
+        <div class="nota">Abra o cofre, retire a chave e feche de novo.</div>
+      </div>
+      <div class="senha" style="background:linear-gradient(140deg,#3C2352,#7A2A6B 70%)">
+        <div class="tag">Ao sair</div>
+        <div class="valor" style="font-size:12pt;line-height:1.25">Devolva a chave<br>e gire os números</div>
+        <div class="nota">Deixe uma senha diferente da 2309 antes de fechar.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <div class="rotulo"><span class="n">04</span><h2>Wi-Fi do chalé</h2><span class="regua"></span></div>
+    <div class="cartao">
+      <div class="wifi">
+        <div class="qr">
+          <img id="qrWifi" alt="QR code para conectar ao Wi-Fi" src="data:image/png;base64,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">
+          <div class="legenda">Aponte a câmera</div>
+        </div>
+        <div class="dados">
+          <div class="linha-dado"><span class="k">Rede</span><span class="v">Nome do Ronaldo</span></div>
+          <div class="linha-dado"><span class="k">Senha</span><span class="v">967495705</span></div>
+        </div>
+      </div>
+      <div class="dica" style="margin-top:3.5mm">
+        <span class="ico">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a16 16 0 0 1 20 0"/><path d="M5 12.6a11 11 0 0 1 14 0"/><path d="M8.5 16.4a6 6 0 0 1 7 0"/><path d="M12 20h.01"/></svg>
+        </span>
+        <div>Aponte a câmera do celular para o código e o aparelho conecta sozinho. Se preferir, digite a rede e a senha à mão.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="assinatura">
+    <div class="selo" id="selo3"></div>
+    <div class="txt"><b>Qualquer dúvida, chame no chat do Airbnb.</b>
+      Respondo por lá — de preferência na hora em que acontecer, fica mais fácil resolver.</div>
+  </div>
+
+  <div class="rodape">
+    <div class="esq">Chalé C40 · Castelo Branco Acqua Show · Mairinque/SP</div>
+    <div class="dir">Guia de chegada</div>
+  </div>
+</section>
+
+<!-- ================= PÁGINA 3 ================= -->
+<section class="page">
+  <div class="topo">
+    <div class="selo" id="selo4"></div>
+    <div class="marca">
+      <div class="eyebrow"><i></i>Dentro do condomínio</div>
+      <h1>O que tem por <em>aqui</em></h1>
+      <div class="local">Lazer, parque aquático e como aproveitar</div>
+    </div>
+    <div class="pagina-num"><b>03</b> / 03</div>
+  </div>
+  <div class="faixa"></div>
+
+  <div class="secao">
+    <div class="rotulo"><span class="n">05</span><h2>Área comum de lazer</h2><span class="regua"></span></div>
+    <div class="cartao">
+      <ul class="lista">
+        <li><span class="ponto"></span><span><b>Piscina</b> e área de descanso — fica ao lado da bancada de mármore do cofre.</span></li>
+        <li><span class="ponto"></span><span><b>Quadras poliesportivas</b> para quem gosta de jogar.</span></li>
+        <li><span class="ponto"></span><span><b>Churrasqueiras</b> na área comum — leve carvão se for usar.</span></li>
+      </ul>
+      <div class="dica" style="margin-top:3mm">
+        <span class="ico">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg>
+        </span>
+        <div>As áreas comuns são de uso dos moradores e hóspedes. Use com bom senso e respeite o horário de silêncio, à noite.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <div class="rotulo"><span class="n">06</span><h2>Parque aquático, antes da portaria</h2><span class="regua"></span></div>
+    <div class="parque">
+      <span class="tag">Aberto ao público · ingresso à parte</span>
+      <h3>Diversão para o dia inteiro</h3>
+      <p>Antes da portaria do condomínio funciona o parque aquático, <b>aberto ao público mediante pagamento de ingresso</b>. Não está incluído na hospedagem — é um programa à parte, ótimo para o dia de chegada ou para uma tarde livre.</p>
+      <div class="duas">
+        <div class="cx"><b>Na bilheteria</b><span>Informe que você é <b>hóspede do Chalé C40</b> e pergunte se há desconto para hóspedes.</span></div>
+        <div class="cx"><b>Pessoas com deficiência</b><span>Pergunte também sobre <b>desconto ou gratuidade para PCD</b> — costuma haver condição específica.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="secao" style="margin-top:6.5mm">
+    <div class="rotulo"><span class="n">07</span><h2>Antes de sair</h2><span class="regua"></span></div>
+    <div class="cartao">
+      <ul class="lista">
+        <li><span class="ponto"></span><span><b>Devolva a chave ao cofre</b>, embaixo da bancada de mármore, e gire os números para uma senha diferente.</span></li>
+        <li><span class="ponto"></span><span><b>Recolha o lixo</b> e leve até as lixeiras do condomínio.</span></li>
+        <li><span class="ponto"></span><span><b>Desligue</b> luzes e eletrônicos. Deixe ligados <b>geladeira, internet e câmeras</b>.</span></li>
+        <li><span class="ponto"></span><span><b>Tranque portas e janelas</b> e confirme a saída no chat do Airbnb.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rodape">
+    <div class="esq">Chalé C40 · Castelo Branco Acqua Show · Mairinque/SP</div>
+    <div class="dir">Guia de chegada</div>
+  </div>
+</section>
+
+<script>
+/* selo em ouro — casa + monograma */
+(function(){
+  var svg = function(i){ return '<svg viewBox="0 0 96 96" aria-hidden="true" style="width:100%;height:100%">' +
+    '<defs><linearGradient id="g' + i + '" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0%" stop-color="#DCC08C"/><stop offset="55%" stop-color="#B08D57"/>' +
+    '<stop offset="100%" stop-color="#8A6A38"/></linearGradient></defs>' +
+    '<circle cx="48" cy="48" r="45" fill="none" stroke="url(#g' + i + ')" stroke-width="1.4"/>' +
+    '<circle cx="48" cy="48" r="39.5" fill="none" stroke="url(#g' + i + ')" stroke-width=".7" opacity=".6"/>' +
+    '<path d="M30 44l18-13 18 13v22H30z" fill="none" stroke="url(#g' + i + ')" stroke-width="1.7" stroke-linejoin="round"/>' +
+    '<path d="M42 66V52h12v14" fill="none" stroke="url(#g' + i + ')" stroke-width="1.4"/>' +
+    '<path d="M23 47l25-18 25 18" fill="none" stroke="url(#g' + i + ')" stroke-width="1.9" stroke-linecap="round"/>' +
+    '</svg>'; };
+  var i = 0;
+  document.querySelectorAll('.selo').forEach(function(el){ el.innerHTML = svg(++i); });
+})();
+</script>
+</body>
+</html>
