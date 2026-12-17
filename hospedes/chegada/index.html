@@ -120,6 +120,21 @@ h1 em{font-style:italic;background:linear-gradient(93deg,var(--lilac),var(--mage
   background:linear-gradient(140deg,var(--lilac),var(--magenta))}
 .lista b{color:var(--ink)}
 
+/* duas áreas */
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.area{background:var(--papel);border:.7pt solid var(--linha);border-radius:3mm;padding:3.6mm 4mm 3.2mm;
+  box-shadow:0 .6mm 2.4mm rgba(94,42,79,.055);position:relative;overflow:hidden}
+.area:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.1mm;
+  background:linear-gradient(180deg,var(--lilac),var(--magenta) 55%,var(--azul))}
+.area-topo{display:flex;align-items:center;gap:2.6mm;margin-bottom:2.4mm}
+.area-ico{width:8mm;height:8mm;flex:none;border-radius:2.2mm;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(126,79,168,.18),rgba(180,36,111,.18));color:var(--lilac)}
+.area-ico.azul{background:linear-gradient(140deg,rgba(31,110,118,.18),rgba(126,79,168,.16));color:var(--azul)}
+.area-topo b{display:block;font-family:Georgia,serif;font-size:10.6pt;line-height:1.15}
+.area-topo small{display:block;font-size:7.4pt;color:var(--soft);letter-spacing:.03em;margin-top:.3mm}
+.area .lista li{font-size:8.8pt;padding:1.2mm 0;border-bottom:none}
+.area-pe{font-size:7.3pt;color:var(--soft);margin-top:1.6mm;padding-top:1.6mm;border-top:.5pt dashed var(--linha)}
+
 /* parque */
 .parque{background:linear-gradient(122deg,#3C2352 0%,#6C4196 44%,#A21F65 78%,#175F67 100%);
   border-radius:4mm;padding:5mm 5mm 4.6mm;color:#fff;position:relative;overflow:hidden}
@@ -317,18 +332,47 @@ h1 em{font-style:italic;background:linear-gradient(93deg,var(--lilac),var(--mage
   <div class="faixa"></div>
 
   <div class="secao">
-    <div class="rotulo"><span class="n">05</span><h2>Área comum de lazer</h2><span class="regua"></span></div>
-    <div class="cartao">
-      <ul class="lista">
-        <li><span class="ponto"></span><span><b>Piscina</b> e área de descanso — fica ao lado da bancada de mármore do cofre.</span></li>
-        <li><span class="ponto"></span><span><b>Churrasqueiras</b> na área comum — leve carvão se for usar.</span></li>
-      </ul>
-      <div class="dica" style="margin-top:3mm">
-        <span class="ico">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg>
-        </span>
-        <div>As áreas comuns são de uso dos moradores e hóspedes. Use com bom senso e respeite o horário de silêncio, à noite.</div>
+    <div class="rotulo"><span class="n">05</span><h2>Duas áreas de lazer</h2><span class="regua"></span></div>
+    <div class="areas">
+      <div class="area">
+        <div class="area-topo">
+          <span class="area-ico">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-5h6v5"/></svg>
+          </span>
+          <div>
+            <b>Área privativa</b>
+            <small>dentro do chalé</small>
+          </div>
+        </div>
+        <ul class="lista">
+          <li><span class="ponto"></span><span><b>Piscina</b> só sua, no espaço do chalé</span></li>
+          <li><span class="ponto"></span><span><b>Churrasqueira</b> privativa</span></li>
+        </ul>
+        <div class="area-pe">Uso exclusivo de quem está hospedado no C40.</div>
       </div>
+
+      <div class="area">
+        <div class="area-topo">
+          <span class="area-ico azul">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20"/><path d="M17 14h.8a3.2 3.2 0 0 1 3.2 3.2V20"/></svg>
+          </span>
+          <div>
+            <b>Área comum</b>
+            <small>do condomínio</small>
+          </div>
+        </div>
+        <ul class="lista">
+          <li><span class="ponto"></span><span><b>Piscina</b> coletiva do condomínio</span></li>
+          <li><span class="ponto"></span><span><b>Churrasqueiras</b> — leve carvão se for usar</span></li>
+        </ul>
+        <div class="area-pe">Compartilhada com moradores e outros hóspedes.</div>
+      </div>
+    </div>
+    <div class="dica" style="margin-top:3mm">
+      <span class="ico">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg>
+      </span>
+      <div><b>Nas duas:</b> use com bom senso, recolha o que levar e respeite o horário de silêncio à noite.</div>
     </div>
   </div>
 
