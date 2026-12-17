@@ -523,6 +523,7 @@ input.ent:focus,textarea.ent:focus,select.ent:focus{outline:none;border-color:va
       <button type="button" class="btn-sec" id="btnCopiar">Copiar dados</button>
       <button type="button" class="btn-sec" id="btnLimpar">Limpar</button>
     </div>
+    <div id="salvo" hidden style="margin-top:12px;padding:14px 16px;border:1px solid #EFDCEC;border-radius:13px;background:linear-gradient(100deg,#FDF3F8,#F7F1FB)"></div>
     <p class="apoio">Prefere texto? Copie os dados e cole direto na conversa.</p>
 
     <div class="papel sem-fio" style="margin-top:16px">
@@ -940,6 +941,34 @@ var CONFIG = {
     return out;
   }
 
+  /* rede de segurança: alguns apps (o do Airbnb, por exemplo) bloqueiam
+     o download dentro da própria janela. O aviso oferece abrir o PDF. */
+  function mostrarSalvo(url, nome) {
+    var box = el("salvo");
+    if (!box) return;
+    var ang = /iPhone|iPad|iPod/.test(navigator.userAgent) ? "Arquivos" : "Downloads";
+    box.innerHTML = "";
+    var t = document.createElement("div");
+    t.style.cssText = "font-weight:700;font-size:.94rem;margin-bottom:4px";
+    t.textContent = "PDF pronto";
+    var d = document.createElement("div");
+    d.style.cssText = "font-size:.86rem;opacity:.85";
+    d.textContent = nome + " · procure na pasta " + ang + " do celular.";
+    var link = document.createElement("a");
+    link.href = url; link.target = "_blank"; link.rel = "noopener";
+    link.style.cssText = "display:inline-block;margin-top:9px;font-weight:700;font-size:.88rem;" +
+      "color:#B4246F;text-decoration:underline";
+    link.textContent = "Não baixou? Toque para abrir o PDF";
+    var fechar = document.createElement("button");
+    fechar.type = "button";
+    fechar.textContent = "Fechar";
+    fechar.style.cssText = "margin-left:12px;background:none;border:0;color:#5C4A58;font-size:.82rem;cursor:pointer;text-decoration:underline";
+    fechar.addEventListener("click", function () { box.hidden = true; });
+    box.appendChild(t); box.appendChild(d); box.appendChild(link); box.appendChild(fechar);
+    box.hidden = false;
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   function gerarPdf() {
     if (!validar()) return;
     salvarCampos();
@@ -953,14 +982,15 @@ var CONFIG = {
         .replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".pdf";
       if (window.navigator && window.navigator.msSaveOrOpenBlob) {
         window.navigator.msSaveOrOpenBlob(blob, nome);
+        toast("PDF pronto: " + nome);
       } else {
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url; a.download = nome; a.rel = "noopener";
         document.body.appendChild(a); a.click();
-        setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 4000);
+        setTimeout(function () { document.body.removeChild(a); }, 2000);
+        mostrarSalvo(url, nome);
       }
-      toast("PDF pronto: " + nome);
     } catch (e) {
       toast("Não consegui gerar o PDF. Use \\u201CCopiar dados\\u201D.");
     }
