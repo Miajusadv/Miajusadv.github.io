@@ -242,27 +242,10 @@ input.ent:focus,textarea.ent:focus,select.ent:focus{outline:none;border-color:va
   box-shadow:0 8px 24px rgba(0,0,0,.28)}
 #toast.visivel{opacity:1;transform:translate(-50%,0)}
 
-#relatorio{display:none}
-
 @media (min-width:560px){
   .fita{grid-template-columns:repeat(4,1fr)}
   .regras{grid-template-columns:1fr 1fr}
   .duo{grid-template-columns:1fr 1fr}
-}
-@media print{
-  @page{margin:15mm}
-  html,body{background:#fff!important}
-  .site,#toast{display:none!important}
-  #relatorio{display:block!important;font-family:Georgia,"Times New Roman",serif;font-size:11pt;
-    color:#000;background:#fff;line-height:1.5}
-  #relatorio *{box-shadow:none!important}
-  #relatorio h1{font-size:17pt;margin:0 0 2pt}
-  #relatorio .rel-sub{font-size:8.5pt;margin-bottom:12pt;color:#333}
-  #relatorio .bloco-rel{margin-bottom:10pt;page-break-inside:avoid}
-  #relatorio h2{font-size:12pt;margin:0 0 3pt;border-bottom:1px solid #000;padding-bottom:2pt;page-break-after:avoid}
-  #relatorio .linha-rel{margin:2pt 0}
-  #relatorio ul{margin:2pt 0 0 16pt;padding:0}
-  #relatorio .rel-rodape{margin-top:14pt;font-size:8.5pt;border-top:1px solid #000;padding-top:4pt}
 }
 </style>
 </head>
@@ -471,7 +454,7 @@ input.ent:focus,textarea.ent:focus,select.ent:focus{outline:none;border-color:va
   <!-- 04 -->
   <section class="bloco" id="dados">
     <div class="sec-topo"><span class="sec-num">04</span><h2>Ficha de check-in</h2></div>
-    <p class="sub">Os dados ficam só neste aparelho até você gerar o PDF. Os campos com <span class="obrig">*</span> são obrigatórios.</p>
+    <p class="sub">Os dados ficam só neste aparelho. Os campos com <span class="obrig">*</span> são obrigatórios.</p>
 
     <div class="papel">
       <div class="campo">
@@ -532,10 +515,10 @@ input.ent:focus,textarea.ent:focus,select.ent:focus{outline:none;border-color:va
       </div>
     </div>
 
-    <h2 style="font-size:1.14rem;margin:22px 0 4px">Gerar o PDF</h2>
-    <p class="sub" style="margin-top:0">O arquivo fica salvo no celular — depois é só anexar no chat do Airbnb.</p>
+    <h2 style="font-size:1.14rem;margin:22px 0 4px">Baixar a ficha</h2>
+    <p class="sub" style="margin-top:0">O PDF é criado aqui no aparelho, sem janela de impressão. Depois é só anexar no chat do Airbnb.</p>
 
-    <button type="button" class="btn-principal" id="btnPdf">Salvar ficha em PDF</button>
+    <button type="button" class="btn-principal" id="btnPdf">Baixar ficha em PDF</button>
     <div class="secundarias">
       <button type="button" class="btn-sec" id="btnCopiar">Copiar dados</button>
       <button type="button" class="btn-sec" id="btnLimpar">Limpar</button>
@@ -546,9 +529,8 @@ input.ent:focus,textarea.ent:focus,select.ent:focus{outline:none;border-color:va
       <h3 style="font-size:1rem;margin-bottom:8px">Passo a passo</h3>
       <ol class="passos-num">
         <li>Preencha os campos acima.</li>
-        <li>Toque em "Salvar ficha em PDF".</li>
-        <li>Escolha "Salvar em PDF" — no iPhone, "Compartilhar → Imprimir → Salvar em Arquivos".</li>
-        <li>Confirme o nome e toque em Salvar.</li>
+        <li>Toque em "Baixar ficha em PDF".</li>
+        <li>O arquivo vai para Downloads (Android) ou Arquivos (iPhone) — no iPhone, se abrir na tela, toque em Compartilhar e escolha "Salvar em Arquivos".</li>
         <li>Anexe o PDF no chat do Airbnb.</li>
       </ol>
     </div>
@@ -567,14 +549,13 @@ input.ent:focus,textarea.ent:focus,select.ent:focus{outline:none;border-color:va
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="relatorio"></div>
 
 <script>
 /* ===================================================================
    CONFIG — é só aqui que se personaliza a página
    =================================================================== */
 var CONFIG = {
-  casa: "",                       /* ex.: "Chalé C40" — vazio mostra só "Guia do Hóspede" */
+  casa: "Chalé C40",              /* nome do imóvel — aparece na capa e no PDF */
   capacidade: 10,                 /* nº máximo de hóspedes */
   silencio: "22h às 9h",          /* horário de silêncio */
   pets: ""                        /* ex.: "Não são permitidos animais." — vazio usa o texto padrão */
@@ -784,52 +765,205 @@ var CONFIG = {
     return true;
   }
 
-  /* ---------- relatório / PDF ---------- */
-  function montarRelatorio() {
-    var vs = coletarVeiculos();
+  /* ---------- PDF (gerado no aparelho, arquivo de verdade) ----------
+     Escreve um PDF A4 simples: Helvetica (fonte padrão do leitor,
+     não precisa embutir nada) e texto em WinAnsi, que cobre os acentos
+     do português. Assim não há janela de impressão, nem carimbo de
+     navegador com data e endereço no rodapé.                          */
+  var LARG = 595.28, ALT = 841.89, MARGEM = 48;
+  var utilLarg = LARG - MARGEM * 2;
+
+  function charm(pdf, s) {
+    /* WinAnsi (cp1252): latin-1 + os poucos símbolos que usamos */
+    var extra = { "\u2014": 0x97, "\u2013": 0x96, "\u2018": 0x91, "\u2019": 0x92,
+                  "\u201C": 0x93, "\u201D": 0x94, "\u2022": 0x95, "\u20AC": 0x80 };
+    var out = [];
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i), code = s.charCodeAt(i);
+      if (extra[c] !== undefined) code = extra[c];
+      else if (code > 255) code = 63; /* ? */
+      out.push(code);
+    }
+    return out;
+  }
+  function pdfStr(s) {
+    var bytes = charm(null, s), r = "";
+    for (var i = 0; i < bytes.length; i++) {
+      var b = bytes[i];
+      if (b === 40 || b === 41 || b === 92) r += "\\" + String.fromCharCode(b);
+      else r += String.fromCharCode(b);
+    }
+    return r;
+  }
+  function largTexto(s, size, bold) {
+    /* estimativa de largura Helvetica — folgada de propósito */
+    return s.length * size * (bold ? 0.552 : 0.518);
+  }
+  function quebrar(s, size, bold, maxW) {
+    var palavras = String(s).split(/\s+/), linhas = [], atual = "";
+    for (var i = 0; i < palavras.length; i++) {
+      var t = atual ? atual + " " + palavras[i] : palavras[i];
+      if (largTexto(t, size, bold) > maxW && atual) { linhas.push(atual); atual = palavras[i]; }
+      else atual = t;
+    }
+    if (atual) linhas.push(atual);
+    return linhas.length ? linhas : [""];
+  }
+
+  function montarPdfBytes() {
     var nomeCasa = CONFIG.casa || "Guia do Hóspede";
-    var h = [];
-    h.push('<h1>Ficha de Check-in — ' + esc(nomeCasa) + '</h1>');
-    h.push('<div class="rel-sub">Preenchida em ' + new Date().toLocaleString("pt-BR") + '</div>');
-    h.push('<div class="bloco-rel"><h2>Hóspede responsável</h2>');
-    h.push('<div class="linha-rel"><strong>Nome:</strong> ' + esc(val("nome")) + '</div>');
-    h.push('<div class="linha-rel"><strong>Documento:</strong> ' + esc(val("documento")) + '</div>');
-    if (val("telefone")) h.push('<div class="linha-rel"><strong>Telefone:</strong> ' + esc(val("telefone")) + '</div>');
-    if (val("cidade")) h.push('<div class="linha-rel"><strong>Origem:</strong> ' + esc(val("cidade")) + '</div>');
-    h.push('</div>');
-    h.push('<div class="bloco-rel"><h2>Estadia</h2>');
-    h.push('<div class="linha-rel"><strong>Entrada:</strong> ' + esc(dataBR(val("checkin"))) + '</div>');
-    h.push('<div class="linha-rel"><strong>Saída:</strong> ' + esc(dataBR(val("checkout"))) + '</div>');
-    h.push('<div class="linha-rel"><strong>Total de hóspedes:</strong> ' + esc(val("qtd")) + '</div>');
-    h.push('</div>');
-    var lin = val("acompanhantes").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-    if (lin.length) {
-      h.push('<div class="bloco-rel"><h2>Demais hóspedes</h2><ul>');
-      lin.forEach(function (l) { h.push("<li>" + esc(l) + "</li>"); });
-      h.push('</ul></div>');
+    var ops = [];          /* streams de todas as páginas */
+    var paginas = [];
+    var y = 0, cur = null;
+
+    function novaPagina() {
+      cur = [];
+      paginas.push(cur);
+      y = ALT - MARGEM;
     }
-    if (vs.length) {
-      h.push('<div class="bloco-rel"><h2>Veículo(s)</h2><ul>');
-      vs.forEach(function (v) {
-        h.push("<li>Condutor: " + esc(v.condutor || "—") + " · Placa/modelo: " + esc(v.placa || "—") + "</li>");
+    function garantir(altura) {
+      if (y - altura < MARGEM) novaPagina();
+    }
+    function texto(s, size, bold, cor, recuo) {
+      var x = MARGEM + (recuo || 0);
+      var linhas = quebrar(s, size, bold, utilLarg - (recuo || 0));
+      for (var i = 0; i < linhas.length; i++) {
+        garantir(size * 1.5);
+        cur.push("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + cor +
+                 " rg 1 0 0 1 " + x.toFixed(2) + " " + (y - size).toFixed(2) + " Tm (" +
+                 pdfStr(linhas[i]) + ") Tj ET");
+        y -= size * 1.42;
+      }
+    }
+    function regua(cor, esp) {
+      garantir(10);
+      cur.push(cor + " RG " + esp + " w " + MARGEM + " " + (y + 3).toFixed(2) + " m " +
+               (LARG - MARGEM) + " " + (y + 3).toFixed(2) + " l S");
+      y -= 10;
+    }
+    function espaco(v) { y -= v; }
+
+    novaPagina();
+
+    /* cabeçalho */
+    texto("Ficha de Check-in", 20, true, "0.118 0.059 0.098");
+    texto(nomeCasa, 11.5, false, "0.361 0.290 0.345");
+    espaco(2);
+    regua("0.792 0.365 0.588", 1.4);
+    texto("Preenchida em " + new Date().toLocaleString("pt-BR"), 8.8, false, "0.498 0.427 0.482");
+    espaco(6);
+
+    function bloco(titulo, itens) {
+      garantir(40);
+      texto(titulo, 11.5, true, "0.118 0.059 0.098");
+      regua("0.839 0.757 0.816", 0.7);
+      espaco(3);
+      itens.forEach(function (it) {
+        if (it.indexOf("\u2022 ") === 0) texto(it, 10.4, false, "0.247 0.169 0.227", 12);
+        else texto(it, 10.4, false, "0.247 0.169 0.227");
       });
-      h.push('</ul></div>');
+      espaco(10);
     }
-    if (val("obs")) {
-      h.push('<div class="bloco-rel"><h2>Observações</h2><div class="linha-rel">' +
-        esc(val("obs")).replace(/\n/g, "<br>") + '</div></div>');
+
+    bloco("Hóspede responsável", [
+      "Nome: " + (val("nome") || "—"),
+      "Documento: " + (val("documento") || "—")
+    ].concat(val("telefone") ? ["Telefone: " + val("telefone")] : [])
+     .concat(val("cidade") ? ["Origem: " + val("cidade")] : []));
+
+    bloco("Estadia", [
+      "Entrada: " + (dataBR(val("checkin")) || "—"),
+      "Saída: " + (dataBR(val("checkout")) || "—"),
+      "Total de hóspedes: " + (val("qtd") || "—")
+    ]);
+
+    var lin = val("acompanhantes").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (lin.length) bloco("Demais hóspedes", lin.map(function (l) { return "\u2022 " + l; }));
+
+    var vs = coletarVeiculos();
+    if (vs.length) bloco("Veículo(s)", vs.map(function (v) {
+      return "\u2022 Condutor: " + (v.condutor || "—") + "  ·  Placa/modelo: " + (v.placa || "—");
+    }));
+
+    if (val("obs")) bloco("Observações", val("obs").split(/\r?\n/));
+
+    bloco("Ao sair", [
+      "\u2022 Recolha o lixo e leve até as lixeiras do condomínio.",
+      "\u2022 Limpe a churrasqueira, recolhendo carvão e cinzas.",
+      "\u2022 Desligue luzes e eletrônicos (deixe geladeira, internet e câmeras).",
+      "\u2022 Tranque todas as portas e janelas.",
+      "\u2022 Devolva a chave ao cofre e gire os números.",
+      "\u2022 Confirme a saída pelo chat do Airbnb."
+    ]);
+
+    /* rodapé de cada página */
+    paginas.forEach(function (pg, i) {
+      pg.push("BT /F1 8.2 Tf 0.498 0.427 0.482 rg 1 0 0 1 " + MARGEM + " " +
+              (MARGEM - 14) + " Tm (" + pdfStr(nomeCasa + "  ·  Guia do Hóspede") + ") Tj ET");
+      pg.push("BT /F1 8.2 Tf 0.498 0.427 0.482 rg 1 0 0 1 " +
+              (LARG - MARGEM - 22) + " " + (MARGEM - 14) + " Tm (" + (i + 1) + "/" +
+              paginas.length + ") Tj ET");
+    });
+
+    /* monta o arquivo — números de objeto alinhados com os índices */
+    var objs = [];
+    var CATALOGO = 1, PAGINAS = 2;
+    objs[CATALOGO - 1] = "<< /Type /Catalog /Pages " + PAGINAS + " 0 R >>";
+    objs[PAGINAS - 1] = "";                       /* preenchido no fim */
+    function obj(str) { objs.push(str); return objs.length; }
+    var fontR = obj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    var fontB = obj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+
+    var kids = [];
+    paginas.forEach(function (pg) {
+      var conteudo = pg.join("\n");
+      var cId = obj("<< /Length " + conteudo.length + " >>\nstream\n" + conteudo + "\nendstream");
+      var pId = obj("<< /Type /Page /Parent " + PAGINAS + " 0 R /MediaBox [0 0 " +
+        LARG.toFixed(2) + " " + ALT.toFixed(2) + "] /Resources << /Font << /F1 " + fontR +
+        " 0 R /F2 " + fontB + " 0 R >> >> /Contents " + cId + " 0 R >>");
+      kids.push(pId + " 0 R");
+    });
+    objs[PAGINAS - 1] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + kids.length + " >>";
+
+    var out = "%PDF-1.4\n";
+    var offsets = [];
+    for (var i = 0; i < objs.length; i++) {
+      offsets.push(out.length);
+      out += (i + 1) + " 0 obj\n" + objs[i] + "\nendobj\n";
     }
-    h.push('<div class="rel-rodape">Documento gerado pelo Guia do Hóspede' +
-      (CONFIG.casa ? " — " + esc(CONFIG.casa) : "") + ".</div>");
-    el("relatorio").innerHTML = h.join("");
+    var xref = out.length;
+    out += "xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n";
+    for (var k = 0; k < offsets.length; k++) {
+      out += String(offsets[k]).padStart(10, "0") + " 00000 n \n";
+    }
+    out += "trailer\n<< /Size " + (objs.length + 1) + " /Root " + CATALOGO + " 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+    return out;
   }
 
   function gerarPdf() {
     if (!validar()) return;
-    montarRelatorio();
     salvarCampos();
-    toast("Abrindo a janela para salvar…");
-    setTimeout(function () { window.print(); }, 350);
+    try {
+      var bytes = montarPdfBytes();
+      var buf = new Uint8Array(bytes.length);
+      for (var i = 0; i < bytes.length; i++) buf[i] = bytes.charCodeAt(i) & 0xff;
+      var blob = new Blob([buf], { type: "application/pdf" });
+      var nome = "Ficha-de-checkin-" + (CONFIG.casa || "hospede")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".pdf";
+      if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+        window.navigator.msSaveOrOpenBlob(blob, nome);
+      } else {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = nome; a.rel = "noopener";
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 4000);
+      }
+      toast("PDF pronto: " + nome);
+    } catch (e) {
+      toast("Não consegui gerar o PDF. Use \\u201CCopiar dados\\u201D.");
+    }
   }
 
   function textoPlano() {
