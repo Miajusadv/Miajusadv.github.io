@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planner de Estudos · Marcela Melo</title>
+<meta name="theme-color" content="#B4246F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B4246F'/%3E%3Cpath d='M20 46V18l12 14 12-14v28' stroke='%23fff' stroke-width='5' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiUGxhbm5lciBkZSBFc3R1ZG9zIiwic2hvcnRfbmFtZSI6IlBsYW5uZXIiLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI0ZCRjRGOCIsInRoZW1lX2NvbG9yIjoiI0I0MjQ2RiJ9">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#FBF4F8;--surface:#FFFFFF;--surface2:#F7ECF3;--text:#1B1120;--muted:#55465A;
+  --line:#EBD9E4;--rosa:#B4246F;--lilas:#6C3FA8;--teal:#12726B;--gold:#8A6A24;
+  --grad:linear-gradient(135deg,#B4246F 0%,#6C3FA8 100%);
+  --shadow:0 10px 30px rgba(27,17,32,.09);--r:18px;--r2:14px;
+  color-scheme:light;
+}
+html.escuro{
+  --bg:#0C0B0F;--surface:#17161C;--surface2:#201E27;--text:#F5F2F7;--muted:#B3AABE;
+  --line:#2C2936;--rosa:#F07CBE;--lilas:#B98CE8;--teal:#5FC9C0;--gold:#E0BE7A;
+  --grad:linear-gradient(135deg,#8E2F72 0%,#4B2A7A 100%);
+  --shadow:0 12px 34px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--rosa)}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+.rail{
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;
+  padding:20px 14px;border-right:1px solid var(--line);background:var(--surface);
+}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 16px}
+.brand .logo{
+  width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:16px;letter-spacing:-.04em;
+  box-shadow:0 6px 14px rgba(180,36,111,.32);flex:none
+}
+.brand b{display:block;font-size:15px;letter-spacing:-.02em}
+.brand span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+nav#nav{display:flex;flex-direction:column;gap:3px;overflow:auto;padding-bottom:8px}
+nav#nav button{
+  display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;border:0;border-radius:12px;
+  background:transparent;color:var(--muted);cursor:pointer;font-size:14px;text-align:left;
+  transition:background .15s,color .15s;position:relative
+}
+nav#nav button svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav#nav button:hover{background:var(--surface2);color:var(--text)}
+nav#nav button.on{background:var(--surface2);color:var(--rosa);font-weight:600}
+nav#nav button.on::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--rosa)}
+.nmini{display:none}
+.railfoot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.mini{display:flex;gap:8px}
+.mini div{flex:1;background:var(--surface2);border-radius:12px;padding:8px 10px}
+.mini small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mini b{font-size:15px}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:22px 30px 0;position:sticky;top:0;z-index:20;
+  background:linear-gradient(var(--bg) 72%,transparent);
+}
+.topbar h1{font-size:23px}
+.topbar .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.tactions{display:flex;gap:8px;flex-wrap:wrap}
+#view{padding:20px 30px 60px;max-width:1220px;width:100%}
+
+/* ---------- componentes ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card.pad0{padding:0;overflow:hidden}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.row.wrap{flex-wrap:wrap}
+.sp{flex:1}
+.sec{margin-bottom:16px}
+.sec>h2{font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sec>h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--rosa)}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+.kpi .n{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:4px}
+.kpi .h{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);cursor:pointer;font-size:13.5px;font-weight:500;
+  transition:transform .12s,filter .15s,background .15s;text-decoration:none
+}
+.btn:hover{background:var(--surface2)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--grad);color:#fff;border:0;box-shadow:0 6px 16px rgba(108,63,168,.28)}
+.btn.primary:hover{filter:brightness(1.07);background:var(--grad)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:10px}
+.btn.danger{color:#B42318;border-color:rgba(180,35,24,.35)}
+html.escuro .btn.danger{color:#FF8A80}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.icobtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.icobtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.in{
+  width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface2);color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s
+}
+.in:focus{border-color:var(--rosa);box-shadow:0 0 0 3px rgba(180,36,111,.16)}
+html.escuro .in:focus{box-shadow:0 0 0 3px rgba(240,124,190,.22)}
+label.f{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;letter-spacing:.01em}
+.field{margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;
+  background:var(--surface2);font-size:11.5px;font-weight:600;letter-spacing:.01em;
+  border:1px solid transparent
+}
+.chip .cd{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;border-radius:22px;padding:24px 26px;color:#fff;background:var(--grad);
+  display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  box-shadow:0 16px 40px rgba(108,63,168,.3);overflow:hidden
+}
+.hero::after{
+  content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border-radius:50%;
+  background:rgba(255,255,255,.09)
+}
+.hero::before{
+  content:"";position:absolute;right:60px;bottom:-100px;width:180px;height:180px;border-radius:50%;
+  background:rgba(255,255,255,.07)
+}
+.hero h2{font-size:25px;margin-bottom:4px}
+.hero p{font-size:13.5px;color:rgba(255,255,255,.9)}
+.hero .hstats{display:flex;gap:26px;margin-top:16px;flex-wrap:wrap}
+.hero .hstats div b{font-size:19px;display:block;letter-spacing:-.02em}
+.hero .hstats div span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.82)}
+.ringbox{position:relative;width:150px;height:150px;flex:none;z-index:1}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringbox .c b{font-size:24px;letter-spacing:-.03em;display:block}
+.ringbox .c span{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:rgba(255,255,255,.85)}
+
+/* ---------- barras / gráficos ---------- */
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:8px}
+.bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.bars .b .fill{
+  width:100%;border-radius:7px 7px 4px 4px;background:var(--grad);min-height:3px;
+  transition:height .4s cubic-bezier(.3,1.2,.5,1);position:relative
+}
+.bars .b .fill.zero{background:var(--line)}
+.bars .b .fill:hover::after{
+  content:attr(data-v);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  background:var(--text);color:var(--surface);font-size:10px;padding:2px 6px;border-radius:6px;white-space:nowrap
+}
+.bars .b span{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.legend{display:flex;flex-direction:column;gap:8px}
+.legend .li{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.legend .li .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.legend .li b{margin-left:auto;font-variant-numeric:tabular-nums}
+.heat{display:flex;gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat .col{display:flex;flex-direction:column;gap:3px}
+.heat .cell{width:13px;height:13px;border-radius:3.5px;background:var(--surface2)}
+.heat .cell[data-l="1"]{background:rgba(180,36,111,.25)}
+.heat .cell[data-l="2"]{background:rgba(180,36,111,.45)}
+.heat .cell[data-l="3"]{background:rgba(180,36,111,.68)}
+.heat .cell[data-l="4"]{background:var(--rosa)}
+html.escuro .heat .cell[data-l="1"]{background:rgba(240,124,190,.22)}
+html.escuro .heat .cell[data-l="2"]{background:rgba(240,124,190,.4)}
+html.escuro .heat .cell[data-l="3"]{background:rgba(240,124,190,.62)}
+html.escuro .heat .cell[data-l="4"]{background:var(--rosa)}
+.fig{width:100%;height:auto;display:block;overflow:visible}
+.fig text{font-family:inherit;fill:var(--muted);font-size:8.5px}
+.fig .ax{stroke:var(--line);stroke-width:1}
+.fig .lbl{fill:var(--text);font-weight:600}
+.figcap{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* ---------- pomodoro ---------- */
+.pomo{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.pomo .dial{position:relative;width:250px;height:250px;flex:none}
+.pomo .dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pomo .dial .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2px}
+.pomo .dial .t{font-size:52px;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1}
+.pomo .dial .m{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:600}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:background .2s}
+.dots i.on{background:var(--rosa)}
+.modes{display:inline-flex;background:var(--surface2);padding:4px;border-radius:12px;gap:2px}
+.modes button{border:0;background:transparent;padding:7px 15px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.modes button.on{background:var(--surface);color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+
+/* ---------- cronograma ---------- */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.daycol{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:11px;min-height:190px;display:flex;flex-direction:column;gap:8px}
+.daycol.hj{border-color:var(--rosa);box-shadow:0 0 0 3px rgba(180,36,111,.13)}
+.daycol .dh{display:flex;align-items:baseline;justify-content:space-between}
+.daycol .dh b{font-size:12.5px}
+.daycol .dh span{font-size:10.5px;color:var(--muted)}
+.blk{
+  border-radius:10px;padding:7px 9px;font-size:11.5px;line-height:1.35;cursor:pointer;
+  border-left:3px solid currentColor;background:var(--surface2);transition:transform .12s
+}
+.blk:hover{transform:translateY(-1px)}
+.blk b{display:block;font-size:11.5px;color:var(--text)}
+.blk span{color:var(--muted);font-size:10.5px}
+.emptyhint{border:1px dashed var(--line);border-radius:10px;padding:14px 8px;text-align:center;font-size:11px;color:var(--muted);margin-top:auto}
+
+/* ---------- flashcards ---------- */
+.deckrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.deckrow:last-child{border-bottom:0}
+.fccard{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;min-height:270px;
+  display:grid;place-items:center;text-align:center;padding:34px;cursor:pointer;position:relative;
+  box-shadow:var(--shadow)
+}
+.fccard .frente{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.35;max-width:680px}
+.fccard .verso{font-size:16px;line-height:1.6;max-width:680px;color:var(--text)}
+.fccard .hint{position:absolute;bottom:14px;left:0;right:0;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.ratebtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.ratebtns .btn{justify-content:center;padding:13px}
+.fcbar{height:6px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.fcbar i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .3s}
+
+/* ---------- resumos ---------- */
+.notegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:15px;cursor:pointer;transition:transform .12s,box-shadow .15s;display:flex;flex-direction:column;gap:8px;min-height:140px}
+.note:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.note h4{font-size:14px}
+.note .prev{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.note .meta{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--muted)}
+
+/* editor */
+.editor{background:#fff;color:#1B1120;border-radius:14px;padding:22px 26px;min-height:320px;outline:none;font-size:15px;line-height:1.7}
+.editor:focus{box-shadow:inset 0 0 0 2px rgba(180,36,111,.25)}
+.editor h2{font-size:20px;margin:12px 0 6px}
+.editor h3{font-size:16px;margin:10px 0 4px}
+.editor ul,.editor ol{margin:6px 0 6px 22px;padding:0}
+.editor blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid #B4246F;color:#55465A;background:#FBF4F8}
+.editor table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}
+.editor td,.editor th{border:1px solid #EBD9E4;padding:6px 8px}
+.toolbar{display:flex;gap:3px;flex-wrap:wrap;padding:7px;background:var(--surface2);border-radius:12px;margin-bottom:10px}
+.toolbar button{border:0;background:transparent;width:31px;height:31px;border-radius:8px;cursor:pointer;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--text)}
+.toolbar button:hover{background:var(--surface)}
+.toolbar .sep{width:1px;background:var(--line);margin:4px 4px}
+
+/* ---------- modal / toast ---------- */
+.ovl{position:fixed;inset:0;background:rgba(15,8,18,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px;z-index:100;overflow:auto}
+.mdl{background:var(--surface);border-radius:20px;padding:22px;width:min(560px,100%);box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:90vh;overflow:auto}
+.mdl.wide{width:min(820px,100%)}
+.mdl h3{font-size:18px;margin-bottom:4px}
+.mdl .mh{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.mdl .mf{display:flex;gap:9px;justify-content:flex-end;margin-top:16px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140%);background:var(--text);color:var(--surface);padding:11px 20px;border-radius:12px;font-size:13px;z-index:200;transition:transform .35s cubic-bezier(.3,1.4,.5,1);box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw}
+#toast.on{transform:translate(-50%,0)}
+
+/* ---------- ajustes ---------- */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0}
+.setrow .d{font-size:13px}
+.setrow .d small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.sw{width:46px;height:26px;border-radius:99px;background:var(--line);border:0;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw.on{background:var(--rosa)}
+.sw.on::after{transform:translateX(20px)}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1080px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .rail{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;padding:7px 8px;border-right:0;border-top:1px solid var(--line);z-index:60;background:var(--surface);box-shadow:0 -6px 20px rgba(0,0,0,.07)}
+  .brand,.railfoot{display:none!important}
+  nav#nav{flex-direction:row;gap:2px;width:100%;justify-content:space-between;overflow-x:auto;padding:0}
+  nav#nav button{flex-direction:column;gap:3px;padding:6px 1px;font-size:8.6px;font-weight:600;letter-spacing:-.01em;border-radius:10px;flex:1 1 0;min-width:0;text-align:center;align-items:center;white-space:nowrap;overflow:hidden}
+  nav#nav button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  nav#nav button.on::before{display:none}
+  nav#nav button svg{width:19px;height:19px}
+  .nfull{display:none!important}
+  .nmini{display:block!important}
+  .topbar{padding:16px 16px 0}
+  .topbar h1{font-size:20px}
+  #view{padding:16px 16px 90px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .week{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+  .hero{padding:20px;gap:16px}
+  .hero h2{font-size:21px}
+  .ringbox{width:110px;height:110px}
+  .pomo .dial{width:190px;height:190px}
+  .pomo .dial .t{font-size:40px}
+  .fccard{min-height:220px;padding:24px}
+  .fccard .frente{font-size:18px}
+  .ratebtns{grid-template-columns:1fr;gap:8px}
+  .bars{height:120px}
+}
+@media print{
+  .rail,.topbar,.btn,.icobtn{display:none!important}
+  .app{grid-template-columns:1fr}
+  .card{box-shadow:none;break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="logo">PE</div>
+      <div><b>Planner de Estudos</b><span>foco · revisão · constância</span></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="railfoot">
+      <div class="mini">
+        <div><small>Semana</small><b id="mfSem">0h</b></div>
+        <div><small>Revisões</small><b id="mfRev">0</b></div>
+      </div>
+      <button class="icobtn" data-act="tema" title="Trocar tema" aria-label="Trocar tema">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="tbTitle">Hoje</h1>
+        <div class="sub" id="tbSub"></div>
+      </div>
+      <div class="tactions" id="tbActions"></div>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<div id="modalRoot"></div>
+<div id="toast"></div>
+<script>
+/* ============ Planner de Estudos — motor ============ */
+const K = 'planner-estudos-v1';
+const DIAS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const PALETA = ['#B4246F','#6C3FA8','#12726B','#8A6A24','#2F6FB5','#C2410C','#6D28D9','#0F766E'];
+
+const uid = () => Math.random().toString(36).slice(2, 9);
+const pad = n => String(n).padStart(2, '0');
+const keyD = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const hoje = () => keyD(new Date());
+const addD = (n, base) => { const d = base ? new Date(base) : new Date(); d.setDate(d.getDate() + n); return d; };
+const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const diaSem = s => DIAS[dt(s).getDay()];
+const linda = s => { const d = dt(s); return d.getDate() + ' ' + MESES[d.getMonth()]; };
+const hm = m => m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? pad(m % 60) : '') : (m | 0) + 'min';
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- estado ---------- */
+function seed() {
+  const h = hoje();
+  const mats = [
+    { id: 'm1', nome: 'Direito das Sucessões', cor: PALETA[0], meta: 180 },
+    { id: 'm2', nome: 'Direito Civil', cor: PALETA[1], meta: 150 },
+    { id: 'm3', nome: 'Processo Civil', cor: PALETA[2], meta: 120 }
+  ];
+  const decks = [{
+    id: 'd1', mat: 'm1', nome: 'Sucessões · conceitos', demo: 1, cards: [
+      { id: uid(), f: 'O que é a legítima?', v: 'É a parte do patrimônio que a lei reserva necessariamente aos herdeiros necessários — metade dos bens do testador (CC, art. 1.846).', nivel: 0, prox: h, dia: h },
+      { id: uid(), f: 'Quem são os herdeiros necessários?', v: 'Descendentes, ascendentes e cônjuge/companheiro (CC, art. 1.845).', nivel: 0, prox: h, dia: h },
+      { id: uid(), f: 'Quando o inventário pode ser extrajudicial?', v: 'Partes capazes e concordes, por escritura pública em cartório de notas (CPC, art. 610), observados os requisitos da Res. CNJ 571/2024.', nivel: 0, prox: h, dia: h }
+    ]
+  }];
+  const blocos = [
+    { id: uid(), dia: h, ini: '19:00', dur: 50, mat: 'm1', ass: 'Inventário extrajudicial — requisitos', feito: false, demo: 1 },
+    { id: uid(), dia: h, ini: '20:00', dur: 25, mat: 'm2', ass: 'Revisar flashcards', feito: false, demo: 1 }
+  ];
+  const sessoes = [];
+  for (let i = 1; i <= 9; i++) {
+    const d = addD(-i);
+    const k = keyD(d);
+    if (d.getDay() === 0 && i > 5) continue;
+    sessoes.push({ id: uid(), dia: k, ts: d.getTime(), min: 50 + ((i * 17) % 70), mat: mats[i % 3].id, modo: 'pomodoro', demo: 1 });
+    if (i % 2 === 0) sessoes.push({ id: uid(), dia: k, ts: d.getTime(), min: 40, mat: mats[(i + 1) % 3].id, modo: 'livre', demo: 1 });
+  }
+  return {
+    cfg: { nome: 'Marcela Melo', metaDia: 120, pomo: { foco: 25, curto: 5, longo: 15, ciclo: 4 }, tema: 'claro', seed: true },
+    materias: mats, blocos, decks, sessoes,
+    notas: [{
+      id: uid(), demo: 1, titulo: 'Inventário extrajudicial — pontos de prova', pasta: 'Direito das Sucessões',
+      mat: 'm1', upd: Date.now(),
+      html: '<h2>Inventário extrajudicial</h2><p>Requisitos que costumam cair em prova e na banca:</p><ul><li>Partes <b>capazes</b> e <b>concordes</b>;</li><li>Advogado comum ou assistência de cada parte;</li><li>Escritura pública — competência do cartório de notas;</li><li>Existência de testamento, cônjuge/companheiro e incapaz: ver Res. CNJ 571/2024.</li></ul><blockquote>Pegadinha clássica: não é a via judicial que define a competência — é a capacidade e o consenso das partes.</blockquote>'
+    }]
+  };
+}
+
+let S = null;
+let POM = { modo: 'foco', end: 0, restante: 0, rodando: false, mat: null, ciclo: 0 };
+
+function load() {
+  try { const raw = localStorage.getItem(K); S = raw ? JSON.parse(raw) : seed(); } catch (e) { S = seed(); }
+  S = Object.assign(seedDefault(), S || {});
+  if (!S.cfg.pomo) S.cfg.pomo = { foco: 25, curto: 5, longo: 15, ciclo: 4 };
+}
+function seedDefault() {
+  return { cfg: { nome: '', metaDia: 120, pomo: { foco: 25, curto: 5, longo: 15, ciclo: 4 }, tema: 'claro' }, materias: [], blocos: [], decks: [], sessoes: [], notas: [] };
+}
+function save() { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { toast('Não foi possível salvar'); } }
+
+const mat = id => S.materias.find(m => m.id === id);
+const corDe = id => (mat(id) || {}).cor || PALETA[5];
+const nomeDe = id => (mat(id) || {}).nome || 'Geral';
+
+/* ---------- tempo ---------- */
+function minDia(k) { return S.sessoes.filter(s => s.dia === k).reduce((a, s) => a + (+s.min || 0), 0); }
+function semanaInicio(base) {
+  const d = base ? new Date(base) : new Date();
+  const w = d.getDay(); // 0 dom
+  const off = w === 0 ? -6 : 1 - w;
+  d.setDate(d.getDate() + off); d.setHours(0, 0, 0, 0); return d;
+}
+function minSemana() {
+  const ini = semanaInicio(), out = [];
+  for (let i = 0; i < 7; i++) { const d = addD(i, ini); out.push({ k: keyD(d), d, min: minDia(keyD(d)) }); }
+  return out;
+}
+function totalSemana() { return minSemana().reduce((a, x) => a + x.min, 0); }
+function streak() {
+  let n = 0, d = new Date();
+  if (minDia(keyD(d)) === 0) d = addD(-1);
+  for (let i = 0; i < 400; i++) {
+    if (minDia(keyD(d)) > 0) { n++; d = addD(-1, d); } else break;
+  }
+  return n;
+}
+function revisoesPend() { return S.decks.reduce((a, d) => a + d.cards.filter(c => c.prox <= hoje()).length, 0); }
+function blocosHoje() { return S.blocos.filter(b => b.dia === hoje()).sort((a, b) => a.ini.localeCompare(b.ini)); }
+
+/* ---------- ui base ---------- */
+function toast(t) {
+  const el = document.getElementById('toast');
+  el.textContent = t; el.classList.add('on');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2600);
+}
+function modal(html, wide) {
+  const r = document.getElementById('modalRoot');
+  r.innerHTML = '<div class="ovl" data-ovl="1"><div class="mdl' + (wide ? ' wide' : '') + '">' + html + '</div></div>';
+  document.body.style.overflow = 'hidden';
+}
+function fecharMdl() { document.getElementById('modalRoot').innerHTML = ''; document.body.style.overflow = ''; }
+
+/* ---------- figuras ---------- */
+function ringSVG(pct, size, stroke, track) {
+  const r = 50 - stroke / 2 - 1, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
+  return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="' + r + '" fill="none" stroke="' + track + '" stroke-width="' + stroke + '"/>' +
+    '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="' + (stroke > 8 ? 'url(#grRing)' : 'currentColor') + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" style="transition:stroke-dashoffset .7s"/></svg>';
+}
+function barsSVG(dados, alt) {
+  const W = 560, H = alt || 170, pl = 34, pb = 22, pt = 12;
+  const max = Math.max(60, ...dados.map(d => d.min));
+  const step = Math.ceil(max / 60) * 60;
+  const bw = (W - pl - 8) / dados.length;
+  let y = '', grid = '';
+  for (let i = 0; i <= 3; i++) {
+    const v = step * i / 3, yy = H - pb - (H - pb - pt) * (v / step);
+    grid += '<line class="ax" x1="' + pl + '" x2="' + (W - 4) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke-dasharray="' + (i ? '3 4' : '0') + '"/>';
+    grid += '<text x="' + (pl - 6) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end">' + Math.round(v / 60) + 'h</text>';
+  }
+  dados.forEach((d, i) => {
+    const h = (H - pb - pt) * (d.min / step);
+    const x = pl + bw * i + bw * 0.2, w = bw * 0.6, yy = H - pb - h;
+    y += '<rect x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(2, h).toFixed(1) + '" rx="4" fill="url(#grBar)" opacity="' + (d.min ? 1 : .28) + '"><title>' + esc(d.lbl) + ': ' + hm(d.min) + '</title></rect>';
+    y += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" class="' + (d.alvo ? 'lbl' : '') + '">' + esc(d.lbl) + '</text>';
+    if (d.min) y += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (yy - 5).toFixed(1) + '" text-anchor="middle" class="lbl">' + Math.round(d.min / 60 * 10) / 10 + 'h</text>';
+  });
+  return '<svg class="fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Horas estudadas por dia">' +
+    '<defs><linearGradient id="grBar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#B4246F"/><stop offset="1" stop-color="#6C3FA8"/></linearGradient>' +
+    '<linearGradient id="grRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F6D6E8"/></linearGradient></defs>' +
+    grid + y + '</svg>';
+}
+function donutSVG(partes, size) {
+  const total = partes.reduce((a, p) => a + p.v, 0);
+  const R = 42, C = 2 * Math.PI * R;
+  let off = 0, segs = '';
+  if (!total) return '<svg class="fig" viewBox="0 0 100 100"><circle cx="50" cy="50" r="' + R + '" fill="none" stroke="var(--line)" stroke-width="14"/></svg>';
+  partes.forEach(p => {
+    const frac = p.v / total, len = C * frac;
+    segs += '<circle cx="50" cy="50" r="' + R + '" fill="none" stroke="' + p.cor + '" stroke-width="14" stroke-dasharray="' + (len - 2).toFixed(1) + ' ' + (C - len + 2).toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '" transform="rotate(-90 50 50)"><title>' + esc(p.nome) + ': ' + hm(p.v) + '</title></circle>';
+    off += len;
+  });
+  return '<svg class="fig" viewBox="0 0 100 100" role="img" aria-label="Distribuição por matéria">' + segs +
+    '<text x="50" y="48" text-anchor="middle" style="font-size:9px;font-weight:700;fill:var(--text)">' + hm(total) + '</text>' +
+    '<text x="50" y="58" text-anchor="middle" style="font-size:5.5px;letter-spacing:.08em">TOTAL</text></svg>';
+}
+function curvaSVG() {
+  // curva do esquecimento + revisões (ilustrativa)
+  const W = 560, H = 175, pl = 30, pb = 26, pt = 14;
+  const pts = [[0, 96], [1, 62], [2, 47], [3, 39], [4, 34], [5, 31], [6, 29], [7, 28]];
+  const px = t => pl + (W - pl - 14) * (t / 7);
+  const py = v => pt + (H - pt - pb) * (1 - v / 100);
+  let path = 'M';
+  for (let t = 0; t <= 7; t += 0.12) {
+    const v = 96 * Math.pow(0.72, t) + 26 * (1 - Math.pow(0.72, t));
+    path += (t ? ' L' : '') + px(t).toFixed(1) + ' ' + py(v).toFixed(1);
+  }
+  let g = '<line class="ax" x1="' + pl + '" x2="' + (W - 6) + '" y1="' + (H - pb) + '" y2="' + (H - pb) + '"/>';
+  g += '<line class="ax" x1="' + pl + '" x2="' + pl + '" y1="' + pt + '" y2="' + (H - pb) + '"/>';
+  [0, 1, 2, 3, 4, 5, 6, 7].forEach(t => { g += '<text x="' + px(t) + '" y="' + (H - 8) + '" text-anchor="middle">' + (t ? 'D' + t : 'hoje') + '</text>'; });
+  // marcas de revisão
+  let mk = '';
+  [1, 3, 7].forEach((d, i) => {
+    const v = 96 * Math.pow(0.72, d) + 26 * (1 - Math.pow(0.72, d)) + 6;
+    mk += '<circle cx="' + px(d).toFixed(1) + '" cy="' + py(v).toFixed(1) + '" r="5.5" fill="none" stroke="#12726B" stroke-width="2"/>';
+    mk += '<text x="' + px(d).toFixed(1) + '" y="' + (py(v) - 11).toFixed(1) + '" text-anchor="middle" style="fill:#12726B;font-weight:700;font-size:8px">revisão ' + (i + 1) + '</text>';
+  });
+  return '<svg class="fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Curva do esquecimento e pontos de revisão">' +
+    '<defs><linearGradient id="grArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4246F" stop-opacity=".28"/><stop offset="1" stop-color="#B4246F" stop-opacity="0"/></linearGradient></defs>' +
+    g + '<path d="' + path + ' L' + px(7) + ' ' + (H - pb) + ' L' + pl + ' ' + (H - pb) + ' Z" fill="url(#grArea)"/>' +
+    '<path d="' + path + '" fill="none" stroke="#6C3FA8" stroke-width="2.4" stroke-linecap="round"/>' + mk + '</svg>';
+}
+function cicloSVG() {
+  const passos = [['1', 'Aprender', '#B4246F'], ['2', 'Praticar', '#6C3FA8'], ['3', 'Revisar', '#12726B'], ['4', 'Ensinar', '#8A6A24']];
+  let s = '<svg class="fig" viewBox="0 0 360 130" role="img" aria-label="Ciclo de estudo em quatro etapas">';
+  s += '<defs><marker id="arw" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="var(--muted)"/></marker></defs>';
+  s += '<path d="M60 108 Q180 140 300 108" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arw)" opacity=".6"/>';
+  passos.forEach((p, i) => {
+    const x = 18 + i * 86;
+    s += '<rect x="' + x + '" y="14" width="78" height="70" rx="14" fill="' + p[2] + '" opacity=".12"/>';
+    s += '<circle cx="' + (x + 16) + '" cy="32" r="9" fill="' + p[2] + '"/>';
+    s += '<text x="' + (x + 16) + '" y="35" text-anchor="middle" style="fill:#fff;font-size:9px;font-weight:700">' + p[0] + '</text>';
+    s += '<text x="' + (x + 39) + '" y="52" text-anchor="middle" class="lbl" style="font-size:10.5px">' + p[1] + '</text>';
+    s += '<text x="' + (x + 39) + '" y="68" text-anchor="middle" style="font-size:7.5px">' + ['ler e marcar', 'questões', 'flashcards', 'explicar em voz alta'][i] + '</text>';
+  });
+  return s + '</svg>';
+}
+
+/* ---------- navegação ---------- */
+const NAV = [
+  ['hoje', 'Hoje', '<path d="M4 7h16M4 12h16M4 17h10"/>'],
+  ['crono', 'Cronograma', '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/>'],
+  ['pomo', 'Pomodoro', '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>'],
+  ['cards', 'Flashcards', '<rect x="3" y="6" width="13" height="14" rx="2.5"/><path d="M7 3h11a2 2 0 0 1 2 2v10"/>'],
+  ['notas', 'Resumos', '<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>'],
+  ['prog', 'Progresso', '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'],
+  ['ferr', 'Ferramentas', '<path d="M14.5 6.5a4 4 0 0 1-5.4 5.4L5 16a2 2 0 1 1-2.8-2.8l4.1-4.1A4 4 0 0 1 11.7 4l-2.2 2.2 2.3 2.3L14 6z"/><path d="M14 14l6 6"/>'],
+  ['cfg', 'Ajustes', '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>']
+];
+let VISTA = 'hoje';
+const SUB = { hoje: 'Plano do dia', crono: 'Planejamento da semana', pomo: 'Foco cronometrado', cards: 'Revisão espaçada', notas: 'Seus resumos', prog: 'Como você está indo', ferr: 'Calculadoras e simuladores', cfg: 'Preferências e dados' };
+
+function renderNav() {
+  const MINI = { crono: 'Plano', pomo: 'Foco', cards: 'Cartões', ferr: 'Extras', cfg: 'Ajustes', prog: 'Evolução', notas: 'Resumos', hoje: 'Hoje' };
+  document.getElementById('nav').innerHTML = NAV.map(n =>
+    '<button data-nav="' + n[0] + '" class="' + (VISTA === n[0] ? 'on' : '') + '" aria-label="' + n[1] + '"><svg viewBox="0 0 24 24">' + n[2] + '</svg>' +
+    '<span class="nfull">' + n[1] + '</span><span class="nmini">' + (MINI[n[0]] || n[1]) + '</span></button>').join('');
+}
+function render() {
+  const v = VIEWS[VISTA] ? VIEWS[VISTA]() : VIEWS.hoje();
+  document.getElementById('tbTitle').textContent = v.titulo;
+  document.getElementById('tbSub').textContent = v.sub;
+  document.getElementById('tbActions').innerHTML = v.acoes || '';
+  document.getElementById('view').innerHTML = v.html;
+  renderNav();
+  document.getElementById('mfSem').textContent = hm(totalSemana());
+  document.getElementById('mfRev').textContent = revisoesPend();
+  document.documentElement.className = S.cfg.tema === 'escuro' ? 'escuro' : 'claro';
+  const mt = document.querySelector('meta[name="theme-color"]');
+  if (mt) mt.setAttribute('content', S.cfg.tema === 'escuro' ? '#0C0B0F' : '#B4246F');
+  if (VISTA === 'pomo') pintarPomo();
+}
+
+/* ---------- VIEWS ---------- */
+const VIEWS = {};
+
+VIEWS.hoje = function () {
+  const h = hoje(), bs = blocosHoje();
+  const mins = minDia(h), meta = +S.cfg.metaDia || 120;
+  const pct = Math.min(1, mins / meta);
+  const sem = totalSemana(), metaSem = meta * 7;
+  const feitos = bs.filter(b => b.feito).length;
+  const rev = revisoesPend();
+  const hh = new Date().getHours();
+  const saud = hh < 12 ? 'Bom dia' : hh < 18 ? 'Boa tarde' : 'Boa noite';
+  const primeiro = (S.cfg.nome || '').split(' ')[0];
+
+  let lista = bs.length ? bs.map(b => {
+    const c = corDe(b.mat);
+    return '<div class="row between" style="padding:11px 0;border-bottom:1px solid var(--line);gap:12px">' +
+      '<div class="row" style="gap:12px;min-width:0">' +
+      '<button class="icobtn" data-act="feito" data-id="' + b.id + '" style="border-color:' + (b.feito ? 'transparent' : 'var(--line)') + ';background:' + (b.feito ? c : 'var(--surface)') + ';color:' + (b.feito ? '#fff' : 'var(--muted)') + '" aria-label="Marcar como concluído">' +
+      (b.feito ? '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>') + '</button>' +
+      '<div style="min-width:0"><div style="font-weight:600;font-size:13.5px;' + (b.feito ? 'text-decoration:line-through;opacity:.55' : '') + '">' + esc(b.ass || nomeDe(b.mat)) + '</div>' +
+      '<div class="tiny muted">' + b.ini + ' · ' + b.dur + ' min · ' + esc(nomeDe(b.mat)) + '</div></div></div>' +
+      '<div class="row" style="gap:6px"><button class="btn sm" data-act="pomoBloco" data-id="' + b.id + '">Focar</button>' +
+      '<button class="icobtn" data-act="delBloco" data-id="' + b.id + '" aria-label="Excluir" style="width:32px;height:32px"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div></div>';
+  }).join('') : '<div class="emptyhint" style="margin-top:4px">Nenhum bloco para hoje. Comece com um de 25 minutos.</div>';
+
+  const recs = [];
+  if (rev) recs.push(['Revisar flashcards', rev + ' cartão(ões) vencido(s) hoje', 'cards']);
+  if (!bs.length) recs.push(['Planejar o dia', 'Crie 2 ou 3 blocos curtos', 'crono']);
+  if (mins < meta) recs.push(['Faltam ' + hm(Math.max(0, meta - mins)), 'Para bater a meta de ' + hm(meta), 'pomo']);
+  if (!recs.length) recs.push(['Meta cumprida', 'Registre um resumo do que estudou', 'notas']);
+
+  return {
+    titulo: 'Hoje', sub: diaSem(h) + ', ' + linda(h) + ' · ' + (S.cfg.nome || ''),
+    acoes: '<button class="btn" data-act="novoBloco"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo bloco</button>' +
+      '<button class="btn primary" data-act="ir" data-v="pomo"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>Estudar agora</button>',
+    html:
+      '<div class="hero sec"><div style="z-index:1"><h2>' + saud + ', ' + esc(primeiro || 'vamos lá') + '.</h2>' +
+      '<p>' + (mins >= meta ? 'Meta do dia batida — ' + hm(mins) + ' de estudo.' : 'Você tem ' + hm(Math.max(0, meta - mins)) + ' para fechar a meta de hoje.') + '</p>' +
+      '<div class="hstats"><div><b>' + hm(mins) + '</b><span>hoje</span></div><div><b>' + streak() + (streak() === 1 ? ' dia' : ' dias') + '</b><span>sequência</span></div>' +
+      '<div><b>' + feitos + '/' + bs.length + '</b><span>blocos</span></div><div><b>' + rev + '</b><span>a revisar</span></div></div></div>' +
+      '<div class="ringbox"><svg viewBox="0 0 100 100"><defs><linearGradient id="grRing2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F6D6E8"/></linearGradient></defs>' +
+      '<circle cx="50" cy="50" r="43" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/>' +
+      '<circle cx="50" cy="50" r="43" fill="none" stroke="url(#grRing2)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (2 * Math.PI * 43).toFixed(1) + '" stroke-dashoffset="' + (2 * Math.PI * 43 * (1 - pct)).toFixed(1) + '" transform="rotate(-90 50 50)"/></svg>' +
+      '<div class="c"><b>' + Math.round(pct * 100) + '%</b><span>da meta</span></div></div></div>' +
+
+      '<div class="grid g3 sec">' +
+      '<div class="card kpi"><div class="n">' + hm(sem) + '</div><div class="l">Esta semana</div><div class="h">meta ' + hm(metaSem) + ' · ' + Math.round(sem / metaSem * 100) + '%</div>' +
+      '<div class="fcbar" style="margin-top:10px"><i style="width:' + Math.min(100, sem / metaSem * 100) + '%"></i></div></div>' +
+      '<div class="card kpi"><div class="n">' + streak() + '</div><div class="l">Dias seguidos</div><div class="h">' + (streak() >= 7 ? 'Constância forte — siga assim' : 'Um dia de cada vez') + '</div></div>' +
+      '<div class="card kpi"><div class="n">' + rev + '</div><div class="l">Revisões pendentes</div><div class="h">' + (rev ? 'Comece pelos vencidos' : 'Nada vencido hoje') + '</div></div>' +
+      '</div>' +
+
+      '<div class="grid g2 sec">' +
+      '<div class="card"><div class="row between" style="margin-bottom:4px"><h2 style="font-size:15px">Blocos de hoje</h2><span class="tiny muted">' + bs.length + ' no total</span></div>' + lista + '</div>' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:10px">Sua semana</h2>' + barsSVG(minSemana().map((d, i) => ({ lbl: DIAS[(i + 1) % 7], min: d.min, alvo: d.k === hoje() })), 170) +
+      '<div class="figcap">Horas por dia nesta semana · a barra destacada é hoje.</div></div>' +
+      '</div>' +
+
+      '<div class="grid g2 sec">' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:12px">Próximos passos</h2>' +
+      recs.map(r => '<div class="row between" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><b style="font-size:13px">' + r[0] + '</b><div class="tiny muted">' + r[1] + '</div></div>' +
+        '<button class="btn sm" data-act="ir" data-v="' + r[2] + '">Abrir</button></div>').join('') + '</div>' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:6px">Do esquecimento à memória</h2>' + curvaSVG() +
+      '<div class="figcap">Sem revisão, a retenção cai rápido nos primeiros dias. Três revisões (D+1, D+3, D+7) sustentam o conteúdo — é a lógica dos flashcards.</div></div>' +
+      '</div>' +
+
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:10px">Ciclo de estudo</h2>' + cicloSVG() +
+      '<div class="figcap">Aprender → praticar → revisar → ensinar. Se um bloco não fecha no dia, recomece o ciclo pelo passo 1 antes de avançar.</div></div>'
+  };
+};
+
+VIEWS.crono = function () {
+  const ini = semanaInicio();
+  let cols = '';
+  for (let i = 0; i < 7; i++) {
+    const d = addD(i, ini), k = keyD(d);
+    const bs = S.blocos.filter(b => b.dia === k).sort((a, b) => a.ini.localeCompare(b.ini));
+    cols += '<div class="daycol ' + (k === hoje() ? 'hj' : '') + '">' +
+      '<div class="dh"><b>' + DIAS[d.getDay()] + '</b><span>' + d.getDate() + '/' + (d.getMonth() + 1) + '</span></div>' +
+      (bs.length ? bs.map(b => {
+        const c = corDe(b.mat);
+        return '<div class="blk" style="color:' + c + (b.feito ? ';opacity:.55' : '') + '" data-act="editBloco" data-id="' + b.id + '"><b style="' + (b.feito ? 'text-decoration:line-through' : '') + '">' + esc(b.ass || nomeDe(b.mat)) + '</b><span>' + b.ini + ' · ' + b.dur + 'min</span></div>';
+      }).join('') : '<div class="emptyhint">—</div>') +
+      '<button class="btn sm" data-act="novoBloco" data-dia="' + k + '" style="margin-top:auto;justify-content:center;width:100%;font-size:11.5px;padding:5px">+ bloco</button>' +
+      '</div>';
+  }
+  const tot = S.blocos.filter(b => { const d = dt(b.dia); return d >= ini && d <= addD(6, ini); }).reduce((a, b) => a + b.dur, 0);
+  return {
+    titulo: 'Cronograma', sub: 'Semana de ' + linda(keyD(ini)) + ' a ' + linda(keyD(addD(6, ini))) + ' · ' + hm(tot) + ' planejados',
+    acoes: '<button class="btn" data-act="semAnt"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Anterior</button>' +
+      '<button class="btn" data-act="semProx">Próxima<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>' +
+      '<button class="btn primary" data-act="novoBloco"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo bloco</button>',
+    html: '<div class="card pad0" style="padding:14px"><div class="week">' + cols + '</div></div>' +
+      '<div class="grid g2 sec" style="margin-top:16px"><div class="card"><h2 style="font-size:15px;margin-bottom:8px">Como usar</h2>' +
+      '<ul class="small muted" style="margin:0;padding-left:18px;line-height:1.75"><li>Blocos de 25 a 50 minutos rendem mais que um turno inteiro de 4 horas.</li><li>Deixe 10 minutos entre eles — o cérebro consolida na pausa.</li><li>Comece o dia pela matéria que você mais evita.</li><li>Clique num bloco para editar, mudar a matéria ou marcar como feito.</li></ul></div>' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:6px">Distribuição por matéria</h2>' + donutSVG(S.materias.map(m => ({ nome: m.nome, cor: m.cor, v: S.blocos.filter(b => b.mat === m.id).reduce((a, b) => a + b.dur, 0) })).filter(p => p.v)) +
+      '<div class="figcap">Minutos planejados por matéria (todos os blocos registrados).</div></div></div>'
+  };
+};
+
+VIEWS.pomo = function () {
+  const p = S.cfg.pomo;
+  const ciclo = POM.ciclo % (p.ciclo || 4);
+  let dots = '';
+  for (let i = 0; i < (p.ciclo || 4); i++) dots += '<i class="' + (i < ciclo ? 'on' : '') + '"></i>';
+  const minMat = POM.mat ? nomeDe(POM.mat) : 'Escolha a matéria';
+  return {
+    titulo: 'Pomodoro', sub: 'Foco de ' + p.foco + ' min · pausa curta ' + p.curto + ' · pausa longa ' + p.longo,
+    acoes: '<button class="btn" data-act="pomoReset">Zerar</button><button class="btn primary" data-act="pomoGo" id="pomoGoBtn">' + (POM.rodando ? 'Pausar' : 'Iniciar') + '</button>',
+    html:
+      '<div class="card sec"><div class="pomo">' +
+      '<div class="dial"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--surface2)" stroke-width="7"/>' +
+      '<circle id="pomoArc" cx="50" cy="50" r="44" fill="none" stroke="var(--rosa)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (2 * Math.PI * 44).toFixed(1) + '" stroke-dashoffset="0" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .9s linear;stroke:url(#grP)"/>' +
+      '<defs><linearGradient id="grP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4246F"/><stop offset="1" stop-color="#6C3FA8"/></linearGradient></defs></svg>' +
+      '<div class="c"><div class="t" id="pomoTime">' + pad(p.foco) + ':00</div><div class="m" id="pomoModo">foco</div></div></div>' +
+      '<div style="flex:1;min-width:250px"><div class="modes" style="margin-bottom:14px">' +
+      ['foco', 'curto', 'longo'].map(m => '<button data-act="modo" data-m="' + m + '" class="' + (POM.modo === m ? 'on' : '') + '">' + (m === 'foco' ? 'Foco' : m === 'curto' ? 'Pausa curta' : 'Pausa longa') + '</button>').join('') + '</div>' +
+      '<div class="field"><label class="f">Matéria</label><select class="in" data-act="pomoMat" data-sel="1">' +
+      '<option value="">— escolher —</option>' + S.materias.map(m => '<option value="' + m.id + '"' + (POM.mat === m.id ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label class="f">Ciclo de hoje</label><div class="dots" style="justify-content:flex-start">' + dots + '</div>' +
+      '<div class="tiny muted" style="margin-top:6px">' + ciclo + ' de ' + (p.ciclo || 4) + ' focos · pausa longa a cada ' + (p.ciclo || 4) + '.</div></div>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-act="pomoFim">Registrar tempo manual</button></div>' +
+      '</div></div></div>' +
+
+      '<div class="grid g2 sec">' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:10px">Hoje</h2>' +
+      '<div class="row" style="gap:22px;flex-wrap:wrap"><div class="kpi"><div class="n">' + hm(minDia(hoje())) + '</div><div class="l">estudados</div></div>' +
+      '<div class="kpi"><div class="n">' + S.sessoes.filter(s => s.dia === hoje()).length + '</div><div class="l">sessões</div></div>' +
+      '<div class="kpi"><div class="n">' + hm(+S.cfg.metaDia - minDia(hoje())) + '</div><div class="l">até a meta</div></div></div></div>' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:10px">Últimas sessões</h2>' +
+      (S.sessoes.slice(-5).reverse().map(s => '<div class="row between" style="padding:7px 0;border-bottom:1px solid var(--line)"><span class="small">' + esc(nomeDe(s.mat)) + ' <span class="tiny muted">· ' + linda(s.dia) + '</span></span><b class="small">' + hm(s.min) + '</b></div>').join('') || '<div class="small muted">Nenhuma sessão registrada.</div>') + '</div>' +
+      '</div>' +
+
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:8px">Regras que fazem o pomodoro funcionar</h2>' +
+      '<div class="grid g3" style="gap:12px">' +
+      [['Uma tarefa por bloco', 'Escolha UMA coisa antes de apertar iniciar. Celular fora do alcance.'], ['Pausa é pausa', 'Levante, beba água, olhe longe. Não abra rede social — ela engole a pausa.'], ['Anote a interrupção', 'Se uma ideia surgir, escreva numa folha e volte. Não troque de tarefa.']]
+        .map(x => '<div style="background:var(--surface2);border-radius:14px;padding:13px"><b style="font-size:12.5px">' + x[0] + '</b><p class="tiny muted" style="margin-top:5px;line-height:1.5">' + x[1] + '</p></div>').join('') + '</div></div>'
+  };
+};
+
+VIEWS.cards = function () {
+  const rev = revisoesPend();
+  const decks = S.decks.map(d => {
+    const due = d.cards.filter(c => c.prox <= hoje()).length;
+    const c = corDe(d.mat);
+    return '<div class="deckrow"><span class="chip" style="color:' + c + ';background:' + c + '1f"><span class="cd"></span>' + esc(nomeDe(d.mat)) + '</span>' +
+      '<div style="flex:1;min-width:0"><b style="font-size:13.5px">' + esc(d.nome) + '</b><div class="tiny muted">' + d.cards.length + ' cartões · ' + due + ' para hoje</div></div>' +
+      '<button class="btn sm ' + (due ? 'primary' : '') + '" data-act="estudarDeck" data-id="' + d.id + '">' + (due ? 'Revisar ' + due : 'Estudar') + '</button>' +
+      '<button class="icobtn" data-act="delDeck" data-id="' + d.id + '" aria-label="Excluir deck" style="width:32px;height:32px"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>';
+  }).join('');
+  const totalCards = S.decks.reduce((a, d) => a + d.cards.length, 0);
+  const dominados = S.decks.reduce((a, d) => a + d.cards.filter(c => c.nivel >= 3).length, 0);
+  return {
+    titulo: 'Flashcards', sub: rev + ' para revisar hoje · ' + totalCards + ' cartões no total',
+    acoes: '<button class="btn primary" data-act="novoDeck"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo baralho</button>',
+    html: '<div class="grid g3 sec">' +
+      '<div class="card kpi"><div class="n">' + rev + '</div><div class="l">Vencidos hoje</div></div>' +
+      '<div class="card kpi"><div class="n">' + totalCards + '</div><div class="l">Cartões</div></div>' +
+      '<div class="card kpi"><div class="n">' + (totalCards ? Math.round(dominados / totalCards * 100) : 0) + '%</div><div class="l">Dominados</div><div class="fcbar" style="margin-top:8px"><i style="width:' + (totalCards ? dominados / totalCards * 100 : 0) + '%"></i></div></div>' +
+      '</div><div class="card sec"><div class="row between" style="margin-bottom:4px"><h2 style="font-size:15px">Seus baralhos</h2>' +
+      (rev ? '<button class="btn sm primary" data-act="estudarTudo">Revisar tudo (' + rev + ')</button>' : '') + '</div>' +
+      (decks || '<div class="small muted">Nenhum baralho ainda.</div>') + '</div>' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:8px">Como o intervalo é calculado</h2>' +
+      '<div class="row wrap" style="gap:8px">' + [['Errei', 'volta amanhã', '0'], ['Acertei', 'intervalo cresce', '1'], ['Fácil', 'salta uma etapa', '2']]
+        .map((x, i) => '<div style="flex:1;min-width:150px;background:var(--surface2);border-radius:14px;padding:12px"><span class="pill" style="background:' + PALETA[i] + '22;color:' + PALETA[i] + '">' + x[0] + '</span><p class="tiny muted" style="margin-top:6px">' + x[1] + '</p></div>').join('') + '</div>' +
+      '<p class="tiny muted" style="margin-top:12px;line-height:1.6">Intervalos: 1, 3, 7, 16, 35 e 70 dias. O cartão só volta quando vence — revisar demais é tão ruim quanto não revisar.</p></div>'
+  };
+};
+
+VIEWS.notas = function () {
+  const pastas = [...new Set(S.notas.map(n => n.pasta || 'Geral'))];
+  const cards = S.notas.slice().sort((a, b) => b.upd - a.upd).map(n => {
+    const texto = String(n.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    return '<div class="note" data-act="abrirNota" data-id="' + n.id + '">' +
+      '<span class="chip" style="color:' + corDe(n.mat) + ';background:' + corDe(n.mat) + '1f;align-self:flex-start"><span class="cd"></span>' + esc(n.pasta || 'Geral') + '</span>' +
+      '<h4>' + esc(n.titulo) + '</h4><div class="prev">' + esc(texto.slice(0, 220)) + '</div>' +
+      '<div class="meta"><span>' + linda(keyD(new Date(n.upd))) + '</span><span>' + texto.split(' ').length + ' palavras</span></div></div>';
+  }).join('');
+  return {
+    titulo: 'Resumos', sub: S.notas.length + ' resumo(s) · ' + pastas.length + ' pasta(s)',
+    acoes: '<button class="btn primary" data-act="novaNota"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo resumo</button>',
+    html: (S.notas.length ? '<div class="notegrid">' + cards + '</div>' :
+      '<div class="card" style="text-align:center;padding:46px 20px"><h2 style="font-size:17px;margin-bottom:6px">Nenhum resumo ainda</h2><p class="small muted" style="margin-bottom:16px">Escrever com suas palavras é o passo que fixa o conteúdo. Comece por um tema que você acabou de estudar.</p><button class="btn primary" data-act="novaNota">Criar o primeiro</button></div>') +
+      '<div class="card" style="margin-top:16px"><h2 style="font-size:15px;margin-bottom:8px">Método de resumo que funciona</h2>' + cicloSVG() +
+      '<div class="figcap">Resuma fechando o material. O que você não consegue escrever é exatamente o que precisa reler.</div></div>'
+  };
+};
+
+VIEWS.prog = function () {
+  const sem = minSemana();
+  const d14 = [];
+  for (let i = 13; i >= 0; i--) { const d = addD(-i); d14.push({ lbl: d.getDate() + '', min: minDia(keyD(d)), alvo: keyD(d) === hoje() }); }
+  // heatmap 12 semanas
+  let heat = '';
+  const start = semanaInicio(); start.setDate(start.getDate() - 7 * 11);
+  for (let w = 0; w < 12; w++) {
+    heat += '<div class="col">';
+    for (let d = 0; d < 7; d++) {
+      const dd = addD(w * 7 + d, start), k = keyD(dd), m = minDia(k);
+      const lv = m === 0 ? 0 : m < 40 ? 1 : m < 90 ? 2 : m < 150 ? 3 : 4;
+      heat += '<div class="cell" data-l="' + lv + '" title="' + linda(k) + ': ' + hm(m) + '"></div>';
+    }
+    heat += '</div>';
+  }
+  const partes = S.materias.map(m => ({ nome: m.nome, cor: m.cor, v: S.sessoes.filter(s => s.mat === m.id).reduce((a, s) => a + s.min, 0) })).filter(p => p.v);
+  const total = S.sessoes.reduce((a, s) => a + s.min, 0);
+  const bs = S.blocos.length, bf = S.blocos.filter(b => b.feito).length;
+  const melhor = S.materias.map(m => ({ n: m.nome, c: m.cor, v: S.sessoes.filter(s => s.mat === m.id).reduce((a, s) => a + s.min, 0) })).sort((a, b) => b.v - a.v)[0];
+  return {
+    titulo: 'Progresso', sub: 'Total de ' + hm(total) + ' estudados · ' + S.sessoes.length + ' sessões',
+    acoes: '',
+    html: '<div class="grid g4 sec">' +
+      '<div class="card kpi"><div class="n">' + hm(total) + '</div><div class="l">Tempo total</div></div>' +
+      '<div class="card kpi"><div class="n">' + streak() + '</div><div class="l">Sequência</div><div class="h">dias seguidos</div></div>' +
+      '<div class="card kpi"><div class="n">' + (bs ? Math.round(bf / bs * 100) : 0) + '%</div><div class="l">Blocos cumpridos</div><div class="h">' + bf + ' de ' + bs + '</div></div>' +
+      '<div class="card kpi"><div class="n" style="font-size:17px;color:' + (melhor ? melhor.c : 'inherit') + '">' + (melhor ? esc(melhor.n.split(' ').slice(-1)[0]) : '—') + '</div><div class="l">Mais estudada</div><div class="h">' + (melhor ? hm(melhor.v) : '—') + '</div></div>' +
+      '</div>' +
+      '<div class="card sec"><h2 style="font-size:15px;margin-bottom:4px">Últimos 14 dias</h2>' + barsSVG(d14, 180) +
+      '<div class="figcap">Cada barra é um dia. Buracos no meio da semana custam mais que dias curtos e constantes.</div></div>' +
+      '<div class="grid g2 sec">' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:10px">Constância — 12 semanas</h2><div class="heat">' + heat + '</div>' +
+      '<div class="figcap">Quanto mais escuro, mais tempo estudado naquele dia. O objetivo é não deixar a grade vazia por dois dias seguidos.</div></div>' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:6px">Onde seu tempo foi</h2><div class="row" style="gap:16px"><div style="width:140px;flex:none">' + donutSVG(partes) + '</div>' +
+      '<div class="legend" style="flex:1">' + partes.map(p => '<div class="li"><span class="sw" style="background:' + p.cor + '"></span><span>' + esc(p.nome) + '</span><b>' + hm(p.v) + '</b></div>').join('') + '</div></div></div>' +
+      '</div>' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:6px">Curva de retenção</h2>' + curvaSVG() +
+      '<div class="figcap">Ilustrativo: a queda é maior nas primeiras 24 horas. Quem revisa no dia seguinte retém quase o dobro.</div></div>'
+  };
+};
+
+VIEWS.ferr = function () {
+  const semi = { 'Sucessões': 180, 'Civil': 150, 'Processo Civil': 120 };
+  return {
+    titulo: 'Ferramentas', sub: 'Calculadoras e simuladores de estudo',
+    acoes: '',
+    html: '<div class="grid g2 sec">' +
+
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:10px">Meta até a prova</h2>' +
+      '<div class="two"><div class="field"><label class="f">Data da prova</label><input type="date" class="in" id="fProva"></div>' +
+      '<div class="field"><label class="f">Horas por dia</label><input type="number" class="in" id="fHoras" value="2" min="0.5" step="0.5"></div></div>' +
+      '<button class="btn primary" data-act="calcProva">Calcular</button><div id="rProva" class="small" style="margin-top:12px"></div></div>' +
+
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:10px">Nota que falta</h2>' +
+      '<div class="two"><div class="field"><label class="f">Média para aprovação</label><input type="number" class="in" id="fMedia" value="7" step="0.1"></div>' +
+      '<div class="field"><label class="f">Peso da prova final</label><input type="number" class="in" id="fPeso" value="50" step="5"></div></div>' +
+      '<div class="two"><div class="field"><label class="f">Nota atual (parcial)</label><input type="number" class="in" id="fAtual" value="6" step="0.1"></div>' +
+      '<div class="field"><label class="f">Peso da parcial</label><input type="number" class="in" id="fPesoP" value="50" step="5"></div></div>' +
+      '<button class="btn primary" data-act="calcNota">Calcular</button><div id="rNota" class="small" style="margin-top:12px"></div></div>' +
+
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:10px">Agenda de revisão espaçada</h2>' +
+      '<div class="two"><div class="field"><label class="f">Estudei em</label><input type="date" class="in" id="fEstudo"></div>' +
+      '<div class="field"><label class="f">Matéria</label><select class="in" id="fMat">' + S.materias.map(m => '<option value="' + m.id + '">' + esc(m.nome) + '</option>').join('') + '</select></div></div>' +
+      '<button class="btn primary" data-act="calcRev">Gerar revisões</button><div id="rRev" class="small" style="margin-top:12px"></div></div>' +
+
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:10px">Dividir as horas da semana</h2>' +
+      '<div class="two"><div class="field"><label class="f">Horas na semana</label><input type="number" class="in" id="fTotal" value="12" step="0.5"></div>' +
+      '<div class="field"><label class="f">Dias de estudo</label><input type="number" class="in" id="fDias" value="6" min="1" max="7"></div></div>' +
+      '<button class="btn primary" data-act="calcDiv">Distribuir</button><div id="rDiv" class="small" style="margin-top:12px"></div></div>' +
+
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:10px">Qual técnica usar</h2>' +
+      '<div class="field"><label class="f">Situação</label><select class="in" id="fSit">' +
+      '<option value="0">Conteúdo novo, nunca vi</option><option value="1">Já li mas não lembro</option><option value="2">Entendo, erro nas questões</option><option value="3">Falta pouco para a prova</option></select></div>' +
+      '<button class="btn primary" data-act="calcTec">Recomendar</button><div id="rTec" class="small" style="margin-top:12px"></div></div>' +
+
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:6px">O ciclo</h2>' + cicloSVG() +
+      '<div class="figcap">Use as ferramentas ao lado para transformar horas em plano.</div></div>' +
+
+      '</div>'
+  };
+};
+
+VIEWS.cfg = function () {
+  const p = S.cfg.pomo;
+  return {
+    titulo: 'Ajustes', sub: 'Preferências, dados e backup',
+    acoes: '',
+    html: '<div class="grid g2 sec">' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:6px">Preferências</h2>' +
+      '<div class="setrow"><div class="d">Tema escuro<small>Conforto para estudar à noite</small></div><button class="sw ' + (S.cfg.tema === 'escuro' ? 'on' : '') + '" data-act="temaSwitch" aria-label="Tema"></button></div>' +
+      '<div class="setrow"><div class="d">Seu nome<small>Aparece na saudação</small></div><input class="in" style="max-width:220px" value="' + esc(S.cfg.nome) + '" data-act="setNome"></div>' +
+      '<div class="setrow"><div class="d">Meta diária<small>Minutos de estudo por dia</small></div><input type="number" class="in" style="max-width:110px" value="' + S.cfg.metaDia + '" data-act="setMeta"></div>' +
+      '</div>' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:6px">Pomodoro</h2>' +
+      '<div class="setrow"><div class="d">Foco (min)</div><input type="number" class="in" style="max-width:100px" value="' + p.foco + '" data-act="setPomo" data-k="foco"></div>' +
+      '<div class="setrow"><div class="d">Pausa curta (min)</div><input type="number" class="in" style="max-width:100px" value="' + p.curto + '" data-act="setPomo" data-k="curto"></div>' +
+      '<div class="setrow"><div class="d">Pausa longa (min)</div><input type="number" class="in" style="max-width:100px" value="' + p.longo + '" data-act="setPomo" data-k="longo"></div>' +
+      '<div class="setrow"><div class="d">Focos até a pausa longa</div><input type="number" class="in" style="max-width:100px" value="' + p.ciclo + '" data-act="setPomo" data-k="ciclo"></div>' +
+      '</div>' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:6px">Matérias</h2>' +
+      (S.materias.map(m => '<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)"><div class="row"><span class="chip" style="color:' + m.cor + ';background:' + m.cor + '1f"><span class="cd"></span>' + esc(m.nome) + '</span></div>' +
+        '<button class="icobtn" data-act="delMat" data-id="' + m.id + '" style="width:30px;height:30px" aria-label="Excluir"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>').join('') || '<p class="small muted">Nenhuma matéria.</p>') +
+      '<button class="btn sm" data-act="novaMat" style="margin-top:12px">+ Nova matéria</button></div>' +
+      '<div class="card"><h2 style="font-size:15px;margin-bottom:6px">Seus dados</h2>' +
+      '<p class="tiny muted" style="line-height:1.6;margin-bottom:12px">Tudo fica salvo neste aparelho, no navegador. Nada é enviado a servidor. Faça backup antes de trocar de celular.</p>' +
+      '<div class="row wrap" style="gap:8px"><button class="btn" data-act="backup">Baixar backup</button>' +
+      '<button class="btn" data-act="restaurar">Restaurar backup</button>' +
+      '<button class="btn danger" data-act="zerar">Apagar dados</button></div>' +
+      (ACT.temDemo() ? '<button class="btn" data-act="confirmaLimpar" style="margin-top:8px;width:100%;justify-content:center">Começar do zero (remover exemplos)</button>' : '') +
+      '<input type="file" id="fFile" accept="application/json" style="display:none" data-act="fileIn">' +
+      '<p class="tiny muted" style="margin-top:14px">Backup completo inclui matérias, blocos, flashcards, resumos e sessões.</p></div>' +
+      '</div>'
+  };
+};
+
+/* ---------- pomodoro runtime ---------- */
+function duracao(modo) { const p = S.cfg.pomo; return (modo === 'foco' ? p.foco : modo === 'curto' ? p.curto : p.longo) * 60; }
+function pintarPomo() {
+  const t = document.getElementById('pomoTime'); if (!t) return;
+  const total = duracao(POM.modo);
+  const rest = POM.rodando ? Math.max(0, Math.round((POM.end - Date.now()) / 1000)) : (POM.restante || total);
+  t.textContent = pad(Math.floor(rest / 60)) + ':' + pad(rest % 60);
+  const arc = document.getElementById('pomoArc');
+  if (arc) arc.setAttribute('stroke-dashoffset', (2 * Math.PI * 44 * (1 - rest / total)).toFixed(1));
+  const md = document.getElementById('pomoModo');
+  if (md) md.textContent = POM.modo === 'foco' ? 'foco' : 'pausa';
+  const b = document.getElementById('pomoGoBtn'); if (b) b.textContent = POM.rodando ? 'Pausar' : 'Iniciar';
+}
+setInterval(() => { if (POM.rodando) { pintarPomo(); if (Date.now() >= POM.end) finalizaPomo(); } }, 500);
+
+let AC = null;
+function beep() {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.connect(g); g.connect(AC.destination);
+    o.frequency.value = 880; o.type = 'sine';
+    g.gain.setValueAtTime(.001, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(.25, AC.currentTime + .02);
+    g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + .9);
+    o.start(); o.stop(AC.currentTime + .95);
+    const o2 = AC.createOscillator(), g2 = AC.createGain();
+    o2.connect(g2); g2.connect(AC.destination); o2.frequency.value = 1320; o2.type = 'sine';
+    g2.gain.setValueAtTime(.001, AC.currentTime + .18);
+    g2.gain.exponentialRampToValueAtTime(.2, AC.currentTime + .2);
+    g2.gain.exponentialRampToValueAtTime(.001, AC.currentTime + 1.1);
+    o2.start(AC.currentTime + .18); o2.stop(AC.currentTime + 1.2);
+  } catch (e) {}
+}
+function finalizaPomo() {
+  POM.rodando = false;
+  const p = S.cfg.pomo;
+  if (POM.modo === 'foco') {
+    const min = p.foco;
+    S.sessoes.push({ id: uid(), dia: hoje(), ts: Date.now(), min, mat: POM.mat || (S.materias[0] || {}).id || '', modo: 'pomodoro' });
+    POM.ciclo++;
+    save(); beep();
+    const pause = POM.ciclo % (p.ciclo || 4) === 0 ? 'longo' : 'curto';
+    POM.modo = pause; POM.restante = duracao(pause);
+    toast('Foco concluído: ' + min + ' min registrados. Hora da pausa ' + (pause === 'longo' ? 'longa' : 'curta') + '.');
+  } else {
+    beep(); POM.modo = 'foco'; POM.restante = duracao('foco');
+    toast('Pausa encerrada. De volta ao foco.');
+  }
+  POM.restante = duracao(POM.modo);
+  if (VISTA === 'pomo') render(); else { const e = document.getElementById('mfSem'); if (e) render(); }
+}
+function addManual(min) {
+  S.sessoes.push({ id: uid(), dia: hoje(), ts: Date.now(), min, mat: POM.mat || (S.materias[0] || {}).id || '', modo: 'manual' });
+  save(); toast(hm(min) + ' registrados'); render();
+}
+
+/* ---------- flashcards runtime ---------- */
+let FC = null;
+const INTERVALOS = [1, 3, 7, 16, 35, 70];
+function abrirDeck(id) {
+  const deck = S.decks.find(d => d.id === id); if (!deck) return;
+  const fila = deck.cards.filter(c => c.prox <= hoje());
+  FC = { deck: deck.id, fila: (fila.length ? fila : deck.cards).map(c => c.id), i: 0, virado: false, feitos: 0, total: (fila.length ? fila : deck.cards).length };
+  renderFC();
+}
+function renderFC() {
+  const deck = S.decks.find(d => d.id === FC.deck);
+  if (!deck) { fecharMdl(); return; }
+  const card = deck.cards.find(c => c.id === FC.fila[FC.i]);
+  if (!card) { fecharMdl(); toast('Baralho revisado!'); render(); return; }
+  const c = corDe(deck.mat);
+  modal('<div class="row between" style="margin-bottom:10px"><div class="row" style="gap:9px"><span class="chip" style="color:' + c + ';background:' + c + '1f"><span class="cd"></span>' + esc(nomeDe(deck.mat)) + '</span>' +
+    '<span class="tiny muted">' + (FC.i + 1) + ' de ' + FC.total + '</span></div>' +
+    '<button class="icobtn" data-act="fecharMdl" aria-label="Fechar" style="width:34px;height:34px"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>' +
+    '<div class="fcbar" style="margin-bottom:16px"><i style="width:' + (FC.i / FC.total * 100) + '%"></i></div>' +
+    '<div class="fccard" data-act="virarCard">' +
+    (FC.virado ? '<div class="verso">' + esc(card.v) + '</div><div class="hint">avaliação abaixo</div>'
+      : '<div class="frente">' + esc(card.f) + '</div><div class="hint">toque para ver a resposta</div>') + '</div>' +
+    (FC.virado ? '<div class="ratebtns">' +
+      '<button class="btn" data-act="rate" data-r="0" style="border-color:rgba(180,35,24,.4)"><span style="color:#B42318">Errei</span><span class="tiny muted">amanhã</span></button>' +
+      '<button class="btn" data-act="rate" data-r="1"><b>Médio</b><span class="tiny muted">+1 etapa</span></button>' +
+      '<button class="btn" data-act="rate" data-r="2" style="border-color:rgba(18,114,107,.4)"><b style="color:#12726B">Fácil</b><span class="tiny muted">+2 etapas</span></button></div>'
+      : '<p class="tiny muted" style="text-align:center;margin-top:14px">Tente responder em voz alta antes de virar.</p>'), true);
+}
+function rate(r) {
+  const deck = S.decks.find(d => d.id === FC.deck);
+  const card = deck.cards.find(c => c.id === FC.fila[FC.i]);
+  if (r === 0) { card.nivel = 0; card.prox = keyD(addD(1)); }
+  else { card.nivel = Math.min(INTERVALOS.length - 1, card.nivel + (r === 2 ? 2 : 1)); card.prox = keyD(addD(INTERVALOS[card.nivel])); }
+  card.dia = hoje();
+  save(); FC.i++; FC.feitos++; FC.virado = false; renderFC();
+}
+
+/* ---------- ações ---------- */
+const ACT = {};
+ACT.fecharMdl = () => fecharMdl();
+ACT.ir = el => { VISTA = el.dataset.v; render(); };
+ACT.tema = () => { S.cfg.tema = S.cfg.tema === 'escuro' ? 'claro' : 'escuro'; save(); render(); };
+ACT.temaSwitch = () => ACT.tema();
+ACT.nav = el => { VISTA = el.dataset.nav; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+ACT.novoBloco = el => {
+  const dia = (el && el.dataset.dia) || hoje();
+  modal('<h3>Novo bloco de estudo</h3><p class="mh">Blocos curtos e específicos funcionam melhor.</p>' +
+    '<div class="two"><div class="field"><label class="f">Data</label><input type="date" class="in" id="bDia" value="' + dia + '"></div>' +
+    '<div class="field"><label class="f">Início</label><input type="time" class="in" id="bIni" value="19:00"></div></div>' +
+    '<div class="two"><div class="field"><label class="f">Duração (min)</label><input type="number" class="in" id="bDur" value="50" min="5" step="5"></div>' +
+    '<div class="field"><label class="f">Matéria</label><select class="in" id="bMat">' + S.materias.map(m => '<option value="' + m.id + '">' + esc(m.nome) + '</option>').join('') + '</select></div></div>' +
+    '<div class="field"><label class="f">Assunto</label><input class="in" id="bAss" placeholder="ex.: inventário extrajudicial — requisitos"></div>' +
+    '<div class="mf"><button class="btn" data-act="fecharMdl">Cancelar</button><button class="btn primary" data-act="salvarBloco">Salvar</button></div>');
+};
+ACT.salvarBloco = () => {
+  const dia = document.getElementById('bDia').value, ini = document.getElementById('bIni').value;
+  const dur = +document.getElementById('bDur').value || 50, mat = document.getElementById('bMat').value;
+  const ass = document.getElementById('bAss').value.trim();
+  if (!dia || !ini) { toast('Preencha data e horário'); return; }
+  S.blocos.push({ id: uid(), dia, ini, dur, mat, ass, feito: false }); save(); fecharMdl(); toast('Bloco criado'); render();
+};
+ACT.editBloco = el => {
+  const b = S.blocos.find(x => x.id === el.dataset.id); if (!b) return;
+  modal('<h3>Editar bloco</h3><p class="mh">' + linda(b.dia) + '</p>' +
+    '<div class="two"><div class="field"><label class="f">Início</label><input type="time" class="in" id="ebIni" value="' + b.ini + '"></div>' +
+    '<div class="field"><label class="f">Duração (min)</label><input type="number" class="in" id="ebDur" value="' + b.dur + '" step="5"></div></div>' +
+    '<div class="field"><label class="f">Assunto</label><input class="in" id="ebAss" value="' + esc(b.ass) + '"></div>' +
+    '<div class="field"><label class="f">Matéria</label><select class="in" id="ebMat">' + S.materias.map(m => '<option value="' + m.id + '"' + (m.id === b.mat ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select></div>' +
+    '<div class="mf"><button class="btn danger" data-act="delBloco" data-id="' + b.id + '">Excluir</button><button class="btn" data-act="fecharMdl">Cancelar</button><button class="btn primary" data-act="updBloco" data-id="' + b.id + '">Salvar</button></div>');
+};
+ACT.updBloco = el => {
+  const b = S.blocos.find(x => x.id === el.dataset.id); if (!b) return;
+  b.ini = document.getElementById('ebIni').value; b.dur = +document.getElementById('ebDur').value || b.dur;
+  b.ass = document.getElementById('ebAss').value; b.mat = document.getElementById('ebMat').value;
+  save(); fecharMdl(); render(); toast('Bloco atualizado');
+};
+ACT.delBloco = el => { S.blocos = S.blocos.filter(b => b.id !== el.dataset.id); save(); fecharMdl(); render(); toast('Bloco removido'); };
+ACT.feito = el => {
+  const b = S.blocos.find(x => x.id === el.dataset.id); if (!b) return;
+  b.feito = !b.feito;
+  if (b.feito && !S.sessoes.some(s => s.bloco === b.id)) {
+    S.sessoes.push({ id: uid(), dia: b.dia, ts: Date.now(), min: b.dur, mat: b.mat, modo: 'bloco', bloco: b.id });
+  }
+  if (!b.feito) S.sessoes = S.sessoes.filter(s => s.bloco !== b.id);
+  save(); render();
+};
+ACT.pomoBloco = el => {
+  const b = S.blocos.find(x => x.id === el.dataset.id); if (!b) return;
+  POM.mat = b.mat; POM.modo = 'foco'; POM.restante = duracao('foco'); POM.end = Date.now() + duracao('foco') * 1000; POM.rodando = true;
+  VISTA = 'pomo'; render(); toast('Foco iniciado: ' + (b.ass || nomeDe(b.mat)));
+};
+ACT.imprimir = () => window.print();
+ACT.semAnt = () => { SEMOFF -= 7; render(); };
+ACT.semProx = () => { SEMOFF += 7; render(); };
+
+ACT.modo = el => { POM.modo = el.dataset.m; POM.restante = duracao(POM.modo); POM.rodando = false; render(); };
+ACT.pomoMat = el => { POM.mat = el.value; save(); };
+ACT.pomoGo = () => {
+  if (POM.rodando) { POM.restante = Math.max(0, Math.round((POM.end - Date.now()) / 1000)); POM.rodando = false; }
+  else { if (!POM.restante) POM.restante = duracao(POM.modo); POM.end = Date.now() + POM.restante * 1000; POM.rodando = true; }
+  render();
+};
+ACT.pomoReset = () => { POM.rodando = false; POM.restante = duracao(POM.modo); render(); };
+ACT.pomoFim = () => {
+  modal('<h3>Registrar tempo</h3><p class="mh">Quantos minutos você estudou?</p>' +
+    '<div class="field"><label class="f">Minutos</label><input type="number" class="in" id="mMin" value="25" min="1"></div>' +
+    '<div class="mf"><button class="btn" data-act="fecharMdl">Cancelar</button><button class="btn primary" data-act="salvarManual">Registrar</button></div>');
+};
+ACT.salvarManual = () => { const m = +document.getElementById('mMin').value || 0; if (m < 1) { toast('Valor inválido'); return; } fecharMdl(); addManual(m); };
+
+ACT.novoDeck = () => {
+  modal('<h3>Novo baralho</h3><p class="mh">Um cartão por linha: <b>pergunta | resposta</b></p>' +
+    '<div class="field"><label class="f">Nome</label><input class="in" id="dkNome" placeholder="ex.: Sucessões · legítima"></div>' +
+    '<div class="field"><label class="f">Matéria</label><select class="in" id="dkMat">' + S.materias.map(m => '<option value="' + m.id + '">' + esc(m.nome) + '</option>').join('') + '</select></div>' +
+    '<div class="field"><label class="f">Cartões</label><textarea class="in" id="dkCards" rows="6" style="resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:12.5px" placeholder="O que é a legítima? | Metade dos bens reservada aos herdeiros necessários."></textarea></div>' +
+    '<div class="mf"><button class="btn" data-act="fecharMdl">Cancelar</button><button class="btn primary" data-act="salvarDeck">Criar</button></div>', true);
+};
+ACT.salvarDeck = () => {
+  const nome = document.getElementById('dkNome').value.trim();
+  const mat2 = document.getElementById('dkMat').value;
+  const linhas = document.getElementById('dkCards').value.split('\n').map(l => l.trim()).filter(Boolean);
+  const cards = linhas.map(l => { const p = l.split('|'); return { id: uid(), f: (p[0] || '').trim(), v: (p[1] || '').trim(), nivel: 0, prox: hoje(), dia: hoje() }; }).filter(c => c.f && c.v);
+  if (!nome || !cards.length) { toast('Informe o nome e ao menos um cartão válido'); return; }
+  S.decks.push({ id: uid(), nome, mat: mat2, cards }); save(); fecharMdl(); toast(cards.length + ' cartões criados'); render();
+};
+ACT.delDeck = el => { S.decks = S.decks.filter(d => d.id !== el.dataset.id); save(); render(); toast('Baralho removido'); };
+ACT.estudarDeck = el => abrirDeck(el.dataset.id);
+ACT.estudarTudo = () => { const d = S.decks.filter(x => x.cards.some(c => c.prox <= hoje()))[0]; if (d) abrirDeck(d.id); else toast('Nada vencido hoje'); };
+ACT.virarCard = () => { FC.virado = !FC.virado; renderFC(); };
+ACT.rate = el => rate(+el.dataset.r);
+
+ACT.novaNota = () => abrirNota(null);
+ACT.abrirNota = el => abrirNota(el.dataset.id);
+let NOTA = null;
+function abrirNota(id) {
+  NOTA = id ? S.notas.find(n => n.id === id) : null;
+  const n = NOTA || { titulo: '', pasta: '', mat: (S.materias[0] || {}).id, html: '' };
+  modal('<div class="row between" style="margin-bottom:12px"><input class="in" id="ntTitulo" placeholder="Título do resumo" value="' + esc(n.titulo) + '" style="font-size:17px;font-weight:700;border:0;background:transparent;padding:4px 0">' +
+    '<button class="icobtn" data-act="fecharMdl" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>' +
+    '<div class="two" style="margin-bottom:12px"><div><label class="f">Pasta</label><input class="in" id="ntPasta" value="' + esc(n.pasta) + '" placeholder="ex.: Direito das Sucessões" list="dlPasta"><datalist id="dlPasta">' + [...new Set(S.notas.map(x => x.pasta))].map(p => '<option>' + esc(p) + '</option>').join('') + '</datalist></div>' +
+    '<div><label class="f">Matéria</label><select class="in" id="ntMat">' + S.materias.map(m => '<option value="' + m.id + '"' + (m.id === n.mat ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select></div></div>' +
+    '<div class="toolbar" id="ntBar">' +
+    '<button data-cmd="bold" title="Negrito"><b>B</b></button><button data-cmd="italic" title="Itálico"><i>I</i></button><button data-cmd="underline" title="Sublinhado"><u>U</u></button>' +
+    '<span class="sep"></span><button data-cmd="formatBlock" data-v="h2" title="Título">H1</button><button data-cmd="formatBlock" data-v="h3" title="Subtítulo">H2</button><button data-cmd="formatBlock" data-v="p" title="Texto">¶</button>' +
+    '<span class="sep"></span><button data-cmd="insertUnorderedList" title="Lista">•</button><button data-cmd="insertOrderedList" title="Lista numerada">1.</button>' +
+    '<span class="sep"></span><button data-cmd="highlight" data-v="#FFE27A" title="Marca-texto">🖍</button><button data-cmd="foreColor" data-v="#B4246F" title="Cor">A</button></div>' +
+    '<div class="editor" id="ntEdit" contenteditable="true" spellcheck="true">' + (n.html || '') + '</div>' +
+    '<div class="mf"><button class="btn danger" data-act="delNota">Excluir</button><span class="sp"></span><button class="btn" data-act="fecharMdl">Cancelar</button><button class="btn primary" data-act="salvarNota">Salvar</button></div>', true);
+}
+ACT.salvarNota = () => {
+  const titulo = document.getElementById('ntTitulo').value.trim();
+  const html = document.getElementById('ntEdit').innerHTML;
+  const pasta = document.getElementById('ntPasta').value.trim() || 'Geral';
+  const m = document.getElementById('ntMat').value;
+  if (!titulo) { toast('Dê um título ao resumo'); return; }
+  if (NOTA) { NOTA.titulo = titulo; NOTA.html = html; NOTA.pasta = pasta; NOTA.mat = m; NOTA.upd = Date.now(); }
+  else S.notas.push({ id: uid(), titulo, html, pasta, mat: m, upd: Date.now() });
+  save(); fecharMdl(); toast('Resumo salvo'); render();
+};
+ACT.delNota = () => { if (!NOTA) { fecharMdl(); return; } S.notas = S.notas.filter(n => n.id !== NOTA.id); save(); fecharMdl(); toast('Resumo excluído'); render(); };
+
+ACT.calcProva = () => {
+  const d = document.getElementById('fProva').value, h = +document.getElementById('fHoras').value || 0;
+  const box = document.getElementById('rProva');
+  if (!d) { box.innerHTML = '<span style="color:#B42318">Escolha a data da prova.</span>'; return; }
+  const dias = Math.ceil((dt(d) - dt(hoje())) / 864e5);
+  if (dias < 0) { box.innerHTML = '<span style="color:#B42318">Essa data já passou.</span>'; return; }
+  const total = dias * h;
+  box.innerHTML = '<div class="row" style="gap:18px;flex-wrap:wrap"><div><b style="font-size:20px">' + dias + '</b><div class="tiny muted">dias restantes</div></div>' +
+    '<div><b style="font-size:20px">' + total.toFixed(1) + 'h</b><div class="tiny muted">de estudo disponível</div></div>' +
+    '<div><b style="font-size:20px">' + Math.round(total / 4) + '</b><div class="tiny muted">blocos de 50 min</div></div></div>' +
+    '<p class="tiny muted" style="margin-top:10px">Se estudar ' + h + 'h por dia até ' + linda(d) + ', você terá ' + total.toFixed(0) + ' horas. Reserve 20% disso para revisão.</p>';
+};
+ACT.calcNota = () => {
+  const media = +document.getElementById('fMedia').value, peso = +document.getElementById('fPeso').value;
+  const atual = +document.getElementById('fAtual').value, pesoP = +document.getElementById('fPesoP').value;
+  const box = document.getElementById('rNota');
+  const somaP = peso + pesoP;
+  const soma = atual * pesoP / 100;
+  // nota necessária: (media*somaP - soma) / peso
+  const precisa = (media * somaP - soma * 100) / peso;
+  box.innerHTML = precisa <= 0 ?
+    '<b style="color:#12726B">Aprovação já garantida.</b><p class="tiny muted">Sua parcial sozinha sustenta a média.</p>' :
+    precisa > 10 ? '<b style="color:#B42318">Não há nota suficiente para aprovar.</b><p class="tiny muted">Precisaria de ' + precisa.toFixed(1) + ' na final — acima de 10. Fale com a coordenação.</p>' :
+      '<div class="row" style="gap:16px;align-items:baseline"><b style="font-size:26px">' + precisa.toFixed(1) + '</b><span class="tiny muted">é o que falta na final</span></div>' +
+      '<div class="fcbar" style="margin-top:10px"><i style="width:' + Math.min(100, precisa * 10) + '%"></i></div>';
+};
+ACT.calcRev = () => {
+  const d = document.getElementById('fEstudo').value || hoje();
+  const box = document.getElementById('rRev');
+  const p = [1, 3, 7, 16, 35];
+  box.innerHTML = p.map((n, i) => { const k = keyD(addD(n, d)); return '<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>Revisão ' + (i + 1) + '</span><b>' + linda(k) + ' · ' + diaSem(k) + '</b></div>'; }).join('') +
+    '<p class="tiny muted" style="margin-top:8px">Marque no cronograma como blocos de 15 a 25 min.</p>';
+};
+ACT.calcDiv = () => {
+  const total = +document.getElementById('fTotal').value || 0, dias = Math.min(7, Math.max(1, +document.getElementById('fDias').value || 1));
+  const box = document.getElementById('rDiv');
+  if (!S.materias.length) { box.innerHTML = 'Cadastre matérias primeiro.'; return; }
+  const minDia = total * 60 / dias;
+  box.innerHTML = '<p class="small" style="margin-bottom:8px"><b>' + hm(Math.round(minDia)) + ' por dia</b> em ' + dias + ' dias · ' + minDia.toFixed(0) + ' min/dia</p>' +
+    S.materias.map((m, i) => {
+      const cota = +m.meta || 100;
+      const somaMetas = S.materias.reduce((a, x) => a + (+x.meta || 100), 0);
+      const sem = Math.round(total * 60 * cota / somaMetas);
+      return '<div class="row between" style="padding:5px 0"><span class="row" style="gap:7px"><span class="sw" style="width:9px;height:9px;border-radius:3px;background:' + m.cor + ';display:block"></span>' + esc(m.nome) + '</span><b>' + hm(sem) + '/sem</b></div>';
+    }).join('') + '<p class="tiny muted" style="margin-top:8px">Proporção pelas metas de cada matéria. Ajuste as metas em Ajustes.</p>';
+};
+ACT.calcTec = () => {
+  const i = +document.getElementById('fSit').value;
+  const t = [
+    ['Leitura ativa + mapa', 'Leia em blocos de 25 min e feche o material para escrever o que lembra. Depois releia só o que faltou.'],
+    ['Flashcards já', 'Você reconhece, mas não recupera. Cartões curtos, 10 por dia, valem mais que reler o capítulo.'],
+    ['Questões comentadas', 'O erro é diagnóstico. Faça 10 questões, marque por assunto e volte ao ponto exato que caiu errado.'],
+    ['Simulado cronometrado', 'Só prova de verdade treina a prova. Simulado de 50 min, depois correção de tudo que errou no mesmo dia.']
+  ][i];
+  document.getElementById('rTec').innerHTML = '<b>' + t[0] + '</b><p class="small muted" style="margin-top:6px;line-height:1.6">' + t[1] + '</p>';
+};
+
+ACT.novaMat = () => {
+  modal('<h3>Nova matéria</h3><div class="field"><label class="f">Nome</label><input class="in" id="mmNome" placeholder="ex.: Direito Tributário"></div>' +
+    '<div class="field"><label class="f">Meta semanal (min)</label><input type="number" class="in" id="mmMeta" value="150" step="30"></div>' +
+    '<div class="mf"><button class="btn" data-act="fecharMdl">Cancelar</button><button class="btn primary" data-act="salvarMat">Adicionar</button></div>');
+};
+ACT.salvarMat = () => {
+  const nome = document.getElementById('mmNome').value.trim();
+  if (!nome) { toast('Informe o nome'); return; }
+  S.materias.push({ id: uid(), nome, cor: PALETA[S.materias.length % PALETA.length], meta: +document.getElementById('mmMeta').value || 120 });
+  save(); fecharMdl(); render(); toast('Matéria adicionada');
+};
+ACT.delMat = el => { S.materias = S.materias.filter(m => m.id !== el.dataset.id); save(); render(); };
+ACT.setNome = el => { S.cfg.nome = el.value; save(); };
+ACT.setMeta = el => { S.cfg.metaDia = Math.max(15, +el.value || 120); save(); };
+ACT.setPomo = el => { S.cfg.pomo[el.dataset.k] = Math.max(1, +el.value || 25); save(); if (POM.modo && !POM.rodando) { POM.restante = duracao(POM.modo); } };
+ACT.temDemo = () => S.sessoes.some(x => x.demo) || S.blocos.some(x => x.demo) || S.decks.some(x => x.demo) || S.notas.some(x => x.demo);
+ACT.limpares = () => { S.sessoes = S.sessoes.filter(x => !x.demo); S.blocos = S.blocos.filter(x => !x.demo); S.decks = S.decks.filter(x => !x.demo); S.notas = S.notas.filter(x => !x.demo); save(); render(); toast('Exemplos removidos — agora os números são só seus'); };
+ACT.confirmaLimpar = () => { modal('<h3>Remover os dados de exemplo?</h3><p class="mh">Saem os blocos, sessões, baralho e resumo de demonstração. O que você criou fica.</p><div class="mf"><button class="btn" data-act="fecharMdl">Cancelar</button><button class="btn primary" data-act="limpares">Remover</button></div>'); };
+ACT.backup = () => {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'planner-estudos-' + hoje() + '.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Backup baixado');
+};
+ACT.restaurar = () => document.getElementById('fFile').click();
+ACT.fileIn = el => {
+  const f = el.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!d.materias || !d.sessoes) throw 0;
+      S = Object.assign(seedDefault(), d); save(); toast('Backup restaurado'); render();
+    } catch (e) { toast('Arquivo inválido'); }
+  };
+  r.readAsText(f);
+};
+ACT.zerar = () => {
+  modal('<h3>Apagar todos os dados?</h3><p class="mh">Isso remove matérias, blocos, flashcards, resumos e sessões deste aparelho. Não tem como desfazer.</p>' +
+    '<div class="mf"><button class="btn" data-act="fecharMdl">Cancelar</button><button class="btn danger" data-act="confirmaZerar">Apagar tudo</button></div>');
+};
+ACT.confirmaZerar = () => { localStorage.removeItem(K); S = seed(); save(); fecharMdl(); VISTA = 'hoje'; render(); toast('Dados apagados'); };
+
+/* ---------- eventos globais ---------- */
+let SEMOFF = 0;
+document.addEventListener('click', e => {
+  if (e.target.dataset && e.target.dataset.ovl) { fecharMdl(); return; }
+  const n = e.target.closest('[data-nav]');
+  if (n) { VISTA = n.dataset.nav; render(); window.scrollTo({ top: 0 }); return; }
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  const a = t.dataset.act;
+  if (ACT[a]) { e.preventDefault(); ACT[a](t, e); }
+});
+document.addEventListener('change', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const a = t.dataset.act;
+  if (a === 'fileIn') { ACT.fileIn(t); return; }
+  if (a === 'pomoMat') { ACT.pomoMat(t); return; }
+  if (['setNome', 'setMeta', 'setPomo'].includes(a) && ACT[a]) ACT[a](t);
+});
+document.addEventListener('input', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const a = t.dataset.act;
+  if (a === 'setNome') ACT.setNome(t);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('#ntBar button'); if (!b) return;
+  const cmd = b.dataset.cmd, v = b.dataset.v;
+  document.getElementById('ntEdit').focus();
+  if (cmd === 'highlight') { document.execCommand('hiliteColor', false, v); }
+  else document.execCommand(cmd, false, v || null);
+});
+document.addEventListener('change', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const a = t.dataset.act;
+  if (a === 'fileIn' && ACT.fileIn) ACT.fileIn(t);
+});
+document.addEventListener('input', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const a = t.dataset.act;
+  if (['setNome', 'setMeta', 'setPomo'].includes(a) && ACT[a]) ACT[a](t);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fecharMdl();
+  if (e.key === ' ' && FC && document.getElementById('modalRoot').innerHTML && !e.target.matches('input,textarea,[contenteditable]')) { e.preventDefault(); ACT.virarCard(); }
+});
+
+/* correção do cronograma: usar SEMOFF */
+VIEWS.crono = (function (orig) {
+  return function () {
+    const ini = semanaInicio(); ini.setDate(ini.getDate() + SEMOFF);
+    let cols = '';
+    for (let i = 0; i < 7; i++) {
+      const d = addD(i, ini), k = keyD(d);
+      const bs = S.blocos.filter(b => b.dia === k).sort((a, b) => a.ini.localeCompare(b.ini));
+      cols += '<div class="daycol ' + (k === hoje() ? 'hj' : '') + '">' +
+        '<div class="dh"><b>' + DIAS[d.getDay()] + '</b><span>' + d.getDate() + '/' + (d.getMonth() + 1) + '</span></div>' +
+        (bs.length ? bs.map(b => {
+          const c = corDe(b.mat);
+          return '<div class="blk" style="color:' + c + (b.feito ? ';opacity:.55' : '') + '" data-act="editBloco" data-id="' + b.id + '"><b style="' + (b.feito ? 'text-decoration:line-through' : '') + '">' + esc(b.ass || nomeDe(b.mat)) + '</b><span>' + b.ini + ' · ' + b.dur + 'min</span></div>';
+        }).join('') : '<div class="emptyhint">—</div>') +
+        '<button class="btn sm" data-act="novoBloco" data-dia="' + k + '" style="margin-top:auto;justify-content:center;width:100%;font-size:11.5px;padding:5px">+ bloco</button></div>';
+    }
+    const tot = S.blocos.filter(b => { const d = dt(b.dia); return d >= ini && d <= addD(6, ini); }).reduce((a, b) => a + b.dur, 0);
+    const p = S.materias.map(m => ({ nome: m.nome, cor: m.cor, v: S.blocos.filter(b => b.mat === m.id).reduce((a, b) => a + b.dur, 0) })).filter(x => x.v);
+    return {
+      titulo: 'Cronograma', sub: 'Semana de ' + linda(keyD(ini)) + ' a ' + linda(keyD(addD(6, ini))) + ' · ' + hm(tot) + ' planejados',
+      acoes: '<button class="btn" data-act="semAnt"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Anterior</button>' +
+        '<button class="btn" data-act="semProx">Próxima<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>' +
+        '<button class="btn" data-act="imprimir"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Imprimir</button>' +
+        '<button class="btn primary" data-act="novoBloco"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo bloco</button>',
+      html: '<div class="card" style="padding:14px"><div class="week">' + cols + '</div></div>' +
+        '<div class="grid g2 sec" style="margin-top:16px"><div class="card"><h2 style="font-size:15px;margin-bottom:8px">Como usar</h2>' +
+        '<ul class="small muted" style="margin:0;padding-left:18px;line-height:1.75"><li>Blocos de 25 a 50 minutos rendem mais que um turno inteiro de 4 horas.</li><li>Deixe 10 minutos entre eles — o cérebro consolida na pausa.</li><li>Comece o dia pela matéria que você mais evita.</li><li>Clique num bloco para editar, mudar a matéria ou marcar como feito.</li></ul></div>' +
+        '<div class="card"><h2 style="font-size:15px;margin-bottom:6px">Distribuição por matéria</h2>' + donutSVG(p) +
+        '<div class="figcap">Minutos planejados por matéria (todos os blocos registrados).</div></div></div>'
+    };
+  };
+})(VIEWS.crono);
+
+/* ---------- boot ---------- */
+load();
+render();
+
+</script>
+</body>
+</html>
