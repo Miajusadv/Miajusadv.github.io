@@ -315,93 +315,227 @@ html.escuro .heat .cell[data-l="4"]{background:var(--rosa)}
 }
 
 /* ================= CADERNO ================= */
-#view.wide{max-width:none;padding-left:14px;padding-right:14px}
-.cad-wrap{display:grid;grid-template-columns:214px minmax(0,1fr);gap:14px;align-items:start}
-.cad-side{position:sticky;top:86px;display:flex;flex-direction:column;gap:8px}
-.cad-side .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:10px;box-shadow:var(--shadow)}
-.cad-side h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 8px;padding:0 2px}
-.cad-list{display:flex;flex-direction:column;gap:4px;max-height:46vh;overflow:auto}
-.cad-item{display:flex;align-items:flex-start;gap:8px;padding:8px 9px;border:0;border-radius:10px;background:transparent;cursor:pointer;text-align:left;width:100%;color:var(--muted);font-size:12.5px;line-height:1.35}
-.cad-item:hover{background:var(--surface2);color:var(--text)}
-.cad-item.on{background:var(--surface2);color:var(--text);font-weight:600;box-shadow:inset 3px 0 0 var(--rosa)}
-.cad-item i{width:14px;height:18px;border-radius:2px;flex:none;margin-top:1px;border:1px solid var(--line);background:#fff}
-.cad-item span{min-width:0;overflow:hidden}
-.cad-item b{display:block;font-weight:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cad-item small{display:block;font-size:10.5px;color:var(--muted) !important;font-weight:400}
-.cad-colors{display:flex;gap:6px;flex-wrap:wrap}
-.cad-colors button{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);cursor:pointer;padding:0}
-.cad-colors button.on{outline:2px solid var(--rosa);outline-offset:1px;border-color:transparent}
-.cad-pap{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.cad-pap button{border:1px solid var(--line);background:var(--surface2);border-radius:9px;padding:6px 4px;font-size:10.5px;cursor:pointer;color:var(--muted)}
-.cad-pap button.on{border-color:var(--rosa);color:var(--rosa);font-weight:700;background:var(--surface)}
+#view.wide{max-width:none;padding-left:20px;padding-right:20px}
 
-.cad-main{min-width:0;display:flex;flex-direction:column;gap:10px}
-.cad-tools{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:7px;display:flex;flex-wrap:wrap;gap:3px;align-items:center;box-shadow:var(--shadow);position:sticky;top:76px;z-index:15}
-.cad-tools .g{display:flex;gap:2px;align-items:center}
-.cad-tools .sep{width:1px;height:22px;background:var(--line);margin:0 5px}
-.cad-tools button{width:31px;height:31px;border:0;border-radius:8px;background:transparent;cursor:pointer;display:grid;place-items:center;font-size:13px;color:var(--text);flex:none}
+/* linha do topo */
+.cad-toprow{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:8px 10px;box-shadow:var(--shadow);margin-bottom:10px
+}
+.cad-lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-left:4px}
+.cad-seg{display:inline-flex;background:var(--surface2);border-radius:11px;padding:3px;gap:2px}
+.cad-pill{
+  border:0;background:transparent;border-radius:8px;padding:6px 11px;cursor:pointer;
+  font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap
+}
+.cad-pill:hover{color:var(--text)}
+.cad-pill.on{background:var(--surface);color:var(--rosa);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.cad-dots{display:inline-flex;gap:5px}
+.cad-dot{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0;position:relative}
+.cad-dot.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--rosa)}
+
+.cad-btn{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:600;
+  transition:background .14s,transform .12s;white-space:nowrap
+}
+.cad-btn:hover{background:var(--surface2)}
+.cad-btn:active{transform:scale(.97)}
+.cad-btn svg{width:16px;height:16px;flex:none}
+.cad-btn.primary{background:var(--grad);border:0;color:#fff;box-shadow:0 5px 14px rgba(108,63,168,.28)}
+.cad-btn.primary:hover{filter:brightness(1.06)}
+.cad-btn.sm{padding:6px 10px;font-size:12px}
+.cad-btn.sm svg{width:14px;height:14px}
+.cad-count{
+  background:rgba(0,0,0,.08);border-radius:99px;font-size:10.5px;padding:1px 6px;font-style:normal;font-weight:700
+}
+.cad-btn.primary .cad-count{background:rgba(255,255,255,.24)}
+
+/* barra de ferramentas */
+.cad-tools{
+  display:flex;flex-direction:column;gap:4px;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:7px 9px;box-shadow:var(--shadow);margin-bottom:8px
+}
+.cad-l1,.cad-l2{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.cad-l1{padding-bottom:4px;border-bottom:1px solid var(--line)}
+.cad-mini{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-right:5px}
+.cad-tools .g{display:flex;align-items:center;gap:2px}
+.cad-tools button{
+  width:32px;height:32px;border:0;border-radius:9px;background:transparent;cursor:pointer;
+  display:grid;place-items:center;color:var(--text);flex:none
+}
+.cad-tools button svg{width:18px;height:18px}
 .cad-tools button:hover{background:var(--surface2)}
 .cad-tools button.on{background:var(--grad);color:#fff}
-.cad-tools button.wide{width:auto;padding:0 10px;font-size:12px;font-weight:600}
-.cad-tools select{height:31px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-size:12px;padding:0 4px;max-width:118px}
-.cad-tools .sw{width:18px;height:18px;border-radius:5px;border:1px solid rgba(0,0,0,.15);cursor:pointer;padding:0}
+.cad-tools button.cad-btn{width:auto;padding:0 11px;height:32px;font-size:12px;gap:6px;background:var(--surface2)}
+.cad-tools button.cad-btn:hover{background:var(--line)}
+.cad-tools .sep{width:1px;height:20px;background:var(--line);margin:0 5px;flex:none}
+.cad-tools select{
+  height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);
+  color:var(--text);font-size:12.5px;padding:0 5px;max-width:108px;cursor:pointer
+}
+.cad-tools button.cad-mark{
+  width:24px;height:24px;border-radius:7px;border:1px solid rgba(0,0,0,.16);padding:0;
+  background:#fff;position:relative;overflow:hidden
+}
+.cad-tools button.cad-mark::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:56%;background:var(--m)
+}
+.cad-tools button.cad-mark:hover{transform:scale(1.1)}
+
+/* barra de ferramentas das cores de texto */
+.cad-tools #cadCores{display:flex;gap:3px}
+.cad-tools #cadCores button{width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,.16);padding:0;display:block}
+.cad-tools #cadCores button:hover{transform:scale(1.12)}
+
+/* título + carimbo */
+.sheet-meta{display:flex;align-items:center;gap:12px;padding:0 2px}
+.cad-tit{
+  flex:1;min-width:0;background:transparent;border:1px solid transparent;border-radius:9px;
+  padding:5px 9px;font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--muted);outline:none
+}
+.cad-tit:hover{border-color:var(--line)}
+.cad-tit:focus{border-color:var(--rosa);background:var(--surface);box-shadow:0 0 0 3px rgba(180,36,111,.14)}
+.cad-stamp{
+  font-size:11px;color:var(--muted);white-space:nowrap;background:var(--surface2);
+  padding:5px 11px;border-radius:99px
+}
+.cad-stamp b{color:var(--text);font-weight:700}
 
 /* folha */
 .sheet{
-  position:relative;width:100%;min-height:1180px;border-radius:12px;padding:64px 56px 88px;
-  background-color:var(--papel);color:var(--tinta);font-family:Georgia,'Times New Roman',serif;
-  font-size:16px;line-height:32px;box-shadow:0 18px 50px rgba(20,10,25,.18),0 0 0 1px rgba(0,0,0,.04);
-  background-attachment:local;overflow:hidden
+  position:relative;width:100%;min-height:1180px;border-radius:14px;
+  padding:66px 60px 92px;margin:0;
+  background-color:var(--papel);color:var(--tinta);
+  font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:32px;
+  box-shadow:0 16px 44px rgba(24,12,30,.16),0 0 0 1px rgba(0,0,0,.05);
+  overflow:hidden
 }
-.sheet[data-papel="pautado"]{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--regua) 31px 32px);background-position:0 70px}
-.sheet[data-papel="fino"]{line-height:24px;background-image:repeating-linear-gradient(to bottom,transparent 0 23px,var(--regua) 23px 24px);background-position:0 70px}
-.sheet[data-papel="quadric"]{line-height:28px;background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--regua) 27px 28px),repeating-linear-gradient(to right,transparent 0 27px,var(--regua) 27px 28px);background-position:0 70px,0 0}
-.sheet[data-papel="pontos"]{background-image:radial-gradient(var(--regua) 1.3px,transparent 1.3px);background-size:26px 26px;background-position:0 70px}
-.sheet[data-papel="margem"]{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--regua) 31px 32px);background-position:0 70px}
-.sheet[data-papel="margem"]::before{content:"";position:absolute;top:0;bottom:0;left:56px;width:1px;background:var(--marg)}
-.sheet[data-papel="liso"]{background-image:none}
-.sheet .doc{outline:none;min-height:1000px;position:relative;z-index:2}
-.sheet .doc:empty::before{content:attr(data-ph);color:var(--tinta);opacity:.3}
-.sheet .doc h1{font-size:30px;line-height:1.25;margin:0 0 10px}
-.sheet .doc h2{font-size:23px;line-height:1.3;margin:14px 0 6px}
-.sheet .doc h3{font-size:19px;line-height:1.35;margin:12px 0 4px}
-.sheet .doc p{margin:0 0 8px}
-.sheet .doc ul,.sheet .doc ol{margin:6px 0 10px;padding-left:26px}
-.sheet .doc li{margin:2px 0}
-.sheet .doc blockquote{margin:12px 0;padding:6px 16px;border-left:3px solid var(--rosa);opacity:.9;font-style:italic}
-.sheet .doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;line-height:1.5}
-.sheet .doc td,.sheet .doc th{border:1px solid var(--regua);padding:7px 9px;min-width:60px}
-.sheet .doc th{background:rgba(0,0,0,.04);font-weight:700}
-.sheet .doc a{color:#B4246F;text-decoration:underline}
-.sheet .doc hr{border:0;border-top:1px solid var(--regua);margin:16px 0}
-.sheet .doc .ck{display:flex;gap:9px;align-items:flex-start;margin:5px 0}
-.sheet .doc .ck input{margin-top:7px;width:16px;height:16px;flex:none;accent-color:#B4246F}
-.sheet .doc mark{padding:0 2px;border-radius:2px}
+.sheet[data-papel="fino"]{line-height:26px}
+.sheet[data-papel="margem"]{padding-left:84px}
+.sheet[data-papel="margem"]::before{
+  content:"";position:absolute;top:0;bottom:0;left:60px;width:1.5px;background:var(--marg);opacity:.75
+}
+.sheet .doc{
+  outline:none;min-height:1000px;position:relative;z-index:2;word-wrap:break-word;line-height:inherit;
+  background-repeat:repeat;background-attachment:local;background-position:0 0
+}
+/* pauta desenhada dentro do próprio texto: a régua cai sempre na base da linha */
+.sheet[data-papel="pautado"] .doc{
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--regua) 31px 32px)
+}
+.sheet[data-papel="fino"] .doc{
+  background-image:repeating-linear-gradient(to bottom,transparent 0 25px,var(--regua) 25px 26px)
+}
+.sheet[data-papel="quadric"] .doc{
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0 31px,var(--regua) 31px 32px),
+    repeating-linear-gradient(to right,transparent 0 31px,var(--regua) 31px 32px)
+}
+.sheet[data-papel="pontos"] .doc{
+  background-image:radial-gradient(var(--regua) 1.4px,transparent 1.4px);
+  background-size:32px 32px
+}
+.sheet[data-papel="margem"] .doc{
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--regua) 31px 32px)
+}
+.sheet .doc:empty::before{content:attr(data-ph);opacity:.32}
+/* ritmo: todo bloco ocupa exatamente uma linha da pauta */
+.sheet .doc > *{margin-top:0!important;margin-bottom:0!important}
+/* títulos herdam a linha da pauta, para nada sair do trilho */
+.sheet .doc h1{font-size:26px;line-height:inherit}
+.sheet .doc h2{font-size:20px;line-height:inherit;font-weight:700}
+.sheet .doc h3{font-size:17px;line-height:inherit}
+.sheet .doc p,.sheet .doc div{line-height:inherit;margin:0}
+.sheet .doc ul,.sheet .doc ol{margin:0;padding-left:26px}
+.sheet .doc li{margin:0;line-height:inherit}
+.sheet .doc blockquote{margin:0;padding:0 16px;border-left:3px solid var(--rosa);font-style:italic;line-height:inherit}
+.sheet .doc table{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px;line-height:1.55}
+.sheet .doc td,.sheet .doc th{border:1px solid var(--regua);padding:6px 9px;min-width:54px}
+.sheet .doc th{background:rgba(127,127,127,.10);font-weight:700}
+.sheet .doc a{color:#B4246F}
+.sheet .doc hr{border:0;border-top:1px solid var(--regua);margin:12px 0}
+.sheet .doc .ck{display:flex;gap:10px;align-items:flex-start}
+.sheet .doc .ck input{margin-top:9px;width:15px;height:15px;flex:none;accent-color:#B4246F}
+.sheet .doc mark{padding:0 2px;border-radius:2px;color:#1B1120}
 .sheet .ink{position:absolute;inset:0;z-index:3;pointer-events:none;touch-action:none}
 .sheet.drawing .ink{pointer-events:auto;cursor:crosshair}
-.sheet.drawing .doc{user-select:none}
-.sheet-foot{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:10.5px;letter-spacing:.06em;color:var(--tinta);opacity:.45;z-index:2;font-family:Inter,sans-serif}
-.sheet-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:0 4px}
-.sheet-meta b{color:var(--text);font-size:13px}
+.sheet-foot{
+  position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:10px;letter-spacing:.07em;
+  color:var(--tinta);opacity:.42;z-index:2;font-family:Inter,sans-serif
+}
 
+/* gaveta de folhas */
+.cad-drawer{
+  position:fixed;top:0;left:0;bottom:0;width:min(330px,88vw);background:var(--surface);
+  border-right:1px solid var(--line);z-index:80;padding:18px;overflow:auto;
+  transform:translateX(-102%);transition:transform .28s cubic-bezier(.3,.9,.4,1);
+  display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.25)
+}
+.cad-drawer.on{transform:translateX(0)}
+.cad-drawer-ovl{position:fixed;inset:0;background:rgba(12,6,16,.45);z-index:79;opacity:0;pointer-events:none;transition:opacity .25s}
+.cad-drawer-ovl.on{opacity:1;pointer-events:auto}
+.cad-list{display:flex;flex-direction:column;gap:3px;overflow:auto}
+.cad-item{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:0;border-radius:10px;
+  background:transparent;cursor:pointer;text-align:left;width:100%;color:var(--muted);font-size:13px;line-height:1.35
+}
+.cad-item:hover{background:var(--surface2);color:var(--text)}
+.cad-item.on{background:var(--surface2);color:var(--text);font-weight:600;box-shadow:inset 3px 0 0 var(--rosa)}
+.cad-item i{width:15px;height:19px;border-radius:2px;flex:none;margin-top:1px;border:1px solid var(--line);background:#fff}
+.cad-item span{min-width:0;flex:1}
+.cad-item b{display:block;font-weight:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cad-item small{display:block;font-size:10.5px;font-weight:400;opacity:.85}
+
+/* responsivo */
 @media (max-width:1080px){
-  .sheet{padding:44px 34px 80px;min-height:900px}
-  .sheet[data-papel="margem"]::before{left:26px}
+  .sheet{padding:48px 36px 84px;min-height:920px}
+  .sheet[data-papel="margem"]{padding-left:56px}
+  .sheet[data-papel="margem"]::before{left:36px}
 }
 @media (max-width:900px){
-  .cad-wrap{grid-template-columns:1fr}
-  .cad-side{position:static;flex-direction:row;gap:8px;overflow-x:auto;padding-bottom:2px}
-  .cad-side .box{min-width:220px;flex:none}
-  .cad-side .box:first-child{min-width:auto;flex:1}
-  .cad-list{max-height:none;flex-direction:row}
-  .cad-item{width:auto;min-width:150px}
-  .cad-tools{top:58px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
-  .cad-tools select{max-width:74px;font-size:11px;padding:0 2px}
-  .cad-tools button{width:29px;height:29px}
-  .cad-tools button.wide{padding:0 8px;font-size:11.5px}
-  .sheet-meta input{max-width:190px!important;font-size:14px!important}
-  .sheet{padding:32px 20px 70px;font-size:15px}
+  .cad-toprow{gap:7px 6px;padding:7px;border-radius:12px}
+  .cad-lbl{display:none}
+  /* faixa 1: Folhas · cores · Nova folha   |   faixa 2: papéis */
+  .cad-btn[data-act="cadAbrirDrawer"]{order:0;flex:0 0 auto;padding:6px 9px}
+  .cad-dots{order:1;flex:1 1 auto;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .cad-btn.primary[data-act="cadNova"]{order:2;flex:0 0 auto;padding:6px 10px;margin-left:auto}
+  .cad-btn.primary[data-act="cadNova"] span{display:inline}
+  .cad-seg{order:3;flex:1 1 100%;overflow-x:auto;scrollbar-width:none;scrollbar-width:none}
+  .cad-seg .cad-pill{padding:5px 10px;font-size:11.5px}
+  .cad-dot{width:21px;height:21px}
+  .cad-l1,.cad-l2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .cad-tools{padding:6px;gap:3px}
+  .cad-mini{display:none}
+  .cad-tools select{max-width:84px;font-size:11.5px;padding:0 2px}
+  .cad-tools button{width:30px;height:30px}
+  .cad-tools button.cad-btn{padding:0 8px}
+  .cad-tools button.cad-btn span{display:none}
+  .sheet{padding:26px 18px 72px;font-size:15px;line-height:28px;border-radius:10px}
+  .sheet[data-papel="pautado"] .doc,.sheet[data-papel="quadric"] .doc,.sheet[data-papel="margem"] .doc{
+    background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--regua) 27px 28px)
+  }
+  .sheet[data-papel="quadric"] .doc{
+    background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--regua) 27px 28px),
+      repeating-linear-gradient(to right,transparent 0 27px,var(--regua) 27px 28px)
+  }
+  .sheet[data-papel="fino"]{line-height:24px}
+  .sheet[data-papel="fino"] .doc{background-image:repeating-linear-gradient(to bottom,transparent 0 23px,var(--regua) 23px 24px)}
+  .sheet[data-papel="margem"]{padding-left:34px}
+  .sheet[data-papel="margem"]::before{left:18px}
+  .sheet .doc h1,.sheet .doc h2,.sheet .doc h3,.sheet .doc p,.sheet .doc li{line-height:inherit}
+  .sheet .doc h1{font-size:21px}
+  .sheet .doc h2{font-size:18px}
+  .sheet .doc h3{font-size:16px}
+  .cad-tit{font-size:15px;padding:6px 4px}
+  .cad-stamp{display:none}
   #view.wide{padding-left:10px;padding-right:10px}
+}
+@media print{
+  .sheet{box-shadow:none;min-height:auto}
+  .cad-toprow,.cad-tools,.cad-drawer,.cad-stamp{display:none!important}
 }
 </style>
 </head>
@@ -663,7 +797,16 @@ function render() {
   _v.className = VISTA === 'caderno' ? 'wide' : '';
   _v.innerHTML = v.html;
   renderNav();
-  if (VISTA === 'caderno') { try { cadPintarTracos(); cadLigarCaneta(); cadPintarPen(); } catch (e) { } }
+  if (VISTA === 'caderno') {
+    try {
+      const cc = document.getElementById('cadCores');
+      if (cc && !cc.children.length) {
+        cc.innerHTML = ['#1B1120', '#B4246F', '#6C3FA8', '#12726B', '#B45309', '#B42318', '#1D4ED8', '#6B7280']
+          .map(c => '<button class="sw" data-cmd="foreColor" data-v="' + c + '" title="Cor do texto" aria-label="Cor do texto" style="background:' + c + '"></button>').join('');
+      }
+      cadPintarTracos(); cadLigarCaneta(); cadPintarPen();
+    } catch (e) { }
+  }
   document.getElementById('mfSem').textContent = hm(totalSemana());
   document.getElementById('mfRev').textContent = revisoesPend();
   document.documentElement.className = S.cfg.tema === 'escuro' ? 'escuro' : 'claro';
@@ -1403,23 +1546,60 @@ VIEWS.crono = (function (orig) {
 const CAD_KEY = 'planner-caderno-v1';
 
 const PAPERS = ['liso', 'pautado', 'fino', 'quadric', 'pontos', 'margem'];
-const PAPER_LBL = { liso: 'Liso', pautado: 'Pautado', fino: 'Pautado fino', quadric: 'Quadriculado', pontos: 'Pontos', margem: 'Com margem' };
-// fundo da folha · cor da régua · cor da tinta e da margem
+const PAPER_LBL = { liso: 'Liso', pautado: 'Pautado', fino: 'Fino', quadric: 'Quadriculado', pontos: 'Pontos', margem: 'Margem' };
 const PAPER_COLORS = [
-  { id: 'branco', nome: 'Branco', bg: '#FFFFFF', regua: '#DDE5EC', tinta: '#1B1120', marg: '#E8A2A2' },
-  { id: 'creme', nome: 'Creme', bg: '#FBF5E6', regua: '#E8DCC0', tinta: '#2A2118', marg: '#D9A3A3' },
-  { id: 'rosa', nome: 'Rosa', bg: '#FDF2F7', regua: '#F3D6E4', tinta: '#2B1220', marg: '#E48CB0' },
-  { id: 'azul', nome: 'Azul claro', bg: '#F2F7FC', regua: '#D5E3F0', tinta: '#11202C', marg: '#93B7D6' },
-  { id: 'verde', nome: 'Verde', bg: '#F2F8F1', regua: '#D5E6D3', tinta: '#152214', marg: '#9DC49A' },
-  { id: 'escuro', nome: 'Escuro', bg: '#22212A', regua: '#3A3946', tinta: '#F2EFF5', marg: '#7A6E8C' }
+  { id: 'branco', nome: 'Branco', bg: '#FFFFFF', regua: '#DCE4EC', tinta: '#1B1120', marg: '#E8A2A2' },
+  { id: 'creme', nome: 'Creme', bg: '#FBF5E6', regua: '#E6DABE', tinta: '#2A2118', marg: '#D9A3A3' },
+  { id: 'rosa', nome: 'Rosa', bg: '#FDF2F7', regua: '#F1D2E1', tinta: '#2B1220', marg: '#E48CB0' },
+  { id: 'azul', nome: 'Azul', bg: '#F2F7FC', regua: '#D2E1EF', tinta: '#11202C', marg: '#93B7D6' },
+  { id: 'verde', nome: 'Verde', bg: '#F2F8F1', regua: '#D2E4D0', tinta: '#152214', marg: '#9DC49A' },
+  { id: 'escuro', nome: 'Escuro', bg: '#23222B', regua: '#3C3B49', tinta: '#F3F0F6', marg: '#7A6E8C' }
 ];
+
+/* ---------- ícones (SVG 24×24) ---------- */
+const IC = (p, extra) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '>' + p + '</svg>';
+const ICO = {
+  undo: IC('<path d="M9 14L4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 0 12h-3"/>'),
+  redo: IC('<path d="M15 14l5-5-5-5"/><path d="M20 9h-9a6 6 0 0 0 0 12h3"/>'),
+  bold: IC('<path d="M7 4h6.5a4 4 0 0 1 0 8H7zM7 12h7.5a4 4 0 0 1 0 8H7z"/>', ' stroke-width="2.1"'),
+  italic: IC('<path d="M15 4h-5M14 20H9M14.5 4L10 20"/>'),
+  under: IC('<path d="M7 4v7a5 5 0 0 0 10 0V4M5 21h14"/>'),
+  strike: IC('<path d="M5 12h14M8 6.5A3.6 3.6 0 0 1 11.5 4h2a3.5 3.5 0 0 1 2.6 5M8.2 17A3.6 3.6 0 0 0 11.4 20h2.2a3.5 3.5 0 0 0 2.4-5.6"/>'),
+  sup: IC('<path d="M4 18l7-9M11 18L4 9"/><path d="M16 9h4M18 7v2h2v2h-4"/>'),
+  sub: IC('<path d="M4 15l7-9M11 15L4 6"/><path d="M16 17h4M18 15v2h2v2h-4"/>'),
+  left: IC('<path d="M4 6h16M4 12h10M4 18h13"/>'),
+  center: IC('<path d="M4 6h16M7 12h10M6 18h12"/>'),
+  right: IC('<path d="M4 6h16M10 12h10M7 18h13"/>'),
+  just: IC('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+  ul: IC('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1.4" fill="currentColor"/><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="5" cy="18" r="1.4" fill="currentColor"/>'),
+  ol: IC('<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5h1v3M3.6 11h1.8l-1.8 2h2M3.6 16h1.8v1.6H3.8h1.6V19H3.6"/>', ' stroke-width="1.5"'),
+  out: IC('<path d="M10 6h10M10 12h10M10 18h10M6 8l-3 4 3 4"/>'),
+  ind: IC('<path d="M10 6h10M10 12h10M10 18h10M3 8l3 4-3 4"/>'),
+  table: IC('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/>'),
+  link: IC('<path d="M10 13a4 4 0 0 0 6 .5l2-2a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 11a4 4 0 0 0-6-.5l-2 2A4 4 0 0 0 11.6 18l1-1"/>'),
+  check: IC('<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12.2l2.6 2.6L16.4 9"/>'),
+  hr: IC('<path d="M4 12h16"/><path d="M4 7h4M4 17h4"/>'),
+  pen: IC('<path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/>'),
+  eraser: IC('<path d="M8 20H5l-2-2 9-9 6 6-5 5z"/><path d="M11 9l6 6"/><path d="M14 20h6"/>'),
+  undoStroke: IC('<path d="M4 10h11a4 4 0 0 1 0 8H9"/><path d="M8 6l-4 4 4 4"/>'),
+  broom: IC('<path d="M14 4l6 6-4 4-6-6z"/><path d="M10 8L4 14a4 4 0 0 0 0 6h6l0-6z"/>'),
+  print: IC('<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 16h10v5H7z"/>'),
+  download: IC('<path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M4 19h16"/>'),
+  trash: IC('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>'),
+  plus: IC('<path d="M12 5v14M5 12h14"/>'),
+  search: IC('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),
+  folder: IC('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+  pages: IC('<rect x="4" y="3" width="12" height="18" rx="2"/><path d="M8 21h8a2 2 0 0 0 2-2V7"/>'),
+  clear: IC('<path d="M6 6l12 12M18 6L6 18"/>'),
+  close: IC('<path d="M18 6L6 18M6 6l12 12"/>')
+};
 
 let CAD = { folhas: [], atual: null, filtro: '', pasta: 'todas' };
 
 function cadLoad() {
   try {
     const raw = localStorage.getItem(CAD_KEY);
-    if (raw) { CAD = JSON.parse(raw); }
+    if (raw) CAD = JSON.parse(raw);
   } catch (e) { }
   if (!CAD || !Array.isArray(CAD.folhas)) CAD = { folhas: [], atual: null, filtro: '', pasta: 'todas' };
   CAD.filtro = '';
@@ -1428,18 +1608,15 @@ function cadLoad() {
     if (!CAD.folhas.length) {
       const f = {
         id: uid(), titulo: 'Bem-vinda ao seu caderno', pasta: 'Meus estudos',
-        papel: 'pautado', cor: 'branco', tracos: [],
-        demo: 1, criado: Date.now(), upd: Date.now(),
+        papel: 'pautado', cor: 'branco', tracos: [], demo: 1,
+        criado: Date.now(), upd: Date.now(),
         html: '<h2>Bem-vinda ao seu caderno</h2>' +
-          '<p>Esta folha é um <b>exemplo</b> para você ver o que dá para fazer. Apague quando quiser — o botão da lixeira fica na barra de cima.</p>' +
-          '<ul><li><b>Escreva</b> direto na página, como no Word;</li>' +
-          '<li>Use <i>itálico</i>, <u>sublinhado</u>, listas e <mark style="background:#FFE27A">marca-texto</mark>;</li>' +
-          '<li>Escolha a <b>fonte</b>, o <b>tamanho</b> e o <b>alinhamento</b> na barra;</li>' +
-          '<li>Mude o <b>papel</b> (pautado, quadriculado, pontos, com margem) e a <b>cor da folha</b>.</li></ul>' +
-          '<p>Quer desenhar à mão, fazer uma seta ou circular algo? Toque no <b>✎</b> e escreva com o dedo ou a caneta na tela.</p>' +
-          '<div class="ck"><input type="checkbox"><span>Testar a caneta nesta folha</span></div>' +
-          '<div class="ck"><input type="checkbox"><span>Mudar o papel para quadriculado</span></div>' +
-          '<p style="opacity:.75"><i>Tudo fica salvo neste aparelho. Para levar para outro, use Ajustes → Baixar backup.</i></p>'
+          '<p>Esta folha é um exemplo: apague quando quiser (lixeira no canto da barra).</p>' +
+          '<p>Escreva direto na página, como num documento. A barra de cima tem <strong>fonte</strong>, <strong>tamanho</strong>, <strong>negrito</strong>, <strong>alinhamento</strong> e listas.</p>' +
+          '<p>O marca-texto amarelo é o que mais ajuda em resumo de lei. Use as três cores ao lado do "A".</p>' +
+          '<p>Abaixo do título, à esquerda, você troca o <strong>tipo de papel</strong> e a <strong>cor da folha</strong>.</p>' +
+          '<p>Para desenhar à mão — circular uma palavra, fazer uma seta — toque na <strong>caneta</strong> e escreva com o dedo ou a caneta na tela.</p>' +
+          '<p><em>Tudo fica salvo neste aparelho. Para levar ao celular, use Ajustes → Baixar backup.</em></p>'
       };
       CAD.folhas.push(f);
       CAD.atual = f.id;
@@ -1454,7 +1631,6 @@ function cadSave() {
 function cadAtual() { return CAD.folhas.find(f => f.id === CAD.atual) || null; }
 function cadPapel(f) { return PAPER_COLORS.find(p => p.id === (f && f.cor)) || PAPER_COLORS[0]; }
 function cadNova(pasta) {
-  const n = CAD.folhas.length + 1;
   const f = {
     id: uid(), titulo: '', pasta: pasta || 'Meus estudos',
     papel: 'pautado', cor: 'branco', html: '', tracos: [],
@@ -1469,6 +1645,7 @@ function cadAbrir(id) {
   cadSalvarAtual();
   CAD.atual = id;
   cadSave();
+  cadFecharDrawer();
   cadRender();
 }
 function cadSalvarAtual() {
@@ -1482,12 +1659,24 @@ function cadSalvarAtual() {
   cadSave();
 }
 
+/* ---------- drawer de folhas ---------- */
+function cadAbrirDrawer() {
+  const d = document.getElementById('cadDrawer'), o = document.getElementById('cadDrawerOvl');
+  if (d) d.classList.add('on');
+  if (o) o.classList.add('on');
+}
+function cadFecharDrawer() {
+  const d = document.getElementById('cadDrawer'), o = document.getElementById('cadDrawerOvl');
+  if (d) d.classList.remove('on');
+  if (o) o.classList.remove('on');
+}
+
 /* ---------- tela ---------- */
 function cadTela() {
   const f = cadAtual();
   const pastas = ['todas', ...new Set(CAD.folhas.map(x => x.pasta || 'Meus estudos'))];
   const lista = CAD.folhas
-    .filter(x => (CAD.pasta === 'todas' || (x.pasta || 'Meus estudos') === CAD.pasta))
+    .filter(x => CAD.pasta === 'todas' || (x.pasta || 'Meus estudos') === CAD.pasta)
     .filter(x => !CAD.filtro || ((x.titulo || '') + ' ' + (x.pasta || '')).toLowerCase().includes(CAD.filtro))
     .sort((a, b) => b.upd - a.upd);
 
@@ -1497,84 +1686,95 @@ function cadTela() {
       '<i style="background:' + p.bg + ';border-color:' + p.regua + '"></i>' +
       '<span><b>' + esc((x.titulo || '').trim() || 'Folha sem título') + '</b>' +
       '<small>' + esc(x.pasta || '') + ' · ' + linda(keyD(new Date(x.upd))) + '</small></span></button>';
-  }).join('') || '<p class="tiny muted" style="padding:6px 4px">Nenhuma folha aqui.</p>';
+  }).join('') || '<p class="tiny muted" style="padding:6px 4px">Nenhuma folha nesta pasta.</p>';
 
   const p = cadPapel(f);
-  const corBtns = PAPER_COLORS.map(c =>
-    '<button data-act="cadCor" data-c="' + c.id + '" title="' + c.nome + '" style="background:' + c.bg + ';border-color:' + (f && f.cor === c.id ? 'var(--rosa)' : c.regua) + '" aria-label="Papel ' + c.nome + '"></button>').join('');
   const papBtns = PAPERS.map(k =>
-    '<button data-act="cadPapel" data-p="' + k + '" class="' + (f && f.papel === k ? 'on' : '') + '">' + PAPER_LBL[k] + '</button>').join('');
+    '<button class="cad-pill ' + (f && f.papel === k ? 'on' : '') + '" data-act="cadPapel" data-p="' + k + '" title="Papel ' + PAPER_LBL[k] + '">' + PAPER_LBL[k] + '</button>').join('');
+  const corBtns = PAPER_COLORS.map(c =>
+    '<button class="cad-dot ' + (f && f.cor === c.id ? 'on' : '') + '" data-act="cadCor" data-c="' + c.id + '" title="Folha ' + c.nome + '" aria-label="Folha ' + c.nome +
+    '" style="background:' + c.bg + ';border-color:' + c.regua + '"></button>').join('');
 
-  return '<div class="cad-wrap">' +
-    '<div class="cad-side">' +
-      '<div class="box">' +
-        '<div class="row" style="gap:6px;margin-bottom:8px"><input class="in" id="cadBusca" placeholder="Buscar folha…" value="' + esc(CAD.filtro) + '" data-act="cadFiltrar" style="padding:7px 9px;font-size:12.5px">' +
-        '<button class="icobtn" data-act="cadNova" title="Nova folha" aria-label="Nova folha" style="width:33px;height:33px;flex:none"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>' +
-        '<div class="cad-list">' + itens + '</div>' +
-      '</div>' +
-      '<div class="box"><h3>Papel</h3><div class="cad-pap">' + papBtns + '</div></div>' +
-      '<div class="box"><h3>Cor da folha</h3><div class="cad-colors">' + corBtns + '</div>' +
-        '<div class="row" style="gap:6px;margin-top:9px"><select class="in" data-act="cadPasta" style="padding:6px 8px;font-size:12px">' +
-        pastas.map(x => '<option value="' + esc(x) + '"' + (CAD.pasta === x ? ' selected' : '') + '>' + (x === 'todas' ? 'Todas as pastas' : esc(x)) + '</option>').join('') +
-        '</select><button class="icobtn" data-act="cadNovaPasta" title="Nova pasta" style="width:31px;height:31px;flex:none"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>' +
-      '</div>' +
+  const btn = (act, icon, title, cls) => '<button data-act="' + act + '" title="' + title + '" aria-label="' + title + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + icon + '</button>';
+  const cmd = (c, icon, title, v) => '<button data-cmd="' + c + '"' + (v ? ' data-v="' + v + '"' : '') + ' title="' + title + '" aria-label="' + title + '">' + icon + '</button>';
+
+  return '<div class="cad-drawer-ovl" id="cadDrawerOvl" data-act="cadFecharDrawer"></div>' +
+    '<aside class="cad-drawer" id="cadDrawer">' +
+    '<div class="row between" style="margin-bottom:10px"><b style="font-size:14px">Minhas folhas</b>' +
+    '<button class="icobtn" data-act="cadFecharDrawer" aria-label="Fechar">' + ICO.close + '</button></div>' +
+    '<div class="row" style="gap:6px;margin-bottom:10px"><input class="in" id="cadBusca" placeholder="Buscar…" value="' + esc(CAD.filtro) + '" data-act="cadFiltrar" style="padding:7px 10px;font-size:12.5px">' +
+    '<button class="icobtn" data-act="cadNova" title="Nova folha" aria-label="Nova folha" style="flex:none">' + ICO.plus + '</button></div>' +
+    '<div class="row" style="gap:6px;margin-bottom:10px"><select class="in" data-act="cadPasta" style="padding:6px 8px;font-size:12px">' +
+    pastas.map(x => '<option value="' + esc(x) + '"' + (CAD.pasta === x ? ' selected' : '') + '>' + (x === 'todas' ? 'Todas as pastas' : esc(x)) + '</option>').join('') +
+    '</select><button class="icobtn" data-act="cadNovaPasta" title="Nova pasta" aria-label="Nova pasta" style="flex:none">' + ICO.folder + '</button></div>' +
+    '<div class="cad-list">' + itens + '</div>' +
+    '</aside>' +
+
+    '<div class="cad-wrap">' +
+    '<div class="cad-toprow">' +
+    '<button class="cad-btn" data-act="cadAbrirDrawer" title="Lista de folhas">' + ICO.pages + '<span>Folhas</span><i class="cad-count">' + CAD.folhas.length + '</i></button>' +
+    '<span class="cad-lbl">Papel</span><div class="cad-seg">' + papBtns + '</div>' +
+    '<span class="cad-lbl">Cor</span><div class="cad-dots">' + corBtns + '</div>' +
+    '<span class="sp"></span>' +
+    '<button class="cad-btn primary" data-act="cadNova" title="Nova folha">' + ICO.plus + '<span>Nova folha</span></button>' +
     '</div>' +
 
-    '<div class="cad-main">' +
-      '<div class="cad-tools" id="cadTools">' +
-        '<div class="g">' +
-        '<button data-cmd="undo" title="Desfazer (Ctrl+Z)">↶</button><button data-cmd="redo" title="Refazer">↷</button></div>' +
-        '<span class="sep"></span>' +
-        '<select data-act="cadBloco" title="Estilo do parágrafo"><option value="p">Texto</option><option value="h1">Título</option><option value="h2">Subtítulo</option><option value="h3">Seção</option><option value="blockquote">Citação</option></select>' +
-        '<select data-act="cadFonte" title="Fonte"><option value="Georgia,serif">Georgia</option><option value="\'Times New Roman\',serif">Times</option><option value="Inter,sans-serif">Inter</option><option value="\'Segoe UI\',sans-serif">Segoe</option><option value="\'Courier New\',monospace">Courier</option><option value="\'Brush Script MT\',cursive">Manuscrita</option></select>' +
-        '<select data-act="cadTam" title="Tamanho"><option value="14">14</option><option value="16" selected>16</option><option value="18">18</option><option value="20">20</option><option value="24">24</option><option value="28">28</option></select>' +
-        '<span class="sep"></span>' +
-        '<div class="g"><button data-cmd="bold" title="Negrito"><b>B</b></button><button data-cmd="italic" title="Itálico"><i>I</i></button>' +
-        '<button data-cmd="underline" title="Sublinhado"><u>U</u></button><button data-cmd="strikeThrough" title="Riscado"><s>S</s></button>' +
-        '<button data-cmd="superscript" title="Sobrescrito">x²</button><button data-cmd="subscript" title="Subscrito">x₂</button></div>' +
-        '<span class="sep"></span>' +
-        '<div class="g"><button data-cmd="justifyLeft" title="Alinhar à esquerda">⯇</button><button data-cmd="justifyCenter" title="Centralizar">≡</button>' +
-        '<button data-cmd="justifyRight" title="Alinhar à direita">⯈</button><button data-cmd="justifyFull" title="Justificar">☰</button></div>' +
-        '<span class="sep"></span>' +
-        '<div class="g"><button data-cmd="insertUnorderedList" title="Lista">•</button><button data-cmd="insertOrderedList" title="Lista numerada">1.</button>' +
-        '<button data-cmd="outdent" title="Diminuir recuo">⇤</button><button data-cmd="indent" title="Aumentar recuo">⇥</button></div>' +
-        '<span class="sep"></span>' +
-        '<span class="g" id="cadCores"></span>' +
-        '<div class="g"><button data-cmd="hiliteColor" data-v="#FFE27A" title="Marca-texto amarelo" style="background:#FFE27A;border-radius:8px;width:26px;height:26px;border:1px solid rgba(0,0,0,.12)"></button>' +
-        '<button data-cmd="hiliteColor" data-v="#CDE7FF" title="Marca-texto azul" style="background:#CDE7FF;border-radius:8px;width:26px;height:26px;border:1px solid rgba(0,0,0,.12)"></button>' +
-        '<button data-cmd="hiliteColor" data-v="#FFD3E6" title="Marca-texto rosa" style="background:#FFD3E6;border-radius:8px;width:26px;height:26px;border:1px solid rgba(0,0,0,.12)"></button>' +
-        '<button data-cmd="removeFormat" title="Limpar formatação">✕</button></div>' +
-        '<span class="sep"></span>' +
-        '<div class="g"><button data-act="cadTabela" title="Inserir tabela">▦</button><button data-act="cadLink" title="Inserir link">🔗</button>' +
-        '<button data-act="cadCaixa" title="Caixa de marcar">☑</button><button data-cmd="insertHorizontalRule" title="Linha">—</button></div>' +
-        '<span class="sep"></span>' +
-        '<div class="g"><button data-act="cadCaneta" id="cadPenBtn" title="Caneta (desenhar)">✎</button>' +
-        '<button data-act="cadBorracha" title="Borracha">⌫</button>' +
-        '<button data-act="cadDesfazerTraco" title="Desfazer traço">⤺</button>' +
-        '<button data-act="cadLimparTracos" title="Apagar desenhos">⌫⌫</button></div>' +
-        '<span class="sp"></span>' +
-        '<div class="g"><button data-act="cadImprimir" title="Imprimir" class="wide">Imprimir</button>' +
-        '<button data-act="cadExportar" title="Salvar como arquivo" class="wide">Baixar</button>' +
-        '<button data-act="cadApagar" title="Apagar folha">🗑</button></div>' +
-      '</div>' +
+    '<div class="cad-tools" id="cadTools">' +
+    '<div class="cad-l1">' +
+    '<div class="g">' + cmd('undo', ICO.undo, 'Desfazer') + cmd('redo', ICO.redo, 'Refazer') + '</div>' +
+    '<span class="sep"></span>' +
+    '<select data-act="cadBloco" title="Estilo do parágrafo" aria-label="Estilo do parágrafo">' +
+    '<option value="p">Texto</option><option value="h1">Título</option><option value="h2">Subtítulo</option><option value="h3">Seção</option><option value="blockquote">Citação</option></select>' +
+    '<select data-act="cadFonte" title="Fonte" aria-label="Fonte">' +
+    '<option value="Georgia,serif">Georgia</option><option value="Times New Roman,serif">Times</option><option value="Inter,sans-serif">Inter</option>' +
+    '<option value="Segoe UI,sans-serif">Segoe</option><option value="Courier New,monospace">Courier</option><option value="Brush Script MT,cursive">Manuscrita</option></select>' +
+    '<select data-act="cadTam" title="Tamanho" aria-label="Tamanho da letra">' +
+    '<option value="14">14</option><option value="16" selected>16</option><option value="18">18</option><option value="20">20</option><option value="24">24</option><option value="28">28</option></select>' +
+    '<span class="sep"></span>' +
+    '<div class="g">' + cmd('bold', ICO.bold, 'Negrito') + cmd('italic', ICO.italic, 'Itálico') + cmd('underline', ICO.under, 'Sublinhado') +
+    cmd('strikeThrough', ICO.strike, 'Riscado') + cmd('superscript', ICO.sup, 'Sobrescrito') + cmd('subscript', ICO.sub, 'Subscrito') + '</div>' +
+    '<span class="sep"></span>' +
+    '<div class="g">' + cmd('justifyLeft', ICO.left, 'Alinhar à esquerda') + cmd('justifyCenter', ICO.center, 'Centralizar') +
+    cmd('justifyRight', ICO.right, 'Alinhar à direita') + cmd('justifyFull', ICO.just, 'Justificar') + '</div>' +
+    '<span class="sep"></span>' +
+    '<div class="g">' + cmd('insertUnorderedList', ICO.ul, 'Lista com marcadores') + cmd('insertOrderedList', ICO.ol, 'Lista numerada') +
+    cmd('outdent', ICO.out, 'Diminuir recuo') + cmd('indent', ICO.ind, 'Aumentar recuo') + '</div>' +
+    '</div>' +
+    '<div class="cad-l2">' +
+    '<div class="g" id="cadCoresWrap"><span class="cad-mini">Cor</span><div class="g" id="cadCores"></div></div>' +
+    '<div class="g"><button class="cad-mark" data-cmd="hiliteColor" data-v="#FFE27A" title="Marca-texto amarelo" aria-label="Marca-texto amarelo" style="--m:#FFE27A"></button>' +
+    '<button class="cad-mark" data-cmd="hiliteColor" data-v="#CDE7FF" title="Marca-texto azul" aria-label="Marca-texto azul" style="--m:#CDE7FF"></button>' +
+    '<button class="cad-mark" data-cmd="hiliteColor" data-v="#FFD3E6" title="Marca-texto rosa" aria-label="Marca-texto rosa" style="--m:#FFD3E6"></button>' +
+    cmd('removeFormat', ICO.clear, 'Limpar formatação') + '</div>' +
+    '<span class="sep"></span>' +
+    '<div class="g">' + btn('cadTabela', ICO.table, 'Inserir tabela') + btn('cadLink', ICO.link, 'Inserir link') +
+    btn('cadCaixa', ICO.check, 'Caixa de marcar') + cmd('insertHorizontalRule', ICO.hr, 'Linha divisória') + '</div>' +
+    '<span class="sep"></span>' +
+    '<div class="g"><button data-act="cadCaneta" id="cadPenBtn" title="Caneta — desenhar na folha" aria-label="Caneta">' + ICO.pen + '</button>' +
+    btn('cadBorracha', ICO.eraser, 'Borracha') + btn('cadDesfazerTraco', ICO.undoStroke, 'Desfazer traço') + btn('cadLimparTracos', ICO.broom, 'Apagar desenhos') + '</div>' +
+    '<span class="sp"></span>' +
+    '<div class="g"><button data-act="cadImprimir" title="Imprimir" class="cad-btn sm">' + ICO.print + '<span>Imprimir</span></button>' +
+    '<button data-act="cadExportar" title="Baixar a folha" class="cad-btn sm">' + ICO.download + '<span>Baixar</span></button>' +
+    btn('cadApagar', ICO.trash, 'Apagar esta folha') + '</div>' +
+    '</div>' +
+    '</div>' +
 
-      (f ? '<div class="sheet-meta">' +
-        '<input id="cadTit" class="in" style="max-width:420px;font-weight:700;font-size:15px;background:transparent;border-color:transparent;padding:5px 8px" value="' + esc(f.titulo) + '" placeholder="Título da folha" data-act="cadTitulo">' +
-        '<span class="sp"></span><span id="cadStatus">' + (f.tracos || []).length + ' traços</span>' +
-        '<span class="tiny">' + PAPER_LBL[f.papel] + ' · ' + cadPapel(f).nome + '</span></div>' +
-        '<div class="sheet" id="cadSheet" data-papel="' + (PAPERS.includes(f.papel) ? f.papel : 'pautado') + '" style="--papel:' + p.bg + ';--regua:' + p.regua + ';--tinta:' + p.tinta + ';--marg:' + p.marg + '">' +
-        '<div class="doc" id="cadDoc" contenteditable="true" spellcheck="true" data-ph="Comece a escrever…">' + (f.html || '') + '</div>' +
-        '<svg class="ink" id="cadInk" viewBox="0 0 1000 1300" preserveAspectRatio="none"></svg>' +
-        '<div class="sheet-foot">Dra. Marcela Melo Rodrigues · OAB/SP 455.495</div>' +
-        '</div>'
-        : '<div class="card" style="text-align:center;padding:60px 24px"><h2 style="font-size:19px;margin-bottom:8px">Seu caderno está aqui</h2>' +
-        '<p class="small muted" style="max-width:430px;margin:0 auto 18px">Página larga para escrever, formatar como no Word e desenhar à mão — tudo salvo neste aparelho.</p>' +
-        '<button class="btn primary" data-act="cadNova">Criar a primeira folha</button></div>') +
+    (f ? '<div class="sheet-meta">' +
+      '<input id="cadTit" class="cad-tit" value="' + esc(f.titulo) + '" placeholder="Título da folha" maxlength="80" data-act="cadTitulo">' +
+      '<span class="cad-stamp"><b id="cadStatus">' + (f.tracos || []).length + '</b> traços · ' + PAPER_LBL[f.papel] + ' · ' + cadPapel(f).nome + '</span>' +
       '</div>' +
+      '<div class="sheet" id="cadSheet" data-papel="' + (PAPERS.includes(f.papel) ? f.papel : 'pautado') + '" style="--papel:' + p.bg + ';--regua:' + p.regua + ';--tinta:' + p.tinta + ';--marg:' + p.marg + '">' +
+      '<div class="doc" id="cadDoc" contenteditable="true" spellcheck="true" data-ph="Comece a escrever…">' + (f.html || '') + '</div>' +
+      '<svg class="ink" id="cadInk" viewBox="0 0 1000 1300" preserveAspectRatio="none"></svg>' +
+      '<div class="sheet-foot">Dra. Marcela Melo Rodrigues · OAB/SP 455.495</div>' +
+      '</div>'
+      : '<div class="card" style="text-align:center;padding:60px 24px;max-width:620px;margin:0 auto"><h2 style="font-size:19px;margin-bottom:8px">Seu caderno está aqui</h2>' +
+      '<p class="small muted" style="margin:0 0 18px">Página ampla para escrever, formatar como no Word e desenhar à mão — tudo salvo neste aparelho.</p>' +
+      '<button class="btn primary" data-act="cadNova">Criar a primeira folha</button></div>') +
     '</div>';
 }
 
-/* ---------- pintar folha + traços ---------- */
+/* ---------- traços ---------- */
 function cadPintarTracos() {
   const svg = document.getElementById('cadInk');
   const f = cadAtual();
@@ -1600,7 +1800,7 @@ function cadLigarCaneta() {
   const svg = document.getElementById('cadInk');
   const sheet = document.getElementById('cadSheet');
   if (!svg || !sheet) return;
-  svg.setAttribute('viewBox', '0 0 1000 ' + 1300);
+  svg.setAttribute('viewBox', '0 0 1000 1300');
   const pos = e => {
     const r = svg.getBoundingClientRect();
     return [((e.clientX - r.left) / r.width) * 1000, ((e.clientY - r.top) / r.height) * 1300];
@@ -1664,25 +1864,43 @@ function cadLigarCaneta() {
 function cadStatusTxt() {
   const s = document.getElementById('cadStatus');
   const f = cadAtual();
-  if (s && f) s.textContent = (f.tracos || []).length + ' traços';
+  if (s && f) s.textContent = (f.tracos || []).length;
 }
 
 /* ---------- ações ---------- */
 const CADACT = {};
 
+CADACT.cadAbrirDrawer = () => cadAbrirDrawer();
+CADACT.cadFecharDrawer = () => cadFecharDrawer();
 CADACT.cadNova = () => {
   cadSalvarAtual();
   cadNova(CAD.pasta === 'todas' ? 'Meus estudos' : CAD.pasta);
+  cadFecharDrawer();
   cadRender();
   setTimeout(() => { const d = document.getElementById('cadDoc'); if (d) d.focus(); }, 80);
 };
 CADACT.cadAbrir = el => cadAbrir(el.dataset.id);
-CADACT.cadFiltrar = el => { CAD.filtro = el.value.toLowerCase(); cadRender(); const b = document.getElementById('cadBusca'); if (b) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); } };
+CADACT.cadFiltrar = el => {
+  CAD.filtro = el.value.toLowerCase();
+  const box = document.querySelector('.cad-list');
+  if (!box) return;
+  const lista = CAD.folhas
+    .filter(x => CAD.pasta === 'todas' || (x.pasta || 'Meus estudos') === CAD.pasta)
+    .filter(x => !CAD.filtro || ((x.titulo || '') + ' ' + (x.pasta || '')).toLowerCase().includes(CAD.filtro))
+    .sort((a, b) => b.upd - a.upd);
+  box.innerHTML = lista.map(x => {
+    const p = cadPapel(x);
+    return '<button class="cad-item ' + (x.id === CAD.atual ? 'on' : '') + '" data-act="cadAbrir" data-id="' + x.id + '">' +
+      '<i style="background:' + p.bg + ';border-color:' + p.regua + '"></i>' +
+      '<span><b>' + esc((x.titulo || '').trim() || 'Folha sem título') + '</b>' +
+      '<small>' + esc(x.pasta || '') + ' · ' + linda(keyD(new Date(x.upd))) + '</small></span></button>';
+  }).join('') || '<p class="tiny muted" style="padding:6px 4px">Nenhuma folha encontrada.</p>';
+};
 CADACT.cadPapel = el => { const f = cadAtual(); if (!f) return; cadSalvarAtual(); f.papel = el.dataset.p; cadSave(); cadRender(); };
 CADACT.cadCor = el => { const f = cadAtual(); if (!f) return; cadSalvarAtual(); f.cor = el.dataset.c; cadSave(); cadRender(); };
-CADACT.cadPasta = el => { CAD.pasta = el.value; cadRender(); };
+CADACT.cadPasta = el => { CAD.pasta = el.value; cadRender(); cadAbrirDrawer(); };
 CADACT.cadNovaPasta = () => {
-  modal('<h3>Nova pasta</h3><div class="field"><label class="f">Nome</label><input class="in" id="cadPn" placeholder="ex.: Processo Civil"></div>' +
+  modal('<h3>Nova pasta</h3><p class="mh">Serve para separar resumos por matéria.</p><div class="field"><label class="f">Nome</label><input class="in" id="cadPn" placeholder="ex.: Processo Civil"></div>' +
     '<div class="mf"><button class="btn" data-act="fecharMdl">Cancelar</button><button class="btn primary" data-act="cadSalvarPasta">Criar</button></div>');
 };
 CADACT.cadSalvarPasta = () => {
@@ -1694,37 +1912,38 @@ CADACT.cadSalvarPasta = () => {
 };
 CADACT.cadTitulo = el => { const f = cadAtual(); if (!f) return; f.titulo = el.value; f.upd = Date.now(); cadSave(); };
 CADACT.cadBloco = el => { cadCmd('formatBlock', el.value); };
-CADACT.cadFonte = el => { cadCmd('fontName', el.value.replace(/'/g, '')); };
-CADACT.cadTam = el => { cadCmd('fontSize', el.value === '20' ? '5' : el.value === '24' ? '6' : el.value === '28' ? '7' : el.value === '18' ? '4' : el.value === '14' ? '2' : '3'); };
+CADACT.cadFonte = el => { cadCmd('fontName', el.value); };
+CADACT.cadTam = el => {
+  const mapa = { '14': '2', '16': '3', '18': '4', '20': '5', '24': '6', '28': '7' };
+  cadCmd('fontSize', mapa[el.value] || '3');
+};
 CADACT.cadTabela = () => {
   const l = parseInt(prompt('Quantas colunas?', '3') || '0', 10);
-  if (!l) return;
-  const a = parseInt(prompt('Quantas linhas?', '3') || '0', 10);
+  if (!l || l < 1) return;
+  const a = parseInt(prompt('Quantas linhas?', '3') || '3', 10);
   let h = '<table>';
-  for (let i = 0; i < (a || 3); i++) { h += '<tr>' + Array.from({ length: l }, () => '<td>&nbsp;</td>').join('') + '</tr>'; }
-  cadInserir(h + '</table>');
+  for (let i = 0; i < (a || 3); i++) h += '<tr>' + Array.from({ length: l }, () => '<td>&nbsp;</td>').join('') + '</tr>';
+  cadInserir(h + '</table><p><br></p>');
 };
 CADACT.cadLink = () => {
-  const u = prompt('Endereço do link (https://…)', 'https://');
-  if (!u) return;
+  const u = prompt('Endereço do link', 'https://');
+  if (!u || u === 'https://') return;
   cadCmd('createLink', u);
 };
-CADACT.cadCaixa = () => {
-  cadInserir('<div class="ck"><input type="checkbox"><span>Item</span></div>');
-};
+CADACT.cadCaixa = () => cadInserir('<div class="ck"><input type="checkbox"><span>Item</span></div>');
 CADACT.cadCaneta = () => {
   CADPEN.on = !CADPEN.on;
   CADPEN.borracha = false;
   const sheet = document.getElementById('cadSheet');
   if (sheet) sheet.classList.toggle('drawing', CADPEN.on);
-  const b = document.getElementById('cadPenBtn');
-  if (b) b.classList.toggle('on', CADPEN.on);
+  cadPintarPen();
   toast(CADPEN.on ? 'Caneta ligada — desenhe sobre a folha' : 'Caneta desligada');
 };
 CADACT.cadBorracha = () => {
   CADPEN.on = true; CADPEN.borracha = true;
   const sheet = document.getElementById('cadSheet');
   if (sheet) sheet.classList.add('drawing');
+  cadPintarPen();
   toast('Borracha ligada');
 };
 CADACT.cadDesfazerTraco = () => {
@@ -1736,7 +1955,8 @@ CADACT.cadDesfazerTraco = () => {
   cadSave(); cadPintarTracos(); cadStatusTxt();
 };
 CADACT.cadLimparTracos = () => {
-  const f = cadAtual(); if (!f || !(f.tracos || []).length) { toast('A folha não tem desenhos'); return; }
+  const f = cadAtual();
+  if (!f || !(f.tracos || []).length) { toast('A folha não tem desenhos'); return; }
   CADPEN.voltar.push({ tipo: 'apagar', itens: JSON.parse(JSON.stringify(f.tracos)) });
   f.tracos = []; cadSave(); cadPintarTracos(); cadStatusTxt(); toast('Desenhos apagados');
 };
@@ -1746,18 +1966,17 @@ CADACT.cadExportar = () => {
   const f = cadAtual(); if (!f) return;
   const p = cadPapel(f);
   const svg = document.getElementById('cadInk');
-  const doc = f.html;
   const html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>' + esc(f.titulo || 'Folha') + '</title>' +
-    '<style>@page{size:A4;margin:14mm}body{margin:0;background:' + p.bg + ';color:' + p.tinta + ';font-family:Georgia,serif;font-size:15px;line-height:1.85}' +
-    '.wrap{position:relative;padding:20px 26px}h1{font-size:26px}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid ' + p.regua + ';padding:6px 8px}' +
+    '<style>@page{size:A4;margin:14mm}body{margin:0;background:' + p.bg + ';color:' + p.tinta + ';font-family:Georgia,serif;font-size:15px;line-height:1.9}' +
+    '.wrap{position:relative;padding:22px 28px}h1{font-size:26px}h2{font-size:21px}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid ' + p.regua + ';padding:6px 8px}' +
     'svg.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}</style></head><body><div class="wrap">' +
-    '<div style="position:relative">' + doc + (svg ? svg.outerHTML : '') + '</div></div></body></html>';
+    '<div style="position:relative">' + f.html + (svg ? svg.outerHTML : '') + '</div></div></body></html>';
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = ((f.titulo || 'folha').replace(/[^\wÀ-ÿ ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'folha') + '.html';
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  toast('Folha baixada — abre no Word ou no navegador');
+  toast('Folha baixada');
 };
 CADACT.cadApagar = () => {
   const f = cadAtual(); if (!f) return;
@@ -1784,25 +2003,19 @@ function cadInserir(html) {
   cadSalvarAtual();
 }
 
-/* render + eventos */
+/* render */
 function cadRender() {
   VISTA = 'caderno';
   render();
-  return;
-  const cores = document.getElementById('cadCores');
-  if (cores) cores.innerHTML = ['#1B1120', '#B4246F', '#6C3FA8', '#12726B', '#B45309', '#B42318', '#1D4ED8', '#6B7280']
-    .map(c => '<button class="sw" data-cmd="foreColor" data-v="' + c + '" style="background:' + c + '" title="' + c + '"></button>').join('');
-  const sheet = document.getElementById('cadSheet');
-  if (sheet) { cadPintarTracos(); cadLigarCaneta(); }
-  cadPintarPen();
 }
 function cadPintarPen() {
   const b = document.getElementById('cadPenBtn');
   if (b) b.classList.toggle('on', CADPEN.on && !CADPEN.borracha);
+  const sheet = document.getElementById('cadSheet');
+  if (sheet) sheet.classList.toggle('drawing', CADPEN.on);
 }
 
 VIEWS.caderno = function () {
-  const f = cadAtual();
   return {
     titulo: 'Caderno', sub: 'Página ampla · ' + CAD.folhas.length + ' folha(s) · escreva, formate e desenhe',
     acoes: '',
