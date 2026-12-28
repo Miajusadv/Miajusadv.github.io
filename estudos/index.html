@@ -461,6 +461,10 @@ html.escuro .cad-tools button.cad-opt.on{background:var(--surface2);color:var(--
 .sheet .doc mark{padding:0 2px;border-radius:2px;color:#1B1120}
 .sheet .ink{position:absolute;inset:0;z-index:3;pointer-events:none;touch-action:none}
 .sheet.drawing .ink{pointer-events:auto;cursor:crosshair}
+.sheet.erasing .ink{cursor:cell}
+.cad-ibtn.on.eraser-active,.cad-ibtn.danger{color:#B42318;border-color:rgba(180,35,24,.3)}
+html.escuro .cad-ibtn.danger{color:#FF8A80;border-color:rgba(255,138,128,.3)}
+.sheet.erasing{box-shadow:0 0 0 2px #B42318,0 18px 40px -14px rgba(180,35,24,.3)!important}
 .sheet.drawing{box-shadow:0 0 0 2px var(--rosa),0 18px 40px -14px rgba(180,36,111,.35)}
 .sheet-foot{
   position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:10px;
@@ -478,6 +482,22 @@ html.escuro .cad-tools button.cad-opt.on{background:var(--surface2);color:var(--
   box-shadow:0 10px 26px rgba(0,0,0,.28)
 }
 #view.foco .foco-exit{display:inline-flex}
+
+/* aviso de folha excluída com desfazer */
+.undo-toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);
+  display:flex;align-items:center;gap:14px;z-index:210;
+  background:var(--text);color:var(--surface);padding:12px 14px 12px 20px;border-radius:14px;
+  font-size:13px;box-shadow:0 14px 36px rgba(0,0,0,.34);transition:transform .35s cubic-bezier(.3,1.3,.5,1);
+  max-width:92vw
+}
+.undo-toast.on{transform:translate(-50%,0)}
+.undo-toast button{
+  border:0;background:rgba(255,255,255,.16);color:inherit;font-weight:700;font-size:12.5px;
+  padding:7px 13px;border-radius:9px;cursor:pointer;white-space:nowrap
+}
+.undo-toast button:hover{background:rgba(255,255,255,.26)}
+@media (max-width:900px){.undo-toast{bottom:84px;font-size:12.5px;padding:10px 12px 10px 16px}}
 .foco-exit svg{width:15px;height:15px}
 
 /* ---- gaveta ---- */
@@ -566,11 +586,10 @@ html.escuro .cad-tools button.cad-opt.on{background:var(--surface2);color:var(--
     -webkit-mask-image:linear-gradient(to right,#000 0,#000 90%,transparent 100%);
     mask-image:linear-gradient(to right,#000 0,#000 90%,transparent 100%)}
   .cad-chip{padding:3px 9px;font-size:10.5px}
-  .cad-headacts{width:100%;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .cad-ibtn{height:32px;padding:0 10px;font-size:11.5px;flex:none}
-  .cad-ibtn{height:34px;padding:0 11px;font-size:12px}
-  .cad-ibtn .lbl{display:none}
-  .cad-ibtn.primary .lbl{display:inline}
+  .cad-headacts{width:100%;gap:5px;flex-wrap:wrap}
+  .cad-ibtn{height:33px;padding:0 9px;font-size:11px;flex:1 1 auto;justify-content:center;gap:5px}
+  .cad-ibtn svg{width:15px;height:15px}
+  .cad-ibtn.danger{flex:0 0 auto}
   .cad-tools{top:56px;padding:6px;border-radius:13px}
   .cad-lrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
     -webkit-mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);
@@ -850,7 +869,10 @@ function renderNav() {
     '<span class="nfull">' + n[1] + '</span><span class="nmini">' + (MINI[n[0]] || n[1]) + '</span></button>').join('');
 }
 function render() {
-  try { if (document.getElementById('cadDoc')) cadSalvarAtual(); } catch (e) { }
+  try {
+    const dc = document.getElementById('cadDoc');
+    if (dc && cadAtual && cadAtual() && dc.dataset.folha === cadAtual().id) cadSalvarAtual();
+  } catch (e) { }
   const v = VIEWS[VISTA] ? VIEWS[VISTA]() : VIEWS.hoje();
   document.getElementById('tbTitle').textContent = v.titulo;
   document.getElementById('tbSub').textContent = v.sub;
@@ -1708,6 +1730,31 @@ function cadSave() {
   try { localStorage.setItem(CAD_KEY, JSON.stringify(CAD)); } catch (e) { toast('Não foi possível salvar a folha'); }
 }
 function cadAtual() { return CAD.folhas.find(f => f.id === CAD.atual) || null; }
+
+/* nome automático: usa o título; se vazio, a primeira linha escrita */
+function cadNomeAuto(html) {
+  const bruto = String(html || '');
+  // pega só o primeiro bloco (título ou primeiro parágrafo), não a página inteira
+  const m = bruto.match(/<(h[1-6]|p|div|li)[^>]*>([\s\S]*?)<\/\1>/i);
+  let txt = m ? m[2] : bruto;
+  txt = txt.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ').trim();
+  if (!txt) txt = bruto.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (txt.length > 52) txt = txt.slice(0, 52).replace(/\s+\S*$/, '') + '…';
+  return txt;
+}
+function cadAplicarNomeAuto(f) {
+  if (!f) return;
+  if ((f.titulo || '').trim()) return;          // título já tem nome
+  const auto = cadNomeAuto(f.html);
+  if (!auto) return;
+  f.titulo = auto;                              // grava o nome na folha
+  const campo = document.getElementById('cadTit');
+  if (campo && !campo.value.trim()) campo.value = auto;
+  const it = document.querySelector('.cad-item[data-id="' + f.id + '"] b');
+  if (it) it.textContent = auto;
+}
 function cadPapel(f) { return PAPER_COLORS.find(p => p.id === (f && f.cor)) || PAPER_COLORS[0]; }
 function cadNova(pasta) {
   const f = {
@@ -1734,6 +1781,7 @@ function cadSalvarAtual() {
   const tit = document.getElementById('cadTit');
   if (doc) f.html = doc.innerHTML;
   if (tit) f.titulo = tit.value.slice(0, 80);
+  cadAplicarNomeAuto(f);
   f.upd = Date.now();
   cadSave();
   cadPalavras();
@@ -1801,9 +1849,12 @@ function cadTela() {
     (f ? '<div class="cad-headacts">' +
       '<button class="cad-ibtn primary" data-act="cadNova">' + ICO.plus + '<span class="lbl">Nova folha</span></button>' +
       '<button class="cad-ibtn" data-act="cadApar" title="Aparência da folha">' + ICO.settings + '<span class="lbl">Papel e cor</span></button>' +
+      '<button class="cad-ibtn" data-act="cadCaneta" id="cadDrawBtn" title="Desenhar à mão na folha">' + ICO.pen + '<span class="lbl">Desenhar</span></button>' +
+      '<button class="cad-ibtn" data-act="cadBorracha" id="cadEraserBtn" title="Borracha — apagar traços">' + ICO.eraser + '<span class="lbl">Borracha</span></button>' +
       '<button class="cad-ibtn" data-act="cadFoco" id="cadFocoBtn" title="Modo foco">' + ICO.focus + '<span class="lbl">Foco</span></button>' +
       '<button class="cad-ibtn" data-act="cadExportar" title="Baixar a folha">' + ICO.download + '<span class="lbl">Baixar</span></button>' +
       '<button class="cad-ibtn" data-act="cadImprimir" title="Imprimir">' + ICO.print + '</button>' +
+      '<button class="cad-ibtn danger" data-act="cadApagar" title="Excluir esta folha">' + ICO.trash + '<span class="lbl">Excluir</span></button>' +
       '</div>' : '') +
     '</div>' +
 
@@ -1844,8 +1895,10 @@ function cadTela() {
 
       '<div class="cad-lrow">' +
       '<span class="cad-cap">Caneta</span>' +
-      '<div class="cad-grp"><button data-act="cadCaneta" id="cadPenBtn" title="Caneta — desenhar na folha" aria-label="Caneta">' + ICO.pen + '</button>' +
-      ico('cadBorracha', ICO.eraser, 'Borracha') + ico('cadDesfazerTraco', ICO.undoStroke, 'Desfazer traço') + ico('cadLimparTracos', ICO.broom, 'Apagar todos os desenhos') + '</div>' +
+      '<div class="cad-grp">' +
+      '<button class="cad-textbtn" data-act="cadCaneta" id="cadPenBtn" title="Desenhar à mão">' + ICO.pen + '<span>Desenhar</span></button>' +
+      '<button class="cad-textbtn" data-act="cadBorracha" id="cadEraserBtn2" title="Apagar traços com o dedo">' + ICO.eraser + '<span>Borracha</span></button>' +
+      ico('cadDesfazerTraco', ICO.undoStroke, 'Desfazer último traço') + ico('cadLimparTracos', ICO.broom, 'Apagar todos os desenhos') + '</div>' +
       '<span class="cad-vsep"></span>' +
       '<div class="cad-grp">' + ico('cadTabela', ICO.table, 'Inserir tabela') + ico('cadLink', ICO.link, 'Inserir link') +
       ico('cadCaixa', ICO.check, 'Caixa de marcar') + cmd('insertHorizontalRule', ICO.hr, 'Linha divisória') + '</div>' +
@@ -1853,7 +1906,7 @@ function cadTela() {
       '<div class="cad-grp" id="cadTintas">' +
       ['#B4246F', '#1B1120', '#1D4ED8', '#12726B', '#B42318'].map(c => '<button class="cad-quill" data-act="cadTinta" data-v="' + c + '" style="background:' + c + '" title="Tinta" aria-label="Cor da caneta"></button>').join('') + '</div>' +
       '<span class="sp"></span>' +
-      '<button class="cad-textbtn" data-act="cadApagar" title="Apagar esta folha" style="color:#B42318">' + ICO.trash + '<span>Apagar</span></button>' +
+      '<button class="cad-textbtn" data-act="cadApagar" title="Excluir esta folha" style="color:#B42318">' + ICO.trash + '<span>Excluir folha</span></button>' +
       '</div>' +
       '</div>' +
 
@@ -2150,19 +2203,18 @@ CADACT.cadLink = () => {
 };
 CADACT.cadCaixa = () => cadInserir('<div class="ck"><input type="checkbox"><span>Item</span></div>');
 CADACT.cadCaneta = () => {
+  if (CADPEN.on && CADPEN.borracha) { CADPEN.borracha = false; cadPintarPen(); toast('Caneta de volta'); return; }
   CADPEN.on = !CADPEN.on;
   CADPEN.borracha = false;
-  const sheet = document.getElementById('cadSheet');
-  if (sheet) sheet.classList.toggle('drawing', CADPEN.on);
   cadPintarPen();
-  toast(CADPEN.on ? 'Caneta ligada — desenhe sobre a folha' : 'Caneta desligada');
+  toast(CADPEN.on ? 'Caneta ligada — desenhe com o dedo na folha' : 'Caneta desligada');
 };
 CADACT.cadBorracha = () => {
-  CADPEN.on = true; CADPEN.borracha = true;
-  const sheet = document.getElementById('cadSheet');
-  if (sheet) sheet.classList.add('drawing');
+  const jaEra = CADPEN.on && CADPEN.borracha;
+  CADPEN.on = !jaEra;
+  CADPEN.borracha = !jaEra;
   cadPintarPen();
-  toast('Borracha ligada');
+  toast(jaEra ? 'Borracha desligada' : 'Borracha ligada — passe o dedo sobre o traço');
 };
 CADACT.cadDesfazerTraco = () => {
   const f = cadAtual(); if (!f) return;
@@ -2202,9 +2254,28 @@ CADACT.cadApagar = () => {
     '<div class="mf"><button class="btn" data-act="fecharMdl">Cancelar</button><button class="btn danger" data-act="cadConfirmaApagar">Apagar</button></div>');
 };
 CADACT.cadConfirmaApagar = () => {
+  const alvo = cadAtual();
+  const nome = (alvo && alvo.titulo) || 'Folha sem título';
   CAD.folhas = CAD.folhas.filter(x => x.id !== CAD.atual);
   CAD.atual = CAD.folhas.length ? CAD.folhas[0].id : null;
-  cadSave(); fecharMdl(); cadRender(); toast('Folha apagada');
+  cadSave(); fecharMdl(); cadRender();
+  // exclusão com desfazer por 8 segundos
+  const box = document.createElement('div');
+  box.className = 'undo-toast';
+  box.innerHTML = '<span>“' + esc(nome) + '” excluída</span><button>Desfazer</button>';
+  document.body.appendChild(box);
+  let vivo = true;
+  const fim = () => { if (!vivo) return; vivo = false; box.classList.remove('on'); setTimeout(() => box.remove(), 350); };
+  box.querySelector('button').onclick = () => {
+    if (!alvo) return;
+    CAD.folhas.unshift(alvo);
+    CAD.atual = alvo.id;
+    cadSave(); cadRender();
+    vivo = false; box.remove();
+    toast('Folha restaurada');
+  };
+  requestAnimationFrame(() => box.classList.add('on'));
+  setTimeout(fim, 8000);
 };
 
 let CADSEL = null;
@@ -2244,10 +2315,19 @@ function cadRender() {
   render();
 }
 function cadPintarPen() {
-  const b = document.getElementById('cadPenBtn');
-  if (b) b.classList.toggle('on', CADPEN.on && !CADPEN.borracha);
+  const caneta = CADPEN.on && !CADPEN.borracha;
+  const borracha = CADPEN.on && CADPEN.borracha;
+  ['cadPenBtn', 'cadDrawBtn'].forEach(id => {
+    const b = document.getElementById(id); if (b) b.classList.toggle('on', caneta);
+  });
+  ['cadEraserBtn', 'cadEraserBtn2'].forEach(id => {
+    const b = document.getElementById(id); if (b) b.classList.toggle('on', borracha);
+  });
   const sheet = document.getElementById('cadSheet');
-  if (sheet) sheet.classList.toggle('drawing', CADPEN.on);
+  if (sheet) {
+    sheet.classList.toggle('drawing', CADPEN.on);
+    sheet.classList.toggle('erasing', borracha);
+  }
 }
 
 VIEWS.caderno = function () {
