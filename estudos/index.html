@@ -358,9 +358,26 @@ html.escuro .heat .cell[data-l="4"]{background:var(--rosa)}
   background:var(--surface);border:1px solid var(--line);border-radius:14px;
   padding:7px 9px;box-shadow:var(--shadow);margin-bottom:8px
 }
-.cad-l1,.cad-l2{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
-.cad-l1{padding-bottom:4px;border-bottom:1px solid var(--line)}
-.cad-mini{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-right:5px}
+.cad-l1,.cad-l2,.cad-l3{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.cad-l1,.cad-l2{padding-bottom:4px;border-bottom:1px solid var(--line)}
+
+/* botões de opção: um toque aplica, o ativo fica marcado */
+.cad-opts{gap:2px!important;background:var(--surface2);padding:3px 2px;border-radius:10px;align-items:center}
+.cad-tools button.cad-opt{
+  width:auto;min-width:26px;height:27px;padding:0 7px;border-radius:7px;
+  font-size:11.5px;font-weight:600;color:var(--muted);background:transparent;letter-spacing:-.01em
+}
+.cad-tools button.cad-opt:hover{background:var(--surface);color:var(--text)}
+.cad-tools button.cad-opt.on{background:var(--text);color:var(--surface)}
+#cadLetra .cad-opt{font-size:12px;padding:0 6px}
+#cadLetra .cad-opt[data-v="Georgia"]{font-family:Georgia,serif}
+#cadLetra .cad-opt[data-v="Times"]{font-family:'Times New Roman',serif}
+#cadLetra .cad-opt[data-v="Inter"]{font-family:Inter,sans-serif}
+#cadLetra .cad-opt[data-v="Segoe"]{font-family:'Segoe UI',sans-serif}
+#cadLetra .cad-opt[data-v="Courier"]{font-family:'Courier New',monospace}
+#cadLetra .cad-opt[data-v="Manuscrita"]{font-family:'Brush Script MT',cursive;font-size:14px}
+#cadTamanho .cad-opt{min-width:27px;padding:0 5px;font-variant-numeric:tabular-nums}
+.cad-mini{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:0 3px 0 5px;flex:none;align-self:center}
 .cad-tools .g{display:flex;align-items:center;gap:2px}
 .cad-tools button{
   width:32px;height:32px;border:0;border-radius:9px;background:transparent;cursor:pointer;
@@ -506,7 +523,8 @@ html.escuro .heat .cell[data-l="4"]{background:var(--rosa)}
   .cad-seg{order:3;flex:1 1 100%;overflow-x:auto;scrollbar-width:none;scrollbar-width:none}
   .cad-seg .cad-pill{padding:5px 10px;font-size:11.5px}
   .cad-dot{width:21px;height:21px}
-  .cad-l1,.cad-l2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .cad-l1,.cad-l2,.cad-l3{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .cad-tools button.cad-opt{height:27px;padding:0 8px;font-size:11.5px}
   .cad-tools{padding:6px;gap:3px}
   .cad-mini{display:none}
   .cad-tools select{max-width:84px;font-size:11.5px;padding:0 2px}
@@ -804,6 +822,11 @@ function render() {
         cc.innerHTML = ['#1B1120', '#B4246F', '#6C3FA8', '#12726B', '#B45309', '#B42318', '#1D4ED8', '#6B7280']
           .map(c => '<button class="sw" data-cmd="foreColor" data-v="' + c + '" title="Cor do texto" aria-label="Cor do texto" style="background:' + c + '"></button>').join('');
       }
+      // estado inicial dos botões de opção (só se nenhum estiver marcado)
+      [['cadEstilo', 'p'], ['cadLetra', 'Georgia'], ['cadTamanho', '16']].forEach(([g, v]) => {
+        const box = document.getElementById(g);
+        if (box && !box.querySelector('.cad-opt.on')) cadMarcar(g, v);
+      });
       cadPintarTracos(); cadLigarCaneta(); cadPintarPen();
     } catch (e) { }
   }
@@ -1443,6 +1466,12 @@ ACT.confirmaZerar = () => { localStorage.removeItem(K); S = seed(); save(); fech
 
 /* ---------- eventos globais ---------- */
 let SEMOFF = 0;
+/* botões do caderno não podem roubar o foco do texto */
+document.addEventListener('mousedown', e => {
+  const b = e.target.closest('#cadTools button, .cad-l1 button, .cad-l2 button, .cad-l3 button');
+  if (b) { e.preventDefault(); cadSelecaoGuardada(); }
+}, true);
+
 document.addEventListener('click', e => {
   if (e.target.dataset && e.target.dataset.ovl) { fecharMdl(); return; }
   const n = e.target.closest('[data-nav]');
@@ -1695,6 +1724,7 @@ function cadTela() {
     '<button class="cad-dot ' + (f && f.cor === c.id ? 'on' : '') + '" data-act="cadCor" data-c="' + c.id + '" title="Folha ' + c.nome + '" aria-label="Folha ' + c.nome +
     '" style="background:' + c.bg + ';border-color:' + c.regua + '"></button>').join('');
 
+  const opt = (act, v, label, title) => '<button class="cad-opt" data-act="' + act + '" data-v="' + v + '" title="' + title + '" aria-label="' + title + '">' + label + '</button>';
   const btn = (act, icon, title, cls) => '<button data-act="' + act + '" title="' + title + '" aria-label="' + title + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + icon + '</button>';
   const cmd = (c, icon, title, v) => '<button data-cmd="' + c + '"' + (v ? ' data-v="' + v + '"' : '') + ' title="' + title + '" aria-label="' + title + '">' + icon + '</button>';
 
@@ -1721,15 +1751,26 @@ function cadTela() {
 
     '<div class="cad-tools" id="cadTools">' +
     '<div class="cad-l1">' +
-    '<div class="g">' + cmd('undo', ICO.undo, 'Desfazer') + cmd('redo', ICO.redo, 'Refazer') + '</div>' +
+    '<div class="g cad-opts" id="cadEstilo"><span class="cad-mini">Tipo</span>' +
+    opt('cadEstilo', 'p', 'Texto', 'Texto normal') +
+    opt('cadEstilo', 'h1', 'Título', 'Título grande') +
+    opt('cadEstilo', 'h2', 'Subtítulo', 'Subtítulo') +
+    opt('cadEstilo', 'h3', 'Seção', 'Seção') +
+    opt('cadEstilo', 'blockquote', 'Citação', 'Citação') + '</div>' +
     '<span class="sep"></span>' +
-    '<select data-act="cadBloco" title="Estilo do parágrafo" aria-label="Estilo do parágrafo">' +
-    '<option value="p">Texto</option><option value="h1">Título</option><option value="h2">Subtítulo</option><option value="h3">Seção</option><option value="blockquote">Citação</option></select>' +
-    '<select data-act="cadFonte" title="Fonte" aria-label="Fonte">' +
-    '<option value="Georgia,serif">Georgia</option><option value="Times New Roman,serif">Times</option><option value="Inter,sans-serif">Inter</option>' +
-    '<option value="Segoe UI,sans-serif">Segoe</option><option value="Courier New,monospace">Courier</option><option value="Brush Script MT,cursive">Manuscrita</option></select>' +
-    '<select data-act="cadTam" title="Tamanho" aria-label="Tamanho da letra">' +
-    '<option value="14">14</option><option value="16" selected>16</option><option value="18">18</option><option value="20">20</option><option value="24">24</option><option value="28">28</option></select>' +
+    '<div class="g cad-opts" id="cadLetra"><span class="cad-mini">Letra</span>' +
+    opt('cadLetra', 'Georgia', 'Georgia', 'Letra Georgia') +
+    opt('cadLetra', 'Times', 'Times', 'Letra Times') +
+    opt('cadLetra', 'Inter', 'Inter', 'Letra Inter') +
+    opt('cadLetra', 'Segoe', 'Segoe', 'Letra Segoe') +
+    opt('cadLetra', 'Courier', 'Courier', 'Letra Courier') +
+    opt('cadLetra', 'Manuscrita', 'Manuscrita', 'Letra manuscrita') + '</div>' +
+    '<span class="sep"></span>' +
+    '<div class="g cad-opts" id="cadTamanho"><span class="cad-mini">Tam.</span>' +
+    [14, 16, 18, 20, 24, 28].map(n => opt('cadTamanho', n, n, 'Tamanho ' + n)).join('') + '</div>' +
+    '</div>' +
+    '<div class="cad-l2">' +
+    '<div class="g">' + cmd('undo', ICO.undo, 'Desfazer') + cmd('redo', ICO.redo, 'Refazer') + '</div>' +
     '<span class="sep"></span>' +
     '<div class="g">' + cmd('bold', ICO.bold, 'Negrito') + cmd('italic', ICO.italic, 'Itálico') + cmd('underline', ICO.under, 'Sublinhado') +
     cmd('strikeThrough', ICO.strike, 'Riscado') + cmd('superscript', ICO.sup, 'Sobrescrito') + cmd('subscript', ICO.sub, 'Subscrito') + '</div>' +
@@ -1740,7 +1781,7 @@ function cadTela() {
     '<div class="g">' + cmd('insertUnorderedList', ICO.ul, 'Lista com marcadores') + cmd('insertOrderedList', ICO.ol, 'Lista numerada') +
     cmd('outdent', ICO.out, 'Diminuir recuo') + cmd('indent', ICO.ind, 'Aumentar recuo') + '</div>' +
     '</div>' +
-    '<div class="cad-l2">' +
+    '<div class="cad-l3">' +
     '<div class="g" id="cadCoresWrap"><span class="cad-mini">Cor</span><div class="g" id="cadCores"></div></div>' +
     '<div class="g"><button class="cad-mark" data-cmd="hiliteColor" data-v="#FFE27A" title="Marca-texto amarelo" aria-label="Marca-texto amarelo" style="--m:#FFE27A"></button>' +
     '<button class="cad-mark" data-cmd="hiliteColor" data-v="#CDE7FF" title="Marca-texto azul" aria-label="Marca-texto azul" style="--m:#CDE7FF"></button>' +
@@ -1911,11 +1952,35 @@ CADACT.cadSalvarPasta = () => {
   CAD.pasta = n; fecharMdl(); cadRender(); toast('Pasta: ' + n);
 };
 CADACT.cadTitulo = el => { const f = cadAtual(); if (!f) return; f.titulo = el.value; f.upd = Date.now(); cadSave(); };
-CADACT.cadBloco = el => { cadCmd('formatBlock', el.value); };
-CADACT.cadFonte = el => { cadCmd('fontName', el.value); };
-CADACT.cadTam = el => {
+/* estilo, letra e tamanho: um toque aplica, o botão escolhido fica marcado */
+const FONTES = {
+  Georgia: 'Georgia, serif',
+  Times: 'Times New Roman, serif',
+  Inter: 'Inter, system-ui, sans-serif',
+  Segoe: 'Segoe UI, system-ui, sans-serif',
+  Courier: 'Courier New, monospace',
+  Manuscrita: 'Brush Script MT, cursive'
+};
+function cadMarcar(grupo, valor) {
+  const g = document.getElementById(grupo);
+  if (!g) return;
+  [...g.querySelectorAll('.cad-opt')].forEach(b => b.classList.toggle('on', b.dataset.v === String(valor)));
+}
+CADACT.cadEstilo = el => {
+  cadCmd('formatBlock', el.dataset.v);
+  cadMarcar('cadEstilo', el.dataset.v);
+};
+CADACT.cadLetra = el => {
+  const n = el.dataset.v;
+  cadSelecaoGuardada();
+  cadCmd('fontName', FONTES[n] || FONTES.Georgia);
+  cadMarcar('cadLetra', n);
+  toast('Letra ' + n);
+};
+CADACT.cadTamanho = el => {
   const mapa = { '14': '2', '16': '3', '18': '4', '20': '5', '24': '6', '28': '7' };
-  cadCmd('fontSize', mapa[el.value] || '3');
+  cadCmd('fontSize', mapa[el.dataset.v] || '3');
+  cadMarcar('cadTamanho', el.dataset.v);
 };
 CADACT.cadTabela = () => {
   const l = parseInt(prompt('Quantas colunas?', '3') || '0', 10);
@@ -1989,9 +2054,26 @@ CADACT.cadConfirmaApagar = () => {
   cadSave(); fecharMdl(); cadRender(); toast('Folha apagada');
 };
 
+let CADSEL = null;
+function cadSelecaoGuardada() {
+  const sel = window.getSelection();
+  const doc = document.getElementById('cadDoc');
+  if (sel && sel.rangeCount && doc && doc.contains(sel.anchorNode)) {
+    CADSEL = sel.getRangeAt(0).cloneRange();
+  }
+}
+function cadRestaurarSelecao() {
+  if (!CADSEL) return;
+  const sel = window.getSelection();
+  if (!sel) return;
+  sel.removeAllRanges();
+  sel.addRange(CADSEL);
+}
 function cadCmd(cmd, v) {
   const doc = document.getElementById('cadDoc');
-  if (doc) doc.focus();
+  if (!doc) return;
+  doc.focus();
+  cadRestaurarSelecao();
   document.execCommand(cmd, false, v || null);
   cadSalvarAtual();
 }
